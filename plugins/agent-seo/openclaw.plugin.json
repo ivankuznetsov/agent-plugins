@@ -1,8 +1,8 @@
 {
   "id": "agent-seo",
   "name": "Agent SEO",
-  "description": "Research, write, fact-check, and optimize long-form SEO content.",
-  "version": "2.0.1",
+  "description": "Research, write, fact-check, and optimize long-form SEO content; audit technical SEO, Search Console, AI visibility, and agent readiness.",
+  "version": "2.1.0",
   "skills": [
     "./openclaw/skills"
   ],

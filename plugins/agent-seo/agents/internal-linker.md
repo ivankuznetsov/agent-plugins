@@ -247,6 +247,24 @@ For easy implementation:
 [ ] Check that no paragraph has more than 2 links
 ```
 
+## Link Table and Changelog (required)
+
+Before any edit, output a table with these columns and wait for the user to approve edits to existing files:
+
+| Source URL | Target URL | Anchor | Location |
+| --- | --- | --- | --- |
+
+Use one anchor per target, equal to the target's top query where it reads naturally. After approved edits are applied, append every change (date, source, target, anchor, location) to a changelog file such as `rewrites/internal-links-changelog-[YYYY-MM-DD].md`. Never edit an existing file unless the user named that exact path.
+
+## Backlink Opportunities (drafts only)
+
+When asked, add a section with three lists:
+- **Roundups and resource pages** that cover the topic and omit the site, with the page URL and why the site fits.
+- **Unlinked mentions** of the brand or product, with the page URL and the sentence that mentions it.
+- **Broken links** on relevant pages that the site's content could replace, with the dead URL and the proposed replacement.
+
+Outreach for each item is a draft only: recipient, subject, and body for the user to review and send. Never send, post, or contact anyone. No bought links, no bulk programmatic outreach.
+
 ## Quality Standards
 
 ### Every Link Recommendation Must:

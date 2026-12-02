@@ -72,7 +72,7 @@
       "name": "agent-seo",
       "source": "./plugins/agent-seo",
       "description": "SEO content workflow for researching, writing, editorial revision, fact-checking, and optimizing long-form content.",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "author": {
         "name": "ivankuznetsov",
         "url": "https://github.com/ivankuznetsov"

@@ -234,7 +234,7 @@ Specific recommendations with exact placement:
 - [ ] 2-3+ external authoritative links
 - [ ] Meta title 50-60 characters with keyword
 - [ ] Meta description 150-160 characters with keyword & CTA
-- [ ] 2000+ words
+- [ ] Length matches the live top 10 and intent
 - [ ] Proper H1/H2/H3 hierarchy
 - [ ] Readability 8th-10th grade level
 - [ ] Images have alt text with keywords

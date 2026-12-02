@@ -99,11 +99,11 @@
     {
       "name": "agent-seo",
       "path": "plugins/agent-seo",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "stability": "stable",
       "metadata": {
         "display_name": "Agent SEO",
-        "description": "Research, write, fact-check, and optimize long-form SEO content.",
+        "description": "Research, write, fact-check, and optimize long-form SEO content; audit technical SEO, Search Console, AI visibility, and agent readiness.",
         "homepage": "https://github.com/ivankuznetsov/agent-seo",
         "repository": "https://github.com/ivankuznetsov/agent-seo",
         "license": "MIT",
@@ -117,12 +117,16 @@
         ]
       },
       "legacy_entrypoints": [
+        {"platform": "claude", "name": "seo:agent-readiness", "path": "commands/seo:agent-readiness.md", "mode": "agent-readiness", "usage": ["/seo:agent-readiness [domain]"], "arguments": "[domain]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:ai-visibility", "path": "commands/seo:ai-visibility.md", "mode": "ai-visibility", "usage": ["/seo:ai-visibility [domain]"], "arguments": "[domain]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:analyze-existing", "path": "commands/seo:analyze-existing.md", "mode": "analyze-existing", "usage": ["/seo:analyze-existing [URL or file path]"], "arguments": "[URL or file path]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:audit", "path": "commands/seo:audit.md", "mode": "audit", "usage": ["/seo:audit [domain]"], "arguments": "[domain]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:data", "path": "commands/seo:data.md", "mode": "data", "usage": ["/seo:data [type] [arguments]"], "arguments": "[type] [arguments]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:fact-check", "path": "commands/seo:fact-check.md", "mode": "fact-check", "usage": ["/seo:fact-check [file path or paste text]"], "arguments": "[file path or paste text]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:humanize", "path": "commands/seo:humanize.md", "mode": "humanize", "usage": ["/seo:humanize [file path or paste text]"], "arguments": "[file path or paste text]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:optimize", "path": "commands/seo:optimize.md", "mode": "optimize", "usage": ["/seo:optimize [article file]"], "arguments": "[article file]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:performance-review", "path": "commands/seo:performance-review.md", "mode": "performance-review", "usage": ["/seo:performance-review [days]"], "arguments": "[days]", "defaults": {"days": 30}, "pass_arguments": true},
+        {"platform": "claude", "name": "seo:quick-wins", "path": "commands/seo:quick-wins.md", "mode": "quick-wins", "usage": ["/seo:quick-wins [domain or export path]"], "arguments": "[domain or export path]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:research", "path": "commands/seo:research.md", "mode": "research", "usage": ["/seo:research [topic]"], "arguments": "[topic]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:rewrite", "path": "commands/seo:rewrite.md", "mode": "rewrite", "usage": ["/seo:rewrite [topic or analysis file]"], "arguments": "[topic or analysis file]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:scrub", "path": "commands/seo:scrub.md", "mode": "scrub", "usage": ["/seo:scrub [file path]"], "arguments": "[file path]", "pass_arguments": true},

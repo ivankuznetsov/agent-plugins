@@ -1,5 +1,39 @@
 # Changelog
 
+## [2.1.0] - 2026-12-02
+
+### Added
+
+- Four discovery modes in the canonical skill, each with a bundled agent and a
+  generated `/seo:*` adapter: `audit` (technical SEO audit), `quick-wins`
+  (Search Console analysis), `ai-visibility` (AI answer engine citation check),
+  and `agent-readiness` (`llms.txt`, `SKILL.md`, Markdown responses, registries).
+- Buying-intent guidance in `research` and `write` (pricing, "vs", "alternative",
+  and migration pages with dated, sourced claims).
+- `data` mode cross-checks a sample of third-party SERP and rank data with a
+  live search and flags differences.
+- `internal-linker` outputs a source/target/anchor/location table before edits,
+  keeps a changelog, and can list backlink opportunities (roundups, unlinked
+  mentions, broken links) with outreach as drafts only.
+- Optional draft `llms.txt` and `SKILL.md` files from `write` and `optimize`.
+
+### Fixed
+
+- P1 todo 001: `content-analyzer` now uses the shipped Ruby executables instead
+  of non-existent Python modules.
+- P1 todo 002: `ContentScrubber.scrub_file` rejects paths outside the working
+  directory (`../`, absolute paths, escaping symlinked directories) with
+  `PathNotAllowedError`.
+- The documented Ruby test command now runs every test file.
+
+### Changed
+
+- Length guidance no longer claims longer content ranks higher or sets a fixed
+  2000-3000 word target. Length comes from the live top 10 and intent; every
+  article needs a first-hand element and a dated source URL per statistic.
+- `context/` files and agent prompts are brand-neutral templates; Castos
+  material lives only under `examples/castos/`.
+
 ## [2.0.1] - 2026-07-20
 
 ### Fixed

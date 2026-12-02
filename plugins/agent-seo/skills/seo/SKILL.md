@@ -1,11 +1,11 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, or performance-review. Do not select it for generic writing or analytics discussion. The legacy scrub mode performs a read-only formatting audit. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), or agent-readiness (llms.txt, SKILL.md, Markdown for agents). Do not select it for generic writing or analytics discussion. The legacy scrub mode performs a read-only formatting audit. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
 
-Agent SEO creates, analyzes, and optimizes long-form SEO content. Claude Code,
+Agent SEO creates, analyzes, and optimizes long-form SEO content, and audits how a site is found by search engines, AI answer engines, and coding agents. Claude Code,
 Codex, Pi, and OpenClaw all load this canonical skill. Claude Code users can
 also use the `/seo:*` command files.
 
@@ -25,8 +25,8 @@ mentions `/seo:research`, `/seo:write`, or another `/seo:*` command, run the
 equivalent workflow from this skill.
 
 The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
-`optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, and
-`performance-review`. Preserve the argument after the selector unchanged.
+`optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, `performance-review`, `audit`, `quick-wins`,
+`ai-visibility`, and `agent-readiness`. Preserve the argument after the selector unchanged.
 
 ## Shared Ground Rules
 
@@ -63,6 +63,10 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Audit formatting controls | `/seo:scrub [file]` | Read-only formatting report |
 | Fetch SEO data | `/seo:data [type]` | Data-backed recommendations |
 | Review performance | `/seo:performance-review [days]` | `research/seo:performance-review-[YYYY-MM-DD].md` |
+| Technical SEO audit | `/seo:audit [domain]` | `research/audit-[site-slug]-[YYYY-MM-DD].md` |
+| Search Console quick wins | `/seo:quick-wins [domain or export path]` | `research/quick-wins-[site-slug]-[YYYY-MM-DD].md` |
+| AI answer engine visibility | `/seo:ai-visibility [domain]` | `research/ai-visibility-[site-slug]-[YYYY-MM-DD].csv` plus a short report |
+| Agent readiness | `/seo:agent-readiness [domain]` | `research/agent-readiness-[site-slug]-[YYYY-MM-DD].md` and drafts under `drafts/` |
 
 ## Research Workflow
 
@@ -77,7 +81,9 @@ Use this when the user asks for topic research, keyword research, competitor ana
 4. Compare the top 10 SERP results for common sections, word count, content gaps, featured snippet opportunities, and unique angles.
 5. Cross-check context files for brand voice, product positioning, internal links, target keywords, and SEO requirements.
 6. Produce a research brief with SEO foundation, competitive landscape, recommended outline, statistics to include, source URLs, internal linking strategy, meta preview, and next steps.
-7. Save to `research/brief-[topic-slug]-[YYYY-MM-DD].md`.
+7. For buying-intent topics (pricing and limits, "X vs Y", "X alternative", migration guides, cost queries), record each competitor claim from that competitor's own pricing or docs page with the claim, URL, and date accessed. Leave out anything you cannot verify.
+8. Record the length benchmark from the live top 10 and the first-hand element the article will contain (own test, own numbers, or a method at a stable URL). If none exists, ask the user for one.
+9. Save to `research/brief-[topic-slug]-[YYYY-MM-DD].md`.
 
 ## Writing Workflow
 
@@ -86,16 +92,18 @@ Use this when the user asks to create a new long-form article.
 1. Read the relevant research brief if available.
 2. Load brand voice, writing examples, style guide, SEO guidelines, target keywords, internal links, and product features from `context/`.
 3. Search for current statistics, examples, best practices, authoritative sources, and competitor gaps before drafting.
-4. Write a complete 2000-3000+ word markdown article with:
+4. Set the length from the live top 10 and the search intent recorded in the brief; there is no fixed word target. Write a complete markdown article with:
    - H1 containing the primary keyword naturally
-   - 150-200 word introduction with hook, problem, promise, and keyword in the first 100 words
-   - 4-7 H2 sections with useful H3 subsections
+   - an introduction that answers the question in the first 40 to 120 words, with the keyword in the first 100 words
+   - question-style H2 sections with useful H3 subsections as the topic needs
    - 3-5 internal links and 2-3 authoritative external links
-   - practical examples, data, and clear takeaways
-   - conclusion with a relevant CTA
-5. Include frontmatter or a metadata block with meta title, meta description, primary keyword, secondary keywords, URL slug, links, and word count.
+   - at least one first-hand element: your own test, your own numbers, or a method published at a stable URL
+   - a dated source URL for every statistic; drop any number you cannot trace
+   - for buying-intent pages: a plain Markdown comparison table, claims taken from each competitor's own page with the date accessed, and never the user's product ranked first in a roundup
+   - practical examples, clear takeaways, and a conclusion with a relevant CTA
+5. Include frontmatter or a metadata block with meta title, meta description, primary keyword, secondary keywords, URL slug, links, and word count and the length benchmark.
 6. Add an SEO checklist covering keyword placement, links, metadata lengths, word count, hierarchy, readability, and CTA.
-7. Save to `drafts/[topic-slug]-[YYYY-MM-DD].md`.
+7. Save to `drafts/[topic-slug]-[YYYY-MM-DD].md`. When the user asks, also save draft `llms.txt` and `SKILL.md` files for the site as new files under `drafts/` (see the Agent Readiness Workflow); never publish them.
 8. Dispatch the five established post-write agents: `content-analyzer`,
    `seo-optimizer`, `meta-creator`, `internal-linker`, and `keyword-mapper`.
    Preserve their distinct reports: content analysis, SEO recommendations,
@@ -158,7 +166,9 @@ Use this for final SEO review before publishing.
    priority fixes, quick wins, strategic improvements, meta options, link
    recommendations, keyword distribution, final checklist, and publishing
    readiness.
-7. Save to `drafts/optimization-report-[topic-slug]-[YYYY-MM-DD].md`.
+7. Check that length fits the live top 10 and intent, that a first-hand element exists, and that every statistic has a dated source URL.
+8. When the user asks, include draft `llms.txt` and `SKILL.md` files for the optimized site in the report as new files under `drafts/`.
+9. Save to `drafts/optimization-report-[topic-slug]-[YYYY-MM-DD].md`.
 
 ## Analyze Existing Workflow
 
@@ -226,7 +236,44 @@ data calls, name the requested scope and check configuration:
 - `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD`
 - `AHREFS_API_KEY`
 
+Cross-check third-party data: for rank, SERP, or keyword data from DataForSEO or Ahrefs, pick a sample of 5 to 10 keywords, run a live search for each, and compare the live top results and positions with the provider's values. Flag every difference (bad fetches, location or device mismatch, stale cache) in the output and label the affected figures as unverified.
+
 If no data sources are configured, respond with setup guidance and explain what each source provides. Do not attempt a Ruby call that is guaranteed to fail. If some sources are configured, return partial results and clearly label missing sources.
+
+## Audit Workflow
+
+Use this when the user asks for a technical SEO audit of a domain. Read-only.
+
+1. Gather the domain, a one-line product description, and 3 to 5 comparable sites; state any assumption.
+2. Dispatch the bundled `audit` agent: crawl basics, `robots.txt` and AI crawler rules, sitemap sampling, page checks, rendered-HTML check, redirect chains, duplicate intent, and structured data.
+3. Return a table of URL, issue, fix, effort, and priority, plus the three highest-impact findings.
+4. Save to `research/audit-[site-slug]-[YYYY-MM-DD].md`. Ask before any edit; never change a live site or request indexing.
+
+## Quick Wins Workflow
+
+Use this for Search Console analysis. Run it only after the user provides exports or explicitly selects a configured Search Console source and a named scope. This mode is separate from the `data` type `quick-wins`.
+
+1. Dispatch the bundled `quick-wins` agent on the exports or the named source.
+2. Find pages at positions 5 to 20, mine question, prompt-style, long, and commercial-intent queries, and read the live top 10 for each target query.
+3. Propose titles, headings, answer placement, and internal links as a table (source URL, target URL, anchor, location).
+4. Save to `research/quick-wins-[site-slug]-[YYYY-MM-DD].md` and a re-measurement plan for a month later.
+
+## AI Visibility Workflow
+
+Use this to measure mentions and citations in AI answer engines.
+
+1. Build 20 buyer prompts and run each on each engine separately through an official API or a session the user already signed in.
+2. Dispatch the bundled `ai-visibility` agent to log prompt, engine, mentioned, position, cited URLs, and date to CSV.
+3. Rank cited domains, report gaps and an action list, and show the diff against the previous run.
+4. Outreach to cited page owners and any forum posts are drafts only.
+
+## Agent Readiness Workflow
+
+Use this for `llms.txt`, `SKILL.md`, Markdown responses, registries, and agent-readable docs.
+
+1. Dispatch the bundled `agent-readiness` agent to test `/llms.txt`, `/SKILL.md`, `/.well-known/search`, Markdown content negotiation, and what an agent receives from the homepage and docs.
+2. Draft `llms.txt`, `SKILL.md`, and Markdown doc pages as new files under `drafts/`. Declared, visible instructions to agents are legitimate; hidden text on ordinary pages is not.
+3. Save the report to `research/agent-readiness-[site-slug]-[YYYY-MM-DD].md`. Registry listings and publishing are the user's decision.
 
 ## Performance Review Workflow
 
@@ -265,7 +312,7 @@ Claude Code may run `scripts/ensure-deps.sh` from its SessionStart hook. Codex u
 ## Quality Targets
 
 - Primary keyword density: 1-2%, placed in H1, first 100 words, 2-3 H2s, meta title, and meta description.
-- Article length: 2000+ words, with 2500-3000+ preferred for competitive long-form topics.
+- Article length: set from the live top 10 and search intent; no fixed word target. Include at least one first-hand element and a dated source URL for every statistic.
 - Internal links: 3-5 relevant links with descriptive anchor text.
 - External links: 2-3 authoritative sources for claims and data.
 - Meta title: 50-60 characters.

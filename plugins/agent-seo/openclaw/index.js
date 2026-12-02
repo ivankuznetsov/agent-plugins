@@ -5,6 +5,6 @@
 export default {
   id: "agent-seo",
   name: "Agent SEO",
-  description: "Research, write, fact-check, and optimize long-form SEO content.",
+  description: "Research, write, fact-check, and optimize long-form SEO content; audit technical SEO, Search Console, AI visibility, and agent readiness.",
   register() {},
 };
