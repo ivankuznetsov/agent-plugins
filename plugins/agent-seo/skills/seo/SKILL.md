@@ -1,6 +1,6 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), teach (build a voice profile from samples), or design (layout and UI audit for generic visual tells). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), teach (build a voice profile from samples), design (layout and UI audit for generic visual tells), or detect (optional AI-text detector scoring). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
@@ -26,7 +26,7 @@ equivalent workflow from this skill.
 
 The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 `optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, `performance-review`, `audit`, `quick-wins`,
-`ai-visibility`, `agent-readiness`, `ai-markers`, `teach`, and `design`. Preserve the argument after the selector unchanged.
+`ai-visibility`, `agent-readiness`, `ai-markers`, `teach`, `design`, and `detect`. Preserve the argument after the selector unchanged.
 
 ## Shared Ground Rules
 
@@ -36,6 +36,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 - Save durable artifacts to the existing workspace folders: `research/`, `drafts/`, `rewrites/`, and `published/`.
 - Default to new project-local artifacts. Never overwrite or edit an existing file unless the user explicitly asks to modify that exact path; otherwise return a preview or save a new file under `rewrites/`.
 - Query configured analytics or SEO providers only after the user explicitly selects `data` or `performance-review`. Before the first external query, name the configured sources and requested scope; never reveal credentials or unrelated records in output.
+- Send text to an AI-text detector only when the user selects `detect` or the `humanize` score loop and a detector is configured. Name the detector before the first send. Without `PANGRAM_API_KEY` or `SEO_DETECT_COMMAND`, call nothing and report "no detector configured". Never write detector keys into files or reports.
 - Use lowercase hyphenated slugs and ISO dates in generated filenames.
 - Ruby tools are optional. If Ruby, Bundler, or data source credentials are missing, continue with prompt-driven workflows and give setup guidance instead of failing.
 - Resolve bundled `agents/`, `context/`, `data_sources/`, `hooks/`, and `scripts/`
@@ -69,6 +70,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Detect writing patterns | `/seo:ai-markers [file or text]` | `research/ai-markers-[topic-slug]-[YYYY-MM-DD].md` |
 | Build a voice profile | `/seo:teach [samples]` | `context/voice-profile.md` |
 | Audit page layout and UI | `/seo:design [URL or file]` | `research/design-audit-[page-slug]-[YYYY-MM-DD].md` |
+| Score text with an AI-text detector | `/seo:detect [file or text]` | Score report in chat; "no detector configured" when none is set |
 
 ## Research Workflow
 
@@ -140,6 +142,13 @@ clarity, specificity, rhythm, and brand voice.
 7. Return a preview for supplied text. For a file path, save the revision to
    `rewrites/[topic-slug]-humanized-[YYYY-MM-DD].md` by default. Modify the
    original only when the user explicitly asks to edit that exact path.
+8. Score loop (optional, only when a detector is configured; see the Detect
+   Workflow). Score the original, then revise and rescore for up to 3 rounds.
+   Keep a round only if the score improves and meaning, facts, numbers, URLs,
+   quotations, and citations are unchanged. Stop early when a round does not
+   improve the score. Report the score before and after, the rounds taken, and
+   why the loop stopped. Always say scores are indicative, not proof. If no
+   detector is configured, skip this step and say "no detector configured".
 
 ## Fact-Check Workflow
 
@@ -350,6 +359,26 @@ This workflow was informed by the Unslop project by Damir Sokolovsky
 checklist in `agents/design.md` is original wording written for this
 plugin.
 
+## Detect Workflow
+
+Use this when the user asks for an AI-text detector score, or when `humanize`
+runs its optional score loop. Scores are indicative, not proof.
+
+1. Check configuration. If `PANGRAM_API_KEY` is set, Pangram is the detector
+   (`pangram-4`; the CLI submits the text and polls until `STAGE_SUCCESS`).
+   Otherwise, if `SEO_DETECT_COMMAND` is set, a local command is the detector
+   (it reads text on stdin and prints JSON with `fraction_ai` or `score`).
+   Otherwise report "no detector configured" and stop. Do not call anything
+   and do not fail.
+2. Name the detector to the user, then run `seo-detect --file PATH` (or pipe
+   text). Report `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, and
+   `fraction_human` for Pangram, or the single score for a local command.
+3. State the limits: scores are indicative, not proof; detectors are
+   English-biased and weak against paraphrase, and Fast-DetectGPT has a high
+   false-positive rate at its default threshold. Never claim a text "is" or "is
+   not" AI-written from a score.
+4. Never put detector keys in files or reports.
+
 ## Ruby Analysis Tools
 
 Optional tools live in `data_sources/ruby/bin/`:
@@ -362,6 +391,7 @@ seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
+seo-detect --file article.md --json
 ```
 
 Manual setup:

@@ -89,3 +89,28 @@ Run an explicit, minimal data request and verify that only the intended source
 and property are accessed. If a source is absent or misconfigured, Agent SEO
 returns partial results with setup guidance rather than attempting unrelated
 credentials or failing the whole workflow.
+
+## AI-text detectors (optional)
+
+Used by `seo-detect` and the `humanize` score loop. Scores are indicative, not
+proof. Nothing is called unless one of these is configured, and a missing
+configuration is reported as `no detector configured`, not an error.
+
+```bash
+# Pangram (sends the text to Pangram; model pangram-4)
+export PANGRAM_API_KEY="..."   # set from your secret manager, not from a file
+
+# Or a local command that reads text on stdin and prints {"fraction_ai": 0.0-1.0}
+export SEO_DETECT_COMMAND="python3 $HOME/.config/agent-seo/detect.py"
+```
+
+Open-source options for the local hook and their limits:
+
+| Detector | Notes |
+| --- | --- |
+| Binoculars | Zero-shot, compares two language models; needs local model weights; English-biased; weak against paraphrase. |
+| Fast-DetectGPT | Zero-shot, needs a local model; high false-positive rate at the default threshold, so calibrate on your own human text; English-biased. |
+| OpenAI RoBERTa detector | Older GPT-2-era classifier; weak on current models and on paraphrased text; English only. |
+
+For all detectors: do not treat a score as evidence of authorship, and do not
+use one to accuse a writer. Use it as a hint to review the text.

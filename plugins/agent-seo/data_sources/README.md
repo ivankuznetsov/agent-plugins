@@ -350,3 +350,12 @@ For issues with:
 ---
 
 **Note**: Data sources power the Performance Agent to make data-driven content decisions. Proper setup ensures accurate, actionable insights.
+
+## AI-text detector (optional)
+
+`bin/seo-detect` scores text with Pangram (`PANGRAM_API_KEY`) or a local command
+(`SEO_DETECT_COMMAND`). It never fails when neither is set; it reports
+`no detector configured`. HTTP and command execution are injectable in
+`AgentSeo::AiDetector`, so tests run offline. See `../data-sources-setup.md`
+for limits of each detector. Scores are indicative, not proof.
+

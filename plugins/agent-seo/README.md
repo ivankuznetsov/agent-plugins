@@ -96,6 +96,7 @@ Claude Code users can use these slash commands:
 | `/seo:ai-markers [file]` | Detect writing patterns and quote each match (no authorship claim) |
 | `/seo:teach [samples]` | Build a voice profile from writing samples |
 | `/seo:design [URL or file]` | Audit page layout and UI for generic visual tells (read-only) |
+| `/seo:detect [file or text]` | Optional AI-text detector score (Pangram or a local command); indicative, not proof |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -132,6 +133,33 @@ Use Agent SEO to humanize, fact-check, and optimize the draft.
 
 Each step builds on the previous one. Research saves a brief, writing loads it automatically when available, and review steps work on saved drafts.
 
+## Optional AI-text detector scoring
+
+`seo-detect` and the `humanize` score loop are optional and off unless a
+detector is configured. Scores are **indicative, not proof**. Never put keys in
+files; use a secret manager or a protected shell session.
+
+- **Pangram** (primary): set `PANGRAM_API_KEY`. The CLI POSTs the text to
+  `https://text.external-api.pangram.com/task` with `model: pangram-4` and an
+  `x-api-key` header, then polls `GET /task/{id}` until `STAGE_SUCCESS`. It
+  reports `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, and
+  `fraction_human`. Your text is sent to Pangram.
+- **Local command hook**: set `SEO_DETECT_COMMAND` to a command that reads text
+  on stdin and prints JSON with `fraction_ai` (or `score`) between 0 and 1.
+  Wrap an open-source detector such as Binoculars, Fast-DetectGPT, or the OpenAI
+  RoBERTa detector. Nothing is sent over the network by Agent SEO in this mode.
+- **Neither set**: nothing is called and the result is `no detector configured`
+  (exit status 0).
+
+Limits to keep in mind: detectors are English-biased, weak against paraphrase,
+and can misjudge human text. Fast-DetectGPT has a high false-positive rate at
+its default threshold; the OpenAI RoBERTa detector is older and was trained on
+GPT-2 output. Treat all scores as a hint to review, not a verdict.
+
+`humanize` runs up to 3 revision rounds only when a detector is configured. It
+reports the score before and after, stops early when the score stops improving,
+and rejects any round that changes numbers, URLs, or quotations.
+
 ## Optional Ruby Analysis Tools
 
 Ruby tools live in `data_sources/ruby/bin/`:
@@ -144,6 +172,7 @@ seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
+seo-detect --file article.md --json
 ```
 
 `seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to

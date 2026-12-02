@@ -23,6 +23,18 @@
   precision, recall, false-positive rate, and clean-rewrite damage rate.
 - `teach` mode builds `context/voice-profile.md` from writing samples.
   `humanize` follows that profile when it is present.
+- `detect` mode and `seo-detect` CLI: optional AI-text detector scoring.
+  Pangram is used when `PANGRAM_API_KEY` is set (`pangram-4`; returns
+  `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, `fraction_human`).
+  Otherwise a local command named by `SEO_DETECT_COMMAND` can wrap an
+  open-source detector (Binoculars, Fast-DetectGPT, the OpenAI RoBERTa
+  detector). With neither set, nothing is called and the result is "no
+  detector configured". Scores are indicative, not proof. HTTP calls are
+  injectable, so tests use stubs.
+- `humanize` score loop: when a detector is configured, up to 3 rounds with
+  before and after scores, early stop when the score stops improving, and a
+  facts check (numbers, URLs, quotes) that rejects any round that changes
+  them. New `agents/humanize.md`.
 - `design` mode audits a published page's layout and UI for generic visual
   tells (candy gradients, glows, emoji labels, uneven spacing, shouty copy,
   tracked uppercase labels). It proposes a direction and is read-only by

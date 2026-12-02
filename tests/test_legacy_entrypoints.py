@@ -81,12 +81,30 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_canonical_skill_preserves_all_modes_and_orchestration(self):
         body = (REPO_ROOT / "plugins/agent-seo/skills/seo/SKILL.md").read_text().lower()
-        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design"):
+        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design", "detect"):
             self.assertIn(f"`{mode}`", body)
         for phrase in ("content-analyzer", "seo-optimizer", "meta-creator", "internal-linker", "keyword-mapper", "read-only formatting audit", "explicitly asks to modify that exact path"):
             self.assertIn(phrase, body)
         for pattern in (r"50%\s+impact", r"30%\s+effort", r"20%\s+confidence"):
             self.assertRegex(body, pattern)
+
+    def test_seo_detector_is_optional_documented_and_keyless(self):
+        plugin_root = REPO_ROOT / "plugins/agent-seo"
+        skill = (plugin_root / "skills/seo/SKILL.md").read_text()
+        humanize = (plugin_root / "agents/humanize.md").read_text()
+        detector = (plugin_root / "data_sources/ruby/lib/agent_seo/ai_detector.rb").read_text()
+        for body in (skill, humanize):
+            self.assertIn("no detector configured", body)
+            self.assertIn("not proof", body)
+        self.assertIn("3 rounds", skill)
+        self.assertIn("pangram-4", detector)
+        self.assertIn("PANGRAM_API_KEY", detector)
+        for path in plugin_root.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".rb", ".json", ".example", ""} and "output" not in path.parts:
+                text = path.read_text(errors="ignore")
+                self.assertNotRegex(text, r"PANGRAM_API_KEY\s*=\s*[\"']?(?!your_|\.\.\.|\$)[A-Za-z0-9_-]{16,}", str(path))
+        env_example = (plugin_root / ".env.example").read_text()
+        self.assertIn("# PANGRAM_API_KEY=your_pangram_key_here", env_example)
 
     def test_seo_workflows_reference_only_shipped_ruby_tools(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"

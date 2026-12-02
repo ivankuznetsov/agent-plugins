@@ -95,6 +95,7 @@ Analyze an existing URL or local article
 Rewrite outdated content
 Run a final optimization pass
 Fetch quick-win keyword data
+Score a draft with an optional AI-text detector
 ```
 
 In Claude Code these map to `/seo:*` commands. In Codex, Pi, and OpenClaw, ask
@@ -102,6 +103,14 @@ for Agent SEO by name and describe the workflow.
 
 Agent SEO writes new project-local artifacts by default. It edits an existing
 file only when you explicitly ask it to modify that exact path.
+
+## Optional detector scoring
+
+Set `PANGRAM_API_KEY` (Pangram) or `SEO_DETECT_COMMAND` (a local detector
+command) in your session, not in a file. Then `/seo:detect drafts/topic.md` or
+`humanize` can report before and after scores. With neither set, Agent SEO
+calls nothing and says "no detector configured". Scores are indicative, not
+proof.
 
 ## More Detail
 
