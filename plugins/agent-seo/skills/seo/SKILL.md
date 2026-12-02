@@ -1,6 +1,6 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), or teach (build a voice profile from samples). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), teach (build a voice profile from samples), or design (layout and UI audit for generic visual tells). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
@@ -26,7 +26,7 @@ equivalent workflow from this skill.
 
 The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 `optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, `performance-review`, `audit`, `quick-wins`,
-`ai-visibility`, `agent-readiness`, `ai-markers`, and `teach`. Preserve the argument after the selector unchanged.
+`ai-visibility`, `agent-readiness`, `ai-markers`, `teach`, and `design`. Preserve the argument after the selector unchanged.
 
 ## Shared Ground Rules
 
@@ -68,6 +68,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Agent readiness | `/seo:agent-readiness [domain]` | `research/agent-readiness-[site-slug]-[YYYY-MM-DD].md` and drafts under `drafts/` |
 | Detect writing patterns | `/seo:ai-markers [file or text]` | `research/ai-markers-[topic-slug]-[YYYY-MM-DD].md` |
 | Build a voice profile | `/seo:teach [samples]` | `context/voice-profile.md` |
+| Audit page layout and UI | `/seo:design [URL or file]` | `research/design-audit-[page-slug]-[YYYY-MM-DD].md` |
 
 ## Research Workflow
 
@@ -325,6 +326,29 @@ Use this when the user wants a voice profile built from writing samples.
 3. Save to `context/voice-profile.md` when that file is missing or is still
    the blank template. If a filled profile already exists, save
    `context/voice-profile-[YYYY-MM-DD].md` and ask before replacing it.
+
+## Design Workflow
+
+Use this when the user wants an audit of a published page's layout or UI for
+generic, AI-looking visual tells.
+
+1. Dispatch the bundled `design` agent on the URL, screenshots, or local
+   HTML, CSS, or component files.
+2. List each tell with where it lives: candy gradients, glows and blobs,
+   emoji or sparkle labels, uneven spacing, shouty interchangeable copy,
+   and tracked uppercase labels, plus the other items in the agent
+   checklist.
+3. Propose a direction taken from the product itself (character, quiet
+   palette, the one or two moments that should carry craft, type, spacing,
+   and a specific headline). Do not start edits.
+4. Save to `research/design-audit-[page-slug]-[YYYY-MM-DD].md`. This mode
+   is read-only by default. Later visual or code changes need an explicit
+   request and a named path.
+
+This workflow was informed by the Unslop project by Damir Sokolovsky
+(https://github.com/heydamir/unslop), licensed under CC BY 4.0. The
+checklist in `agents/design.md` is original wording written for this
+plugin.
 
 ## Ruby Analysis Tools
 

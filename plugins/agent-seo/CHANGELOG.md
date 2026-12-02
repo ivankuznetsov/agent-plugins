@@ -23,6 +23,11 @@
   precision, recall, false-positive rate, and clean-rewrite damage rate.
 - `teach` mode builds `context/voice-profile.md` from writing samples.
   `humanize` follows that profile when it is present.
+- `design` mode audits a published page's layout and UI for generic visual
+  tells (candy gradients, glows, emoji labels, uneven spacing, shouty copy,
+  tracked uppercase labels). It proposes a direction and is read-only by
+  default. Informed by Unslop by Damir Sokolovsky (CC BY 4.0); the checklist
+  wording in this plugin is original.
 
 ### Fixed
 

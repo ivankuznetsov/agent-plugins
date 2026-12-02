@@ -95,6 +95,7 @@ Claude Code users can use these slash commands:
 | `/seo:scrub [file]` | Audit formatting controls (optional cleaned copy under `rewrites/`) |
 | `/seo:ai-markers [file]` | Detect writing patterns and quote each match (no authorship claim) |
 | `/seo:teach [samples]` | Build a voice profile from writing samples |
+| `/seo:design [URL or file]` | Audit page layout and UI for generic visual tells (read-only) |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 

@@ -81,7 +81,7 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_canonical_skill_preserves_all_modes_and_orchestration(self):
         body = (REPO_ROOT / "plugins/agent-seo/skills/seo/SKILL.md").read_text().lower()
-        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach"):
+        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design"):
             self.assertIn(f"`{mode}`", body)
         for phrase in ("content-analyzer", "seo-optimizer", "meta-creator", "internal-linker", "keyword-mapper", "read-only formatting audit", "explicitly asks to modify that exact path"):
             self.assertIn(phrase, body)

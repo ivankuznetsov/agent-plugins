@@ -123,6 +123,7 @@
         {"platform": "claude", "name": "seo:analyze-existing", "path": "commands/seo:analyze-existing.md", "mode": "analyze-existing", "usage": ["/seo:analyze-existing [URL or file path]"], "arguments": "[URL or file path]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:audit", "path": "commands/seo:audit.md", "mode": "audit", "usage": ["/seo:audit [domain]"], "arguments": "[domain]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:data", "path": "commands/seo:data.md", "mode": "data", "usage": ["/seo:data [type] [arguments]"], "arguments": "[type] [arguments]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:design", "path": "commands/seo:design.md", "mode": "design", "usage": ["/seo:design [URL or file]"], "arguments": "[URL or file]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:fact-check", "path": "commands/seo:fact-check.md", "mode": "fact-check", "usage": ["/seo:fact-check [file path or paste text]"], "arguments": "[file path or paste text]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:humanize", "path": "commands/seo:humanize.md", "mode": "humanize", "usage": ["/seo:humanize [file path or paste text]"], "arguments": "[file path or paste text]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:optimize", "path": "commands/seo:optimize.md", "mode": "optimize", "usage": ["/seo:optimize [article file]"], "arguments": "[article file]", "pass_arguments": true},

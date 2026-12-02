@@ -43,7 +43,7 @@ plugin directory so a copied package does not depend on the repository root.
 | Plugin | Claude Code | Codex | Pi | OpenClaw |
 | --- | --- | --- | --- | --- |
 | Agent Reviewer | `/reviewer:extract`, `/reviewer:review`, `/reviewer:update` | `$agent-reviewer:agent-reviewer` | `agent-reviewer` | `agent-reviewer` |
-| Agent SEO | sixteen `/seo:*` commands | `$agent-seo:agent-seo` | `agent-seo` | `agent-seo` |
+| Agent SEO | seventeen `/seo:*` commands | `$agent-seo:agent-seo` | `agent-seo` | `agent-seo` |
 | Agent Writing | seven existing `/write:*` commands | `$agent-writing:agent-writing` | `agent-writing` | `agent-writing` |
 | LLM Wiki | `bootstrap`, `upgrade`, `research`, `wiki-plan`, `wiki-status` | `$llm-wiki:<skill>` | `wiki-bootstrap`, `wiki-upgrade`, `wiki-research`, `wiki-plan`, `wiki-status` | `wiki-bootstrap`, `wiki-upgrade`, `wiki-research`, `wiki-plan`, `wiki-status` |
 | Screenote | `/screenote`, `/snapshot`, `/feedback` | `$screenote:<skill>` | `screenote`, `snapshot`, `feedback` | `screenote`, `snapshot`, `feedback` |
