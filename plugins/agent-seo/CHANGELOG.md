@@ -33,6 +33,14 @@
   article needs a first-hand element and a dated source URL per statistic.
 - `context/` files and agent prompts are brand-neutral templates; Castos
   material lives only under `examples/castos/`.
+- The ground rule that required preserving authorship, provenance, and AI-use
+  disclosures is removed. `humanize` still preserves meaning, facts, and source
+  citations, and may revise freely for clarity, rhythm, specificity, and brand
+  voice.
+- `scrub` and `seo-scrub` stay a read-only formatting audit by default. An
+  explicit `--clean` or `--output` writes a cleaned copy under `rewrites/`
+  (in-place only when the user names that exact path). Path confinement from
+  2.1.0 / todo 002 still applies to the destination.
 
 ## [2.0.1] - 2026-07-20
 

@@ -11,8 +11,11 @@ options = {}
 parser = OptionParser.new do |opts|
   opts.banner = 'Usage: seo-scrub [options]'
   opts.separator ''
-  opts.separator 'Audit formatting controls and em dashes without changing content.'
-  opts.separator 'The legacy command name is retained for compatibility.'
+  opts.separator 'Audit formatting controls and em dashes. The default is a'
+  opts.separator 'read-only report. Pass --output or --clean to write a cleaned'
+  opts.separator 'copy (format controls removed, em dashes replaced with " - ").'
+  opts.separator 'By default the copy is written under rewrites/. The source is'
+  opts.separator 'changed only when --output names that exact path.'
   opts.separator ''
   opts.separator 'Options:'
 
@@ -22,8 +25,12 @@ parser = OptionParser.new do |opts|
 
   opts.on('--stats', 'Retained for compatibility; the human report already includes statistics')
 
-  opts.on('-o', '--output FILE', 'Unsupported in 2.0; the audit never writes files') do |file|
+  opts.on('-o', '--output FILE', 'Write a cleaned Markdown copy to this path (must stay inside the working directory)') do |file|
     options[:output] = file
+  end
+
+  opts.on('--clean', 'Write a cleaned copy to rewrites/<stem>-scrubbed.md when --output is omitted') do
+    options[:clean] = true
   end
 
   opts.on('--json', 'Output audit statistics as JSON') do
@@ -43,20 +50,31 @@ rescue OptionParser::ParseError => e
   exit 2
 end
 
-if options[:output]
-  warn 'Error: --output was removed in Agent SEO 2.0; the formatting audit is read-only.'
-  exit 2
-end
+write_requested = !options[:output].nil? || options[:clean]
 
 begin
   stats = if options[:file]
-            AgentSeo::ContentScrubber.scrub_file(options[:file])
-          elsif !$stdin.tty?
-            _unchanged_content, stdin_stats = AgentSeo::ContentScrubber.new.scrub($stdin.read)
-            stdin_stats
+            AgentSeo::ContentScrubber.scrub_file(
+              options[:file],
+              output_path: options[:output],
+              clean: write_requested
+            )
           else
-            warn 'Error: No content provided. Use -f FILE or pipe content to stdin.'
-            exit 1
+            if $stdin.tty?
+              warn 'Error: No content provided. Use -f FILE or pipe content to stdin.'
+              exit 1
+            end
+            input = $stdin.read
+            if write_requested
+              unless options[:output]
+                warn 'Error: writing a cleaned copy from stdin requires --output FILE.'
+                exit 1
+              end
+              AgentSeo::ContentScrubber.write_cleaned_content(input, options[:output])
+            else
+              _unchanged_content, stdin_stats = AgentSeo::ContentScrubber.new.scrub(input)
+              stdin_stats
+            end
           end
 rescue ArgumentError, SystemCallError, Encoding::InvalidByteSequenceError, Encoding::UndefinedConversionError => e
   warn "Error: #{e.message}"

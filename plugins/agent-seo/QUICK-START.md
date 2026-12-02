@@ -78,7 +78,7 @@ Research briefs are saved in `research/`. Drafts are saved in `drafts/`.
 
 ## Optional Ruby Tools
 
-Core workflows do not require Ruby. Install the optional local analysis tools only if you want keyword density, readability, SEO quality, search intent, and the read-only formatting audit CLI:
+Core workflows do not require Ruby. Install the optional local analysis tools only if you want keyword density, readability, SEO quality, search intent, and the formatting-audit CLI (read-only by default, with an optional cleaned copy):
 
 ```bash
 cd data_sources/ruby
@@ -101,8 +101,7 @@ In Claude Code these map to `/seo:*` commands. In Codex, Pi, and OpenClaw, ask
 for Agent SEO by name and describe the workflow.
 
 Agent SEO writes new project-local artifacts by default. It edits an existing
-file only when you explicitly ask it to modify that exact path, and it preserves
-authorship, provenance, and AI-use disclosures.
+file only when you explicitly ask it to modify that exact path.
 
 ## More Detail
 

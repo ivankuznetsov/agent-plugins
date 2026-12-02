@@ -92,7 +92,7 @@ Claude Code users can use these slash commands:
 | `/seo:optimize [file]` | Final SEO optimization |
 | `/seo:rewrite [topic]` | Update existing content |
 | `/seo:analyze-existing [URL or file]` | Analyze content for improvements |
-| `/seo:scrub [file]` | Run a read-only formatting-control audit |
+| `/seo:scrub [file]` | Audit formatting controls (optional cleaned copy under `rewrites/`) |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -141,8 +141,10 @@ seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
 ```
 
-Agent SEO 2.0 makes `seo-scrub` a read-only audit. See
-[`MIGRATION-2.0.md`](MIGRATION-2.0.md) before upgrading automation from 1.x.
+`seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to
+write a cleaned copy under `rewrites/` (in-place only when `--output` names the
+source path). See [`MIGRATION-2.0.md`](MIGRATION-2.0.md) for the 2.0 audit
+schema and the 2.1 write path.
 
 Manual setup:
 

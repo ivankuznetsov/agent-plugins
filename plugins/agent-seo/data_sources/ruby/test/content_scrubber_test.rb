@@ -4,7 +4,7 @@ require_relative 'test_helper'
 require 'fileutils'
 require 'tmpdir'
 
-# Exercises the read-only Ruby formatting audit contract.
+# Exercises the Ruby formatting audit and optional clean-write contract.
 class ContentScrubberTest < Minitest::Test
   def setup
     @scrubber = AgentSeo::ContentScrubber.new
@@ -84,15 +84,103 @@ class ContentScrubberTest < Minitest::Test
     end
   end
 
-  def test_scrub_file_rejects_output_path
+  def test_clean_removes_format_controls_and_replaces_em_dashes
+    source = "Hello\u200Bworld—still here"
+    cleaned, stats = @scrubber.clean(source)
+
+    assert_equal 'Helloworld - still here', cleaned
+    assert_equal true, stats[:content_changed]
+    assert_equal 1, stats[:format_controls_detected]
+    assert_equal 1, stats[:emdashes_detected]
+    assert_equal source, @scrubber.scrub(source).first
+  end
+
+  def test_clean_content_helper_returns_cleaned_text
+    source = "Keep\u200Bthis—changed"
+    assert_equal 'Keepthis - changed', AgentSeo::ContentScrubber.clean_content(source)
+    assert_equal source, AgentSeo::ContentScrubber.scrub_content(source)
+  end
+
+  def test_clean_collapses_spaced_em_dashes
+    assert_equal 'left - right', AgentSeo::ContentScrubber.clean_content('left — right')
+  end
+
+  def test_scrub_file_with_output_writes_new_file_and_leaves_source
     in_project_dir do |dir|
-      write_markdown(File.join(dir, 'article.md'), 'text')
+      write_markdown(File.join(dir, 'article.md'), "Keep\u200Bthis—unchanged")
+
+      stats = AgentSeo::ContentScrubber.scrub_file('article.md', output_path: 'rewrites/article-scrubbed.md')
+
+      assert_equal "Keep\u200Bthis—unchanged", File.read('article.md', encoding: 'UTF-8')
+      assert_equal 'Keepthis - unchanged', File.read('rewrites/article-scrubbed.md', encoding: 'UTF-8')
+      assert_equal true, stats[:content_changed]
+      assert_equal File.expand_path('rewrites/article-scrubbed.md'), stats[:output_path]
+    end
+  end
+
+  def test_scrub_file_clean_defaults_to_rewrites
+    in_project_dir do |_dir|
+      write_markdown(File.join(Dir.pwd, 'drafts', 'topic.md'), "Hello\u200B")
+
+      stats = AgentSeo::ContentScrubber.scrub_file('drafts/topic.md', clean: true)
+
+      assert_equal "Hello\u200B", File.read('drafts/topic.md', encoding: 'UTF-8')
+      assert_equal 'Hello', File.read('rewrites/topic-scrubbed.md', encoding: 'UTF-8')
+      assert_equal File.expand_path('rewrites/topic-scrubbed.md'), stats[:output_path]
+    end
+  end
+
+  def test_scrub_file_refuses_to_overwrite_existing_output
+    in_project_dir do |_dir|
+      write_markdown(File.join(Dir.pwd, 'article.md'), "Hello\u200B")
+      write_markdown(File.join(Dir.pwd, 'rewrites', 'existing.md'), 'already here')
 
       error = assert_raises(ArgumentError) do
-        AgentSeo::ContentScrubber.scrub_file('article.md', output_path: 'cleaned.md')
+        AgentSeo::ContentScrubber.scrub_file('article.md', output_path: 'rewrites/existing.md')
       end
+      assert_includes error.message, 'overwrite'
+      assert_equal 'already here', File.read('rewrites/existing.md', encoding: 'UTF-8')
+    end
+  end
 
-      assert_includes error.message, 'read-only'
+  def test_scrub_file_allows_in_place_write_when_output_is_the_input_path
+    in_project_dir do |_dir|
+      write_markdown(File.join(Dir.pwd, 'article.md'), "Hello\u200B—there")
+
+      stats = AgentSeo::ContentScrubber.scrub_file('article.md', output_path: 'article.md')
+
+      assert_equal 'Hello - there', File.read('article.md', encoding: 'UTF-8')
+      assert_equal true, stats[:content_changed]
+    end
+  end
+
+  def test_scrub_file_rejects_output_outside_project
+    Dir.mktmpdir('agent-seo-outside') do |outside|
+      in_project_dir do |_dir|
+        write_markdown(File.join(Dir.pwd, 'article.md'), 'Hello')
+        dest = File.join(outside, 'cleaned.md')
+
+        error = assert_raises(AgentSeo::ContentScrubber::PathNotAllowedError) do
+          AgentSeo::ContentScrubber.scrub_file('article.md', output_path: dest)
+        end
+        assert_includes error.message, 'outside the working directory'
+        refute File.exist?(dest)
+      end
+    end
+  end
+
+  def test_scrub_file_rejects_output_traversal
+    Dir.mktmpdir('agent-seo-outside') do |outside|
+      in_project_dir do |_dir|
+        write_markdown(File.join(Dir.pwd, 'article.md'), 'Hello')
+        dest = File.join('..', File.basename(outside), 'cleaned.md')
+
+        error = assert_raises(AgentSeo::ContentScrubber::PathNotAllowedError) do
+          AgentSeo::ContentScrubber.scrub_file('article.md', output_path: dest)
+        end
+        assert_includes error.message, 'outside the working directory'
+        refute File.exist?(File.join(outside, 'cleaned.md'))
+      end
     end
   end
 

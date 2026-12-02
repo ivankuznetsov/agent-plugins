@@ -1,6 +1,6 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), or agent-readiness (llms.txt, SKILL.md, Markdown for agents). Do not select it for generic writing or analytics discussion. The legacy scrub mode performs a read-only formatting audit. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), or agent-readiness (llms.txt, SKILL.md, Markdown for agents). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
@@ -35,7 +35,6 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 - Load available context files from `context/` before writing or optimizing: `brand-voice.md`, `writing-examples.md`, `style-guide.md`, `seo-guidelines.md`, `target-keywords.md`, `internal-links-map.md`, `features.md`, and `competitor-analysis.md`.
 - Save durable artifacts to the existing workspace folders: `research/`, `drafts/`, `rewrites/`, and `published/`.
 - Default to new project-local artifacts. Never overwrite or edit an existing file unless the user explicitly asks to modify that exact path; otherwise return a preview or save a new file under `rewrites/`.
-- Preserve authorship, provenance, and AI-use disclosures. Editorial revision may improve clarity, rhythm, specificity, and brand voice, but must never conceal origin or misrepresent authorship.
 - Query configured analytics or SEO providers only after the user explicitly selects `data` or `performance-review`. Before the first external query, name the configured sources and requested scope; never reveal credentials or unrelated records in output.
 - Use lowercase hyphenated slugs and ISO dates in generated filenames.
 - Ruby tools are optional. If Ruby, Bundler, or data source credentials are missing, continue with prompt-driven workflows and give setup guidance instead of failing.
@@ -60,7 +59,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Optimize a draft | `/seo:optimize [file]` | `drafts/optimization-report-[topic-slug]-[YYYY-MM-DD].md` |
 | Analyze existing content | `/seo:analyze-existing [URL or file]` | `research/analysis-[post-slug]-[YYYY-MM-DD].md` |
 | Rewrite content | `/seo:rewrite [topic or analysis]` | `rewrites/[topic-slug]-rewrite-[YYYY-MM-DD].md` |
-| Audit formatting controls | `/seo:scrub [file]` | Read-only formatting report |
+| Audit or clean formatting controls | `/seo:scrub [file]` | Read-only formatting report, or a cleaned copy under `rewrites/` when requested |
 | Fetch SEO data | `/seo:data [type]` | Data-backed recommendations |
 | Review performance | `/seo:performance-review [days]` | `research/seo:performance-review-[YYYY-MM-DD].md` |
 | Technical SEO audit | `/seo:audit [domain]` | `research/audit-[site-slug]-[YYYY-MM-DD].md` |
@@ -125,8 +124,8 @@ clarity, specificity, rhythm, and brand voice.
    restatement, hedging, throat-clearing, chatbot artifacts, decorative
    styling, em-dash overuse, and generic conclusions.
 3. Replace overused em dashes and decorative styling when they reduce clarity.
-4. Preserve meaning, facts, source citations, brand voice, the target audience,
-   and every authorship, provenance, or AI-use disclosure.
+4. Preserve meaning, facts, and source citations. Revise freely for clarity,
+   rhythm, specificity, and brand voice.
 5. Add specificity, varied rhythm, concrete examples, and practical judgments where the draft is generic.
 6. Return a preview for supplied text. For a file path, save the revision to
    `rewrites/[topic-slug]-humanized-[YYYY-MM-DD].md` by default. Modify the
@@ -198,20 +197,26 @@ Use this when the user asks to refresh or improve existing content.
 
 ## Scrub Workflow
 
-The legacy `scrub` selector is a **read-only formatting audit**. Use it only on
-an existing Markdown file. Refuse a missing path, directory, non-Markdown
-input, symlink, or any path whose real location is outside the invocation
-working directory (including `../` traversal and symlinked directories).
+The `scrub` selector is a **formatting audit** of an existing Markdown file,
+read-only by default. Refuse a missing path, directory, non-Markdown input,
+symlink, or any path whose real location is outside the invocation working
+directory (including `../` traversal and symlinked directories).
 
 1. Read the file without changing its contents or permissions.
 2. Count Unicode category `Cf` format-control characters and em dashes. Report
    their line and column locations so the user can distinguish intentional
-   language/formatting characters from accidental artifacts.
-3. Do not remove characters, rewrite punctuation, create a cleaned copy, or
-   strip authorship/provenance markers. Never infer permission to transform the
-   file from the command name.
-4. Return the report in chat. The optional Ruby `seo-scrub` compatibility CLI
+   punctuation from accidental artifacts.
+3. By default, do not remove characters, rewrite punctuation, or create a
+   cleaned copy. Return the report in chat. The optional Ruby `seo-scrub` CLI
    performs the same read-only audit and reports `content_changed: false`.
+4. If the user explicitly asks to clean the file, or passes `--output` or
+   `--clean` to `seo-scrub`, write a cleaned copy that removes format-control
+   characters and replaces em dashes with a spaced hyphen (` - `). Save it as
+   a new file under `rewrites/[topic-slug]-scrubbed-[YYYY-MM-DD].md` by
+   default (`seo-scrub --clean` uses `rewrites/<stem>-scrubbed.md`). Never
+   overwrite or edit the source, or any other existing file, unless the user
+   names that exact path. Validate the output path the same way as the input:
+   it must stay inside the working directory.
 
 ## Data Workflow
 
@@ -318,4 +323,4 @@ Claude Code may run `scripts/ensure-deps.sh` from its SessionStart hook. Codex u
 - Meta title: 50-60 characters.
 - Meta description: 150-160 characters.
 - Readability: 8th-10th grade, short paragraphs, varied sentence rhythm.
-- Editorial quality: no filler, chatbot artifacts, inflated language, or unsupported claims; preserve provenance disclosures.
+- Editorial quality: no filler, chatbot artifacts, inflated language, or unsupported claims.
