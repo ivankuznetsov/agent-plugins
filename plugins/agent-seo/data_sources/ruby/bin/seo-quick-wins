@@ -1,0 +1,68 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'agent_seo'
+require 'json'
+require 'optparse'
+
+options = { days: 30, limit: 50, sources: [] }
+
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: seo-quick-wins --gsc [--ahrefs] --days N [options]'
+  opts.separator ''
+  opts.separator 'Reads Search Console (and optionally Ahrefs top pages and keywords) through'
+  opts.separator 'DataAggregator for the quick-wins mode. Read-only. You must select each source:'
+  opts.separator 'with no --gsc or --ahrefs nothing is called and the mode should use exports.'
+  opts.separator ''
+  opts.separator 'Options:'
+
+  opts.on('--gsc', 'Use Search Console (needs GSC_SITE_URL and GSC_CREDENTIALS_PATH)') { options[:sources] << :gsc }
+  opts.on('--ahrefs', 'Also use Ahrefs top pages and keywords (needs AHREFS_API_KEY)') { options[:sources] << :ahrefs }
+  opts.on('--days N', Integer, 'Date range in days (default 30)') { |v| options[:days] = v }
+  opts.on('--limit N', Integer, 'Rows per source (default 50)') { |v| options[:limit] = v }
+  opts.on('--domain DOMAIN', 'Domain for Ahrefs (defaults to the GSC_SITE_URL host)') { |v| options[:domain] = v }
+  opts.on('--json', 'Output as JSON') { options[:json] = true }
+  opts.on('-h', '--help', 'Show this help message') do
+    puts opts
+    exit
+  end
+end
+
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  warn "Error: #{e.message}"
+  exit 2
+end
+
+if options[:sources].empty?
+  message = 'no data source selected; nothing was called. Use exports, or pass --gsc (and optionally --ahrefs).'
+  if options[:json]
+    puts JSON.pretty_generate(status: 'no_source_selected', message: message)
+  else
+    puts message
+  end
+  exit 0
+end
+
+AgentSeo.logger.level = Logger::ERROR
+aggregator = AgentSeo::DataAggregator.new(sources: options[:sources])
+result = aggregator.get_quick_wins_data(days: options[:days], limit: options[:limit], domain: options[:domain])
+result[:selected_sources] = options[:sources].map(&:to_s)
+# Selected but not configured sources are labelled missing by DataAggregator.
+
+if options[:json]
+  puts JSON.pretty_generate(result)
+else
+  puts "Quick-wins data for the last #{result[:period_days]} days"
+  result[:sources].each { |s| puts "Source: #{s[:name]}: #{s[:status]} (#{s[:detail]})" }
+  result[:missing_sources].each { |m| puts "Missing source: #{m}" }
+  (result[:gsc] || []).first(options[:limit]).each do |row|
+    puts format('  %-50s pos %-5.1f impr %-7d clicks %d', row[:keyword], row[:position], row[:impressions], row[:clicks])
+  end
+  if result[:ahrefs]
+    puts "Ahrefs top pages for #{result[:ahrefs][:domain]}: #{result[:ahrefs][:top_pages].length}"
+    puts "Ahrefs organic keywords: #{result[:ahrefs][:organic_keywords].length}"
+  end
+end

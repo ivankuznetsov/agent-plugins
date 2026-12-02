@@ -1,0 +1,109 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'agent_seo'
+require 'json'
+require 'optparse'
+
+options = { csv: [], competitor_csv: [], competitors: [], days: AgentSeo::BacklinkReport::DEFAULT_WINDOW_DAYS }
+
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: seo-backlinks --domain DOMAIN [--ahrefs | --csv FILE ...] [options]'
+  opts.separator ''
+  opts.separator 'Normalises an Ahrefs API response or a backlink export into one report.'
+  opts.separator 'Read-only: it never sends anything. Outreach output is drafts only.'
+  opts.separator 'Choose the source explicitly: --ahrefs (needs AHREFS_API_KEY) or --csv.'
+  opts.separator ''
+  opts.separator 'Options:'
+
+  opts.on('-d', '--domain DOMAIN', 'Site to report on (required)') { |v| options[:domain] = v }
+  opts.on('--ahrefs', 'Use the Ahrefs API (requires AHREFS_API_KEY; otherwise labelled missing)') { options[:ahrefs] = true }
+  opts.on('--csv FILE', 'Referring-domain or backlink export for the site (repeatable)') { |v| options[:csv] << v }
+  opts.on('--competitor DOMAIN', 'Competitor domain for the API gap check (repeatable)') { |v| options[:competitors] << v }
+  opts.on('--competitor-csv NAME=FILE', 'Competitor export, for example rival.com=rival.csv (repeatable)') do |v|
+    options[:competitor_csv] << v
+  end
+  opts.on('--limit N', Integer, 'Rows to request per Ahrefs call (default 100)') { |v| options[:limit] = v }
+  opts.on('--days N', Integer, 'Window in days for new and lost (default 30)') { |v| options[:days] = v }
+  opts.on('--top N', Integer, 'Top referring domains to list (default 20)') { |v| options[:top] = v }
+  opts.on('--drafts', 'Write outreach DRAFTS (not sent) to a new file under output/') { options[:drafts] = true }
+  opts.on('--json', 'Output as JSON') { options[:json] = true }
+  opts.on('-h', '--help', 'Show this help message') do
+    puts opts
+    exit
+  end
+end
+
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  warn "Error: #{e.message}"
+  exit 2
+end
+
+unless options[:domain]
+  warn 'Error: --domain is required'
+  exit 2
+end
+
+def confined_path(path, must_exist: true)
+  root = File.realpath(Dir.pwd)
+  full = File.expand_path(path)
+  real = must_exist ? File.realpath(full) : File.join(File.realpath(File.dirname(full)), File.basename(full))
+  unless real == root || real.start_with?(root + File::SEPARATOR)
+    raise ArgumentError, "path is outside the working directory: #{path}"
+  end
+  raise ArgumentError, "refuses symlinks: #{path}" if must_exist && File.lstat(full).symlink?
+
+  real
+end
+
+def read_confined(path)
+  File.binread(confined_path(path))
+end
+
+begin
+  report = AgentSeo::BacklinkReport.new(domain: options[:domain], window_days: options[:days], top: options[:top])
+  options[:csv].each { |path| report.load_site_export(read_confined(path), label: "export #{File.basename(path)}") }
+  options[:competitor_csv].each do |spec|
+    name, path = spec.split('=', 2)
+    raise ArgumentError, "--competitor-csv needs NAME=FILE: #{spec}" if name.to_s.empty? || path.to_s.empty?
+
+    report.load_competitor_export(name, read_confined(path))
+  end
+
+  if options[:ahrefs]
+    begin
+      client = AgentSeo::Ahrefs.new
+      api_args = { competitors: options[:competitors] }
+      api_args[:limit] = options[:limit] if options[:limit]
+      report.load_api(client, **api_args)
+    rescue AgentSeo::ConfigurationError
+      report.sources << AgentSeo::BacklinkReport::Source.new(
+        name: 'ahrefs api', status: 'not_configured', detail: 'AHREFS_API_KEY is not set; nothing was called'
+      )
+    end
+  end
+
+  result = report.report
+  drafts_path = nil
+  if options[:drafts]
+    slug = result[:domain].gsub(/[^a-z0-9]+/, '-').gsub(/\A-|-\z/, '')
+    Dir.mkdir('output') unless Dir.exist?('output')
+    drafts_path = confined_path(File.join('output', "backlink-outreach-#{slug}-#{Date.today}.md"), must_exist: false)
+    raise ArgumentError, "refusing to overwrite existing file: #{drafts_path}" if File.exist?(drafts_path)
+
+    File.write(drafts_path, report.outreach_drafts(result), mode: 'wx')
+  end
+rescue ArgumentError, SystemCallError, EncodingError => e
+  warn "Error: #{e.message}"
+  exit 1
+end
+
+if options[:json]
+  puts JSON.pretty_generate(result.merge(drafts_file: drafts_path && File.basename(drafts_path)))
+else
+  puts AgentSeo::BacklinkReport.report_lines(result)
+  puts "Outreach drafts written to #{drafts_path} (drafts only, nothing sent)" if drafts_path
+end
