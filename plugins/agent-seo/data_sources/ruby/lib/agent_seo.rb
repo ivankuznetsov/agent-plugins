@@ -21,6 +21,8 @@ module AgentSeo
   autoload :ContentScrubber, 'agent_seo/content_scrubber'
   autoload :AiMarkerDetector, 'agent_seo/ai_marker_detector'
   autoload :AiMarkerBenchmark, 'agent_seo/ai_marker_benchmark'
+  autoload :AiDetector, 'agent_seo/ai_detector'
+  autoload :HumanizeScoreLoop, 'agent_seo/humanize_score_loop'
 
   class Error < StandardError; end
   class ConfigurationError < Error; end
