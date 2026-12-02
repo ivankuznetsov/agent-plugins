@@ -1,9 +1,9 @@
-# Castos Style Guide
+# Style Guide
 
-This guide defines writing conventions, formatting standards, and editorial guidelines for all Castos content.
+This guide defines writing conventions, formatting standards, and editorial guidelines for all of your content.
 
 ## Instructions
-Fill in this template with Castos-specific style preferences. Update as the style guide evolves.
+Fill in this template with your brand's style preferences. For a fully configured example, see `examples/castos/style-guide.md`. Update as the style guide evolves.
 
 ---
 
@@ -17,14 +17,14 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 - **Decision**: [Choose one and document here]
 
 **Product Names**:
-- Castos: [Always capitalized]
-- Seriously Simple Podcasting: [Capitalization style]
-- [Other Castos products]: [Style]
+- [Brand name]: [Always capitalized?]
+- [Product name]: [Capitalization style]
+- [Other products]: [Style]
 
 **Industry Terms**:
-- podcast / Podcast: [Choose one]
-- podcaster / Podcaster: [Choose one]
-- RSS / rss: [RSS (always caps)]
+- [Industry term 1]: [lowercase or capitalized, choose one]
+- [Industry term 2]: [lowercase or capitalized, choose one]
+- [Acronym]: [Always caps?]
 - [Add other common terms]
 
 ### Numbers
@@ -53,7 +53,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 **Em Dashes**:
 - Style: — (em dash, no spaces) or - - (hyphens with spaces)
 - Usage: For parenthetical statements or emphasis
-- Example: "Podcast analytics—when used correctly—drive better content decisions."
+- Example: "Reporting dashboards, when used correctly, drive better decisions."
 
 **Quotation Marks**:
 - "Straight quotes" or "Curly quotes"?
@@ -71,11 +71,10 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 - Example: "Really Simple Syndication (RSS) feeds distribute..."
 - Exceptions for universally known: SEO, URL, CTA
 
-**Common Podcasting Acronyms**:
-- RSS: Really Simple Syndication
-- DAI: Dynamic Ad Insertion
+**Common Acronyms**:
 - SEO: Search Engine Optimization
-- IAB: Interactive Advertising Bureau
+- CTA: Call to Action
+- [Industry acronym]: [Expansion]
 - [Add others as needed]
 
 **Latin Abbreviations**:
@@ -91,15 +90,10 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 ### Preferred Terms
 
 **Say This** → **Not That**:
-- podcast creators → podcasters
-- podcast hosting → podcast storage
-- listeners → subscribers
-- audio quality → sound quality
-- show notes → episode notes / shownotes
-- podcast episode → podcast show (episode is unit, show is series)
-- analytics → stats
-- monetize → monetise (US spelling)
-- [Add Castos-specific preferences]
+- [Preferred term] → [Term to avoid]
+- [Preferred term] → [Term to avoid]
+- [Preferred spelling, e.g. US or UK] → [Other spelling]
+- [Add brand-specific preferences]
 
 ### Words to Avoid
 - Avoid jargon without explanation
@@ -110,7 +104,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 
 ### Inclusive Language
 - Use gender-neutral language ("they" instead of "he/she")
-- "Podcast creator" or "podcaster" instead of gendered terms
+- A role noun ("author", "owner", "team member") instead of gendered terms
 - Avoid idioms that may not translate globally
 - Be mindful of accessibility in descriptions
 
@@ -127,7 +121,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 
 **Italics**:
 - Use for: Emphasis (sparingly), titles of works, foreign phrases
-- Example: "The term *podcast* combines 'iPod' and 'broadcast'."
+- Example: "The term *portmanteau* blends two words into one."
 
 **Underline**:
 - Generally avoid (reserve for links)
@@ -161,11 +155,11 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 - Descriptive (tell reader where they're going)
 - Keyword-rich when possible
 - 2-5 words typically
-- ✅ "Learn more about podcast SEO"
+- ✅ "Learn more about keyword research"
 - ❌ "Click here"
 
 **Link Formatting**:
-- Color: [Default blue or Castos brand color?]
+- Color: [Default link color or brand color?]
 - Underline: [Yes/No]
 - Open in new tab: [Only for external links]
 
@@ -173,7 +167,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 
 **Inline Code**:
 - Use backticks for: URLs, file names, code snippets
-- Example: "Your RSS feed URL is `https://feeds.castos.com/...`"
+- Example: "Your account URL is `https://app.example.com/...`"
 
 **Code Blocks**:
 - Use for: Multi-line code, configuration examples
@@ -224,7 +218,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 ### Meta Titles
 - 50-60 characters including spaces
 - Include primary keyword
-- Include "| Castos" if space allows
+- Include "| [YOUR COMPANY]" if space allows
 - No ending punctuation
 
 ### Meta Descriptions
@@ -272,7 +266,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 - Always cite statistics with sources
 - Format: "According to [Source], [statistic]."
 - Link to original source when possible
-- Include year of data: "In 2024, podcast listeners reached..."
+- Include year of data: "In 2024, the market reached..."
 
 ### Presenting Numbers
 - Round large numbers for readability: "1.2 million" not "1,234,567"
@@ -310,11 +304,11 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 
 ## Brand-Specific Guidelines
 
-### Castos Product References
+### Product References
 
-**Castos Platform**:
-- "Castos" (not "the Castos platform" unless needed for clarity)
-- "Castos analytics dashboard"
+**Brand / Platform**:
+- "[YOUR COMPANY]" (not "the [YOUR COMPANY] platform" unless needed for clarity)
+- "[YOUR COMPANY] [feature name]"
 - [Add other product-specific terms]
 
 **Features**:
@@ -323,7 +317,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 
 ### Competitor References
 - [ ] Name competitors directly when relevant
-- [ ] Use generic terms ("other podcast hosts")
+- [ ] Use generic terms ("other providers in the category")
 - **Decision**: [Choose approach]
 
 **If Naming Competitors**:
@@ -354,7 +348,7 @@ Fill in this template with Castos-specific style preferences. Update as the styl
 ### Core Voice Characteristics
 1. Professional yet approachable
 2. Educational and empowering
-3. Podcast creator advocate
+3. Reader advocate
 4. Technically accurate but accessible
 5. Results and growth-focused
 
@@ -413,7 +407,7 @@ Before publishing any content:
 **Last Updated**: [Date]
 **Next Review**: [Date]
 
-This style guide is a living document. Update as Castos brand and voice evolve.
+This style guide is a living document. Update as your brand and voice evolve.
 
 **Questions or Additions?**
 If you encounter a style question not covered here, make a decision, document it, and add it to this guide for future reference.

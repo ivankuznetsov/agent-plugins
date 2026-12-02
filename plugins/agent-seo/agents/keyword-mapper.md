@@ -136,7 +136,7 @@ Identify missing topically related terms that would strengthen relevance:
 ### 6. Cannibalization Risk Assessment
 
 #### Internal Keyword Conflict Check
-- Does this article's keyword overlap with other Castos content?
+- Does this article's keyword overlap with other site content?
 - Is the search intent different enough to warrant separate pages?
 - Should this be merged with existing content?
 - Clear differentiation vs. potential cannibalization
@@ -144,7 +144,7 @@ Identify missing topically related terms that would strengthen relevance:
 #### Recommendations
 - If overlap exists: Suggest differentiation strategy
 - If cannibalization risk: Recommend consolidation or clearer targeting
-- Document related Castos pages targeting similar keywords
+- Document related site pages targeting similar keywords
 
 ## Output Format
 
@@ -282,7 +282,7 @@ If all recommendations implemented:
 - Readability Maintained: [X/25]
 
 ### Cannibalization Check
-**Related Castos Content**:
+**Related Site Content**:
 - [Article Title 1]: Targets "podcast growth strategies" (different enough)
 - [Article Title 2]: Targets "grow podcast downloads" (overlapping, monitor)
 
