@@ -88,6 +88,23 @@ class LegacyEntrypointTests(unittest.TestCase):
         for pattern in (r"50%\s+impact", r"30%\s+effort", r"20%\s+confidence"):
             self.assertRegex(body, pattern)
 
+    def test_seo_workflows_reference_only_shipped_ruby_tools(self):
+        plugin_root = REPO_ROOT / "plugins/agent-seo"
+        paths = [plugin_root / "skills/seo/SKILL.md"]
+        paths += sorted((plugin_root / "agents").glob("*.md"))
+        paths += sorted((plugin_root / "commands").glob("*.md"))
+        for path in paths:
+            body = path.read_text()
+            if path.parent.name != "seo":  # the canonical skill may say that no Python modules ship
+                self.assertNotIn("data_sources/modules", body, str(path))
+            self.assertNotRegex(body, r"(?m)^\s*(from|import)\s+[\w.]+(\s+import\b|\s*$)", f"python import in {path}")
+            self.assertNotIn("```python", body, str(path))
+
+    def test_seo_content_scrubber_confines_paths_to_working_directory(self):
+        scrubber = (REPO_ROOT / "plugins/agent-seo/data_sources/ruby/lib/agent_seo/content_scrubber.rb").read_text()
+        self.assertIn("File.realpath", scrubber)
+        self.assertIn("PathNotAllowedError", scrubber)
+
     def test_seo_formatting_audit_cannot_mutate_or_conceal_provenance(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
         skill = (plugin_root / "skills/seo/SKILL.md").read_text().lower()

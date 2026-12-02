@@ -43,10 +43,11 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
   relative to the installed plugin root. Artifacts belong in the invocation
   working directory. Never depend on another checkout or a developer-specific
   absolute path.
-- Some legacy prose names Python `data_sources/modules` files that are not
-  shipped. Do not call them. Use the existing Ruby executables under
-  `data_sources/ruby/bin/` and the configured Ruby integrations, or continue
-  with clearly labeled partial data.
+- Agents and workflows call only the Ruby executables under
+  `data_sources/ruby/bin/` and the configured Ruby integrations. No Python
+  analysis modules ship with this plugin; if older prose names
+  `data_sources/modules`, ignore it and continue with Ruby or clearly labeled
+  partial data.
 
 ## Workflow Map
 
@@ -189,7 +190,8 @@ Use this when the user asks to refresh or improve existing content.
 
 The legacy `scrub` selector is a **read-only formatting audit**. Use it only on
 an existing Markdown file. Refuse a missing path, directory, non-Markdown
-input, or symlink.
+input, symlink, or any path whose real location is outside the invocation
+working directory (including `../` traversal and symlinked directories).
 
 1. Read the file without changing its contents or permissions.
 2. Count Unicode category `Cf` format-control characters and em dashes. Report

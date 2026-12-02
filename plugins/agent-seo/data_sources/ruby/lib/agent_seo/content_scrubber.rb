@@ -7,6 +7,9 @@ module AgentSeo
   # deserve editorial review. It deliberately preserves the source text and
   # never removes provenance, authorship disclosures, or other content.
   class ContentScrubber
+    # Raised when a path would leave the invocation working directory.
+    class PathNotAllowedError < ArgumentError; end
+
     FORMAT_CONTROL_PATTERN = /\p{Cf}/.freeze
     MARKDOWN_EXTENSIONS = %w[.md .markdown].freeze
 
@@ -105,10 +108,23 @@ module AgentSeo
       }
     end
 
+    # Resolve symlinks in every path component and require the real path to
+    # stay inside the invocation working directory (the project root).
+    def self.validate_within_project!(file_path)
+      root = File.realpath(Dir.pwd)
+      real_path = File.realpath(file_path)
+      return if real_path.start_with?(root + File::SEPARATOR)
+
+      raise PathNotAllowedError, "path is outside the working directory: #{file_path}"
+    end
+    private_class_method :validate_within_project!
+
     def self.validate_file_path!(file_path)
       stat = File.lstat(file_path)
       raise ArgumentError, 'formatting audit refuses symlinks' if stat.symlink?
       raise ArgumentError, 'formatting audit requires a regular file' unless stat.file?
+
+      validate_within_project!(file_path)
       return if MARKDOWN_EXTENSIONS.include?(File.extname(file_path).downcase)
 
       raise ArgumentError, 'formatting audit accepts only .md or .markdown files'

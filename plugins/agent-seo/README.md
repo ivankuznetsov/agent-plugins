@@ -210,7 +210,7 @@ agent-seo/
 
 ```bash
 cd data_sources/ruby
-bundle exec ruby -Ilib:test test/*_test.rb
+bundle exec ruby -Ilib:test -e 'Dir["test/*_test.rb"].sort.each { |f| require File.expand_path(f) }'
 ```
 
 ## License

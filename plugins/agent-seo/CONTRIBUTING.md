@@ -94,7 +94,7 @@ jq . .claude-plugin/plugin.json
 jq . .claude-plugin/marketplace.json
 jq . .codex-plugin/plugin.json
 cd data_sources/ruby
-bundle exec ruby -Ilib:test test/*_test.rb
+bundle exec ruby -Ilib:test -e 'Dir["test/*_test.rb"].sort.each { |f| require File.expand_path(f) }'
 ```
 
 For marketplace releases, also update the shared `ivankuznetsov/agent-plugins` repo so both `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` point at the current `agent-seo` submodule SHA.

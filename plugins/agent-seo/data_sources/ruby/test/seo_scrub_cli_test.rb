@@ -12,7 +12,7 @@ class SeoScrubCliTest < Minitest::Test
 
   def test_json_audit_reports_locations_without_mutating_file
     with_markdown_file do |path, _source|
-      stdout, stderr, status = run_cli('--file', path, '--json')
+      stdout, stderr, status = run_cli('--file', path, '--json', chdir: File.dirname(path))
       payload = JSON.parse(stdout)
 
       assert status.success?, stderr
@@ -27,7 +27,7 @@ class SeoScrubCliTest < Minitest::Test
   def test_json_audit_does_not_mutate_file
     with_markdown_file do |path, source|
       before = Digest::SHA256.file(path).hexdigest
-      _stdout, _stderr, status = run_cli('--file', path, '--json')
+      _stdout, _stderr, status = run_cli('--file', path, '--json', chdir: File.dirname(path))
 
       assert status.success?
       assert_equal before, Digest::SHA256.file(path).hexdigest
@@ -47,7 +47,19 @@ class SeoScrubCliTest < Minitest::Test
 
   def test_rejects_non_markdown_directory_symlink_and_missing_paths
     Dir.mktmpdir('agent-seo-cli-invalid') do |directory|
-      invalid_inputs(directory).each { |path, message| assert_cli_rejects(path, message) }
+      invalid_inputs(directory).each { |path, message| assert_cli_rejects(path, message, chdir: directory) }
+    end
+  end
+
+  def test_rejects_paths_outside_the_working_directory
+    Dir.mktmpdir('agent-seo-cli-project') do |project|
+      Dir.mktmpdir('agent-seo-cli-outside') do |outside|
+        outside_path = File.join(outside, 'secret.md')
+        File.write(outside_path, 'outside', encoding: 'UTF-8')
+        relative = File.join('..', File.basename(outside), 'secret.md')
+
+        [outside_path, relative].each { |path| assert_cli_rejects(path, 'outside the working directory', chdir: project) }
+      end
     end
   end
 
@@ -61,16 +73,18 @@ class SeoScrubCliTest < Minitest::Test
 
   private
 
-  def assert_cli_rejects(path, message)
-    stdout, stderr, status = run_cli('--file', path, '--json')
+  def assert_cli_rejects(path, message, chdir: nil)
+    stdout, stderr, status = run_cli('--file', path, '--json', chdir: chdir)
     refute status.success?, path
     assert_empty stdout
     assert_includes stderr, message
     refute_includes stderr, 'from '
   end
 
-  def run_cli(*arguments, stdin_data: '')
-    Open3.capture3(RbConfig.ruby, CLI, *arguments, stdin_data: stdin_data)
+  def run_cli(*arguments, stdin_data: '', chdir: nil)
+    options = { stdin_data: stdin_data }
+    options[:chdir] = chdir if chdir
+    Open3.capture3(RbConfig.ruby, CLI, *arguments, **options)
   end
 
   def invalid_inputs(directory)

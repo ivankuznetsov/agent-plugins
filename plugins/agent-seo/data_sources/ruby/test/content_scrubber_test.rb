@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 require_relative 'test_helper'
-require 'tempfile'
+require 'fileutils'
+require 'tmpdir'
 
 # Exercises the read-only Ruby formatting audit contract.
 class ContentScrubberTest < Minitest::Test
@@ -62,23 +63,33 @@ class ContentScrubberTest < Minitest::Test
   end
 
   def test_scrub_file_does_not_modify_source
-    Tempfile.create(['agent-seo-formatting-audit', '.md']) do |file|
-      source = "Keep\u200Bthis—unchanged"
-      file.write(source)
-      file.flush
+    in_project_dir do |dir|
+      path = File.join(dir, 'drafts', 'article.md')
+      write_markdown(path, "Keep\u200Bthis—unchanged")
 
-      stats = AgentSeo::ContentScrubber.scrub_file(file.path)
+      stats = AgentSeo::ContentScrubber.scrub_file('drafts/article.md')
 
-      assert_equal source, File.read(file.path, encoding: 'UTF-8')
+      assert_equal "Keep\u200Bthis—unchanged", File.read(path, encoding: 'UTF-8')
       assert_equal 1, stats[:format_controls_detected]
       assert_equal 1, stats[:emdashes_detected]
     end
   end
 
+  def test_scrub_file_accepts_absolute_path_inside_project
+    in_project_dir do |dir|
+      path = File.join(dir, 'article.md')
+      write_markdown(path, "Hello\u200B")
+
+      assert_equal 1, AgentSeo::ContentScrubber.scrub_file(path)[:format_controls_detected]
+    end
+  end
+
   def test_scrub_file_rejects_output_path
-    Tempfile.create(['agent-seo-formatting-audit', '.md']) do |file|
+    in_project_dir do |dir|
+      write_markdown(File.join(dir, 'article.md'), 'text')
+
       error = assert_raises(ArgumentError) do
-        AgentSeo::ContentScrubber.scrub_file(file.path, output_path: 'cleaned.md')
+        AgentSeo::ContentScrubber.scrub_file('article.md', output_path: 'cleaned.md')
       end
 
       assert_includes error.message, 'read-only'
@@ -86,21 +97,86 @@ class ContentScrubberTest < Minitest::Test
   end
 
   def test_scrub_file_rejects_non_markdown_input
-    Tempfile.create(['agent-seo-formatting-audit', '.txt']) do |file|
-      error = assert_raises(ArgumentError) { AgentSeo::ContentScrubber.scrub_file(file.path) }
+    in_project_dir do |dir|
+      File.write(File.join(dir, 'article.txt'), 'text')
+
+      error = assert_raises(ArgumentError) { AgentSeo::ContentScrubber.scrub_file('article.txt') }
       assert_includes error.message, 'only .md or .markdown'
     end
   end
 
   def test_scrub_file_rejects_symlink
-    Tempfile.create(['agent-seo-formatting-audit', '.md']) do |file|
-      link_path = "#{file.path}.md"
-      File.symlink(file.path, link_path)
+    in_project_dir do |dir|
+      write_markdown(File.join(dir, 'article.md'), 'text')
+      File.symlink('article.md', File.join(dir, 'linked.md'))
 
-      error = assert_raises(ArgumentError) { AgentSeo::ContentScrubber.scrub_file(link_path) }
+      error = assert_raises(ArgumentError) { AgentSeo::ContentScrubber.scrub_file('linked.md') }
       assert_includes error.message, 'symlink'
-    ensure
-      File.unlink(link_path) if link_path && File.symlink?(link_path)
     end
+  end
+
+  def test_scrub_file_rejects_parent_directory_traversal
+    Dir.mktmpdir('agent-seo-outside') do |outside|
+      write_markdown(File.join(outside, 'secret.md'), 'outside')
+
+      in_project_dir do |dir|
+        relative = File.join('..', File.basename(outside), 'secret.md')
+        assert_path_rejected(relative)
+        assert_path_rejected(File.join(dir, '..', File.basename(outside), 'secret.md'))
+      end
+    end
+  end
+
+  def test_scrub_file_rejects_absolute_path_outside_project
+    Dir.mktmpdir('agent-seo-outside') do |outside|
+      path = File.join(outside, 'secret.md')
+      write_markdown(path, 'outside')
+
+      in_project_dir { assert_path_rejected(path) }
+    end
+  end
+
+  def test_scrub_file_rejects_symlinked_directory_that_escapes_project
+    Dir.mktmpdir('agent-seo-outside') do |outside|
+      write_markdown(File.join(outside, 'secret.md'), 'outside')
+
+      in_project_dir do |dir|
+        File.symlink(outside, File.join(dir, 'escape'))
+        assert_path_rejected('escape/secret.md')
+      end
+    end
+  end
+
+  def test_scrub_file_allows_symlinked_directory_that_stays_inside_project
+    in_project_dir do |dir|
+      write_markdown(File.join(dir, 'drafts', 'article.md'), "Hello\u200B")
+      File.symlink('drafts', File.join(dir, 'alias'))
+
+      assert_equal 1, AgentSeo::ContentScrubber.scrub_file('alias/article.md')[:format_controls_detected]
+    end
+  end
+
+  def test_path_rejection_is_an_argument_error_for_cli_handling
+    assert_operator AgentSeo::ContentScrubber::PathNotAllowedError, :<, ArgumentError
+  end
+
+  private
+
+  def in_project_dir
+    Dir.mktmpdir('agent-seo-project') do |dir|
+      Dir.chdir(dir) { yield File.realpath(dir) }
+    end
+  end
+
+  def write_markdown(path, content)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, content, encoding: 'UTF-8')
+  end
+
+  def assert_path_rejected(path)
+    error = assert_raises(AgentSeo::ContentScrubber::PathNotAllowedError) do
+      AgentSeo::ContentScrubber.scrub_file(path)
+    end
+    assert_includes error.message, 'outside the working directory'
   end
 end
