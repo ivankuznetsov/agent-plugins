@@ -16,6 +16,13 @@
   keeps a changelog, and can list backlink opportunities (roundups, unlinked
   mentions, broken links) with outreach as drafts only.
 - Optional draft `llms.txt` and `SKILL.md` files from `write` and `optimize`.
+- `ai-markers` mode (detect only): quotes each writing-pattern match and
+  never claims authorship. Matches are contextually gated (quotes, code,
+  rare or domain-specific uses), with false-positive tests and a labeled
+  fixture benchmark (`seo-markers` and `seo-markers-benchmark`) that reports
+  precision, recall, false-positive rate, and clean-rewrite damage rate.
+- `teach` mode builds `context/voice-profile.md` from writing samples.
+  `humanize` follows that profile when it is present.
 
 ### Fixed
 

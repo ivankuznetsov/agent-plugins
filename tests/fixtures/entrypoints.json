@@ -11,6 +11,7 @@
     "canonical": "skills/seo/SKILL.md",
     "commands": {
       "seo:agent-readiness": ["/seo:agent-readiness [domain]"],
+      "seo:ai-markers": ["/seo:ai-markers [file or text]"],
       "seo:ai-visibility": ["/seo:ai-visibility [domain]"],
       "seo:analyze-existing": ["/seo:analyze-existing [URL or file path]"],
       "seo:audit": ["/seo:audit [domain]"],
@@ -23,6 +24,7 @@
       "seo:research": ["/seo:research [topic]"],
       "seo:rewrite": ["/seo:rewrite [topic or analysis file]"],
       "seo:scrub": ["/seo:scrub [file path]"],
+      "seo:teach": ["/seo:teach [samples]"],
       "seo:write": ["/seo:write [topic or research brief]"]
     }
   },

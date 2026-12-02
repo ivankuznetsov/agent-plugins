@@ -118,6 +118,7 @@
       },
       "legacy_entrypoints": [
         {"platform": "claude", "name": "seo:agent-readiness", "path": "commands/seo:agent-readiness.md", "mode": "agent-readiness", "usage": ["/seo:agent-readiness [domain]"], "arguments": "[domain]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:ai-markers", "path": "commands/seo:ai-markers.md", "mode": "ai-markers", "usage": ["/seo:ai-markers [file or text]"], "arguments": "[file or text]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:ai-visibility", "path": "commands/seo:ai-visibility.md", "mode": "ai-visibility", "usage": ["/seo:ai-visibility [domain]"], "arguments": "[domain]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:analyze-existing", "path": "commands/seo:analyze-existing.md", "mode": "analyze-existing", "usage": ["/seo:analyze-existing [URL or file path]"], "arguments": "[URL or file path]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:audit", "path": "commands/seo:audit.md", "mode": "audit", "usage": ["/seo:audit [domain]"], "arguments": "[domain]", "pass_arguments": true},
@@ -130,6 +131,7 @@
         {"platform": "claude", "name": "seo:research", "path": "commands/seo:research.md", "mode": "research", "usage": ["/seo:research [topic]"], "arguments": "[topic]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:rewrite", "path": "commands/seo:rewrite.md", "mode": "rewrite", "usage": ["/seo:rewrite [topic or analysis file]"], "arguments": "[topic or analysis file]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:scrub", "path": "commands/seo:scrub.md", "mode": "scrub", "usage": ["/seo:scrub [file path]"], "arguments": "[file path]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:teach", "path": "commands/seo:teach.md", "mode": "teach", "usage": ["/seo:teach [samples]"], "arguments": "[samples]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:write", "path": "commands/seo:write.md", "mode": "write", "usage": ["/seo:write [topic or research brief]"], "arguments": "[topic or research brief]", "pass_arguments": true}
       ],
       "resources": ["agents", "context", "data_sources", "hooks", "scripts", ".env.example", "data-sources-setup.md"],

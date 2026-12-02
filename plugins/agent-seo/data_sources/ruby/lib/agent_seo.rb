@@ -5,7 +5,7 @@ require 'logger'
 # AgentSeo - Ruby Data Sources for SEO Analysis
 # Provides integrated access to GA4, GSC, DataForSEO, and Ahrefs data
 module AgentSeo
-  VERSION = '2.0.0'
+  VERSION = '2.1.0'
 
   autoload :Helpers, 'agent_seo/helpers'
   autoload :GoogleAnalytics, 'agent_seo/google_analytics'
@@ -19,6 +19,8 @@ module AgentSeo
   autoload :SearchIntentAnalyzer, 'agent_seo/search_intent_analyzer'
   autoload :ContentLengthComparator, 'agent_seo/content_length_comparator'
   autoload :ContentScrubber, 'agent_seo/content_scrubber'
+  autoload :AiMarkerDetector, 'agent_seo/ai_marker_detector'
+  autoload :AiMarkerBenchmark, 'agent_seo/ai_marker_benchmark'
 
   class Error < StandardError; end
   class ConfigurationError < Error; end

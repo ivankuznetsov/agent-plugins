@@ -1,6 +1,6 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), or agent-readiness (llms.txt, SKILL.md, Markdown for agents). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), or teach (build a voice profile from samples). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
@@ -26,13 +26,13 @@ equivalent workflow from this skill.
 
 The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 `optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, `performance-review`, `audit`, `quick-wins`,
-`ai-visibility`, and `agent-readiness`. Preserve the argument after the selector unchanged.
+`ai-visibility`, `agent-readiness`, `ai-markers`, and `teach`. Preserve the argument after the selector unchanged.
 
 ## Shared Ground Rules
 
 - Use current web research for statistics, trends, competitor analysis, and factual claims.
 - Prefer primary or authoritative sources for facts and cite source URLs in reports and drafts.
-- Load available context files from `context/` before writing or optimizing: `brand-voice.md`, `writing-examples.md`, `style-guide.md`, `seo-guidelines.md`, `target-keywords.md`, `internal-links-map.md`, `features.md`, and `competitor-analysis.md`.
+- Load available context files from `context/` before writing or optimizing: `brand-voice.md`, `writing-examples.md`, `style-guide.md`, `seo-guidelines.md`, `target-keywords.md`, `internal-links-map.md`, `features.md`, `competitor-analysis.md`, and `voice-profile.md` when it has been filled.
 - Save durable artifacts to the existing workspace folders: `research/`, `drafts/`, `rewrites/`, and `published/`.
 - Default to new project-local artifacts. Never overwrite or edit an existing file unless the user explicitly asks to modify that exact path; otherwise return a preview or save a new file under `rewrites/`.
 - Query configured analytics or SEO providers only after the user explicitly selects `data` or `performance-review`. Before the first external query, name the configured sources and requested scope; never reveal credentials or unrelated records in output.
@@ -66,6 +66,8 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Search Console quick wins | `/seo:quick-wins [domain or export path]` | `research/quick-wins-[site-slug]-[YYYY-MM-DD].md` |
 | AI answer engine visibility | `/seo:ai-visibility [domain]` | `research/ai-visibility-[site-slug]-[YYYY-MM-DD].csv` plus a short report |
 | Agent readiness | `/seo:agent-readiness [domain]` | `research/agent-readiness-[site-slug]-[YYYY-MM-DD].md` and drafts under `drafts/` |
+| Detect writing patterns | `/seo:ai-markers [file or text]` | `research/ai-markers-[topic-slug]-[YYYY-MM-DD].md` |
+| Build a voice profile | `/seo:teach [samples]` | `context/voice-profile.md` |
 
 ## Research Workflow
 
@@ -122,12 +124,19 @@ clarity, specificity, rhythm, and brand voice.
    fake quotations, excessive headings, sentence fragments, repetitive
    conclusions, generic transitions, canned reader address, needless
    restatement, hedging, throat-clearing, chatbot artifacts, decorative
-   styling, em-dash overuse, and generic conclusions.
-3. Replace overused em dashes and decorative styling when they reduce clarity.
-4. Preserve meaning, facts, and source citations. Revise freely for clarity,
+   styling, em-dash overuse, and generic conclusions. Apply contextual
+   gating: skip matches inside quotations, citations, and code; skip rare
+   legitimate uses (one or two em dashes in a long article) and domain
+   uses such as financial "leverage" or "foster care". The optional
+   `seo-markers` CLI and its false-positive tests implement this subset.
+3. If `context/voice-profile.md` exists and is filled, follow it. If the
+   user has provided samples and no profile exists, run the Teach Workflow
+   first.
+4. Replace overused em dashes and decorative styling when they reduce clarity.
+5. Preserve meaning, facts, and source citations. Revise freely for clarity,
    rhythm, specificity, and brand voice.
-5. Add specificity, varied rhythm, concrete examples, and practical judgments where the draft is generic.
-6. Return a preview for supplied text. For a file path, save the revision to
+6. Add specificity, varied rhythm, concrete examples, and practical judgments where the draft is generic.
+7. Return a preview for supplied text. For a file path, save the revision to
    `rewrites/[topic-slug]-humanized-[YYYY-MM-DD].md` by default. Modify the
    original only when the user explicitly asks to edit that exact path.
 
@@ -292,6 +301,31 @@ Use this for periodic content portfolio analysis.
 4. Produce an executive summary, priority queue, detailed analysis, implementation roadmap, and success metrics.
 5. Save to `research/seo:performance-review-[YYYY-MM-DD].md`.
 
+## AI Markers Workflow
+
+Use this when the user wants a detect-only scan of writing patterns.
+
+1. Dispatch the bundled `ai-markers` agent on the file or pasted text.
+2. Quote each reported match with its pattern and location. List gated
+   matches separately with the reason they were skipped.
+3. Do not claim authorship. Do not edit the source. This mode does not
+   write a cleaned or rewritten file.
+4. Save to `research/ai-markers-[topic-slug]-[YYYY-MM-DD].md` when scanning
+   a file.
+
+## Teach Workflow
+
+Use this when the user wants a voice profile built from writing samples.
+
+1. Dispatch the bundled `teach` agent on the samples (files, URLs, or pasted
+   text). Two or more samples are preferred.
+2. Describe rhythm, person, formality, diction, structure, and punctuation
+   habits, with short quoted excerpts and their sources. Do not invent a
+   voice the samples do not support.
+3. Save to `context/voice-profile.md` when that file is missing or is still
+   the blank template. If a filled profile already exists, save
+   `context/voice-profile-[YYYY-MM-DD].md` and ask before replacing it.
+
 ## Ruby Analysis Tools
 
 Optional tools live in `data_sources/ruby/bin/`:
@@ -302,6 +336,8 @@ seo-readability --file article.md --json
 seo-quality --file article.md --keyword "podcast tips" --json
 seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
+seo-markers --file article.md --json
+seo-markers-benchmark --json
 ```
 
 Manual setup:

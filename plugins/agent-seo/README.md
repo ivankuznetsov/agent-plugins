@@ -93,6 +93,8 @@ Claude Code users can use these slash commands:
 | `/seo:rewrite [topic]` | Update existing content |
 | `/seo:analyze-existing [URL or file]` | Analyze content for improvements |
 | `/seo:scrub [file]` | Audit formatting controls (optional cleaned copy under `rewrites/`) |
+| `/seo:ai-markers [file]` | Detect writing patterns and quote each match (no authorship claim) |
+| `/seo:teach [samples]` | Build a voice profile from writing samples |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -139,6 +141,8 @@ seo-readability --file article.md --json
 seo-quality --file article.md --keyword "podcast tips" --json
 seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
+seo-markers --file article.md --json
+seo-markers-benchmark --json
 ```
 
 `seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to
