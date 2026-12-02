@@ -359,3 +359,18 @@ For issues with:
 `AgentSeo::AiDetector`, so tests run offline. See `../data-sources-setup.md`
 for limits of each detector. Scores are indicative, not proof.
 
+## Backlinks and quick-wins CLIs
+
+- `bin/seo-backlinks --domain DOMAIN (--ahrefs | --csv FILE) [--competitor DOMAIN | --competitor-csv NAME=FILE] [--drafts] [--json]`
+  normalises an Ahrefs API response (`AgentSeo::Ahrefs`) or a CSV/TSV export
+  into `AgentSeo::BacklinkReport`. `--ahrefs` without `AHREFS_API_KEY` is
+  labelled `not_configured` and calls nothing. `--drafts` writes outreach
+  drafts to a new file under `output/`; nothing is sent.
+- `bin/seo-quick-wins --gsc [--ahrefs] --days N [--domain DOMAIN] [--json]`
+  reads Search Console (and optionally Ahrefs top pages and keywords) through
+  `AgentSeo::DataAggregator#get_quick_wins_data`. With no source flag it calls
+  nothing. `DataAggregator.new(sources: [...])` limits which clients are built
+  from the environment.
+
+Tests inject stub clients and never touch the network.
+

@@ -1,8 +1,8 @@
 # Data Sources Setup Guide
 
 Agent SEO can read Google Analytics 4, Google Search Console, DataForSEO, and
-Ahrefs only when the user explicitly selects the `data` or
-`performance-review` workflow. All integrations are optional; prompt-driven
+Ahrefs only when the user explicitly selects the `data`, `performance-review`,
+`quick-wins` (with a named scope), or `backlinks` workflow. All integrations are optional; prompt-driven
 research, writing, revision, fact-checking, and optimization work without them.
 
 ## Security baseline
@@ -74,6 +74,30 @@ export AHREFS_API_KEY="your-api-key"
 ```
 
 Ahrefs requires an account with API access and may impose plan or usage limits.
+
+### Ahrefs connector (MCP) instead of an API key
+
+If your host agent already has an Ahrefs connector (MCP server) connected, the
+`backlinks` mode can use its tools instead of `AHREFS_API_KEY`: domain rating,
+backlink stats, referring domains, and organic competitors. The connector is an
+alternative to the key, not an addition, and its own sign-in holds the
+credential, so nothing goes in a file. Use it through the host agent only (do
+not script the MCP endpoint). The agent saves the rows it gets to a CSV in your
+working directory and runs `seo-backlinks --csv` on that file, so the report is
+built the same way as from an export. See Ahrefs' MCP docs for plan
+requirements.
+
+### What each mode uses Ahrefs for
+
+| Mode | Source order | Output |
+| --- | --- | --- |
+| `backlinks` | Ahrefs API (`seo-backlinks --ahrefs`), else a user CSV export (`--csv`), else the Ahrefs connector | Referring-domain count, DR distribution, top domains, new and lost (needs dates, so an export), competitor gap, outreach drafts only |
+| `quick-wins` | Search Console and optionally Ahrefs top pages and keywords (`seo-quick-wins --gsc --ahrefs`), else exports | Quick-win table; missing sources labelled |
+
+Select each source explicitly. With no source selected, `seo-quick-wins` calls
+nothing, and `seo-backlinks --ahrefs` without `AHREFS_API_KEY` reports the
+source as not configured and calls nothing. Outreach output is written as
+drafts under `output/` and is never sent.
 
 ## Before the first query
 

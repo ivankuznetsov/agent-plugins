@@ -81,7 +81,7 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_canonical_skill_preserves_all_modes_and_orchestration(self):
         body = (REPO_ROOT / "plugins/agent-seo/skills/seo/SKILL.md").read_text().lower()
-        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design", "detect"):
+        for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design", "detect", "backlinks"):
             self.assertIn(f"`{mode}`", body)
         for phrase in ("content-analyzer", "seo-optimizer", "meta-creator", "internal-linker", "keyword-mapper", "read-only formatting audit", "explicitly asks to modify that exact path"):
             self.assertIn(phrase, body)
@@ -105,6 +105,27 @@ class LegacyEntrypointTests(unittest.TestCase):
                 self.assertNotRegex(text, r"PANGRAM_API_KEY\s*=\s*[\"']?(?!your_|\.\.\.|\$)[A-Za-z0-9_-]{16,}", str(path))
         env_example = (plugin_root / ".env.example").read_text()
         self.assertIn("# PANGRAM_API_KEY=your_pangram_key_here", env_example)
+
+    def test_seo_backlinks_and_quick_wins_integration_is_selected_draft_only_and_keyless(self):
+        plugin_root = REPO_ROOT / "plugins/agent-seo"
+        skill = (plugin_root / "skills/seo/SKILL.md").read_text()
+        agent = (plugin_root / "agents/backlinks.md").read_text()
+        quick = (plugin_root / "agents/quick-wins.md").read_text()
+        setup = (plugin_root / "data-sources-setup.md").read_text()
+        for body in (skill, agent):
+            self.assertIn("Ahrefs connector", body)
+            self.assertIn("alternative to `AHREFS_API_KEY`", body)
+            self.assertIn("seo-backlinks", body)
+        self.assertIn("never send", skill.lower())
+        self.assertIn("DRAFTS ONLY", (plugin_root / "data_sources/ruby/lib/agent_seo/backlink_report.rb").read_text())
+        self.assertIn("seo-quick-wins", skill)
+        self.assertIn("seo-quick-wins", quick)
+        self.assertIn("alternative", setup)
+        self.assertIn("# AHREFS_API_KEY=your_ahrefs_key_here", (plugin_root / ".env.example").read_text())
+        for path in plugin_root.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".rb", ".json", ".example", ""} and "output" not in path.parts:
+                text = path.read_text(errors="ignore")
+                self.assertNotRegex(text, r"AHREFS_API_KEY\s*=\s*[\"']?(?!your[-_]|\.\.\.|\$)[A-Za-z0-9_-]{16,}", str(path))
 
     def test_seo_workflows_reference_only_shipped_ruby_tools(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"

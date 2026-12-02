@@ -23,6 +23,18 @@
   precision, recall, false-positive rate, and clean-rewrite damage rate.
 - `teach` mode builds `context/voice-profile.md` from writing samples.
   `humanize` follows that profile when it is present.
+- `backlinks` mode, `/seo:backlinks`, `agents/backlinks.md`, and the
+  `seo-backlinks` CLI (`AgentSeo::BacklinkReport`). Source order: the Ahrefs API
+  through the existing client when `AHREFS_API_KEY` is set, else a user CSV
+  export, else an Ahrefs connector (MCP) when the host has one, documented as
+  an alternative to the API key. Reports referring-domain count, DR
+  distribution, top referring domains, new and lost when dates exist, and the
+  competitor gap. Outreach is drafts only, written under `output/`, never sent.
+- `quick-wins` can use Search Console, and optionally Ahrefs top pages and
+  keywords, through `DataAggregator#get_quick_wins_data` and the new
+  `seo-quick-wins` CLI when the user selects those sources and names a scope;
+  otherwise it uses exports as before. `DataAggregator.new(sources:)` limits
+  which clients are built. Missing sources are labelled.
 - `detect` mode and `seo-detect` CLI: optional AI-text detector scoring.
   Pangram is used when `PANGRAM_API_KEY` is set (`pangram-4`; returns
   `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, `fraction_human`).

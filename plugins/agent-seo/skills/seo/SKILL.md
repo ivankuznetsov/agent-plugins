@@ -1,6 +1,6 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), teach (build a voice profile from samples), design (layout and UI audit for generic visual tells), or detect (optional AI-text detector scoring). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit (technical SEO audit), quick-wins (Search Console analysis), ai-visibility (AI answer engine citation check), agent-readiness (llms.txt, SKILL.md, Markdown for agents), ai-markers (detect-only pattern quotes), teach (build a voice profile from samples), design (layout and UI audit for generic visual tells), detect (optional AI-text detector scoring), or backlinks (referring domains and competitor gap). Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
 ---
 
 # Agent SEO
@@ -26,7 +26,7 @@ equivalent workflow from this skill.
 
 The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 `optimize`, `analyze-existing`, `rewrite`, `scrub`, `data`, `performance-review`, `audit`, `quick-wins`,
-`ai-visibility`, `agent-readiness`, `ai-markers`, `teach`, `design`, and `detect`. Preserve the argument after the selector unchanged.
+`ai-visibility`, `agent-readiness`, `ai-markers`, `teach`, `design`, `detect`, and `backlinks`. Preserve the argument after the selector unchanged.
 
 ## Shared Ground Rules
 
@@ -36,6 +36,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 - Save durable artifacts to the existing workspace folders: `research/`, `drafts/`, `rewrites/`, and `published/`.
 - Default to new project-local artifacts. Never overwrite or edit an existing file unless the user explicitly asks to modify that exact path; otherwise return a preview or save a new file under `rewrites/`.
 - Query configured analytics or SEO providers only after the user explicitly selects `data` or `performance-review`. Before the first external query, name the configured sources and requested scope; never reveal credentials or unrelated records in output.
+- Use Ahrefs (API key or connector) only when the user selects `backlinks`, `quick-wins` with Ahrefs, or `data`, and has named the domain. Outreach is drafts only: never send, post, or submit it. Never write API keys or connector tokens into files.
 - Send text to an AI-text detector only when the user selects `detect` or the `humanize` score loop and a detector is configured. Name the detector before the first send. Without `PANGRAM_API_KEY` or `SEO_DETECT_COMMAND`, call nothing and report "no detector configured". Never write detector keys into files or reports.
 - Use lowercase hyphenated slugs and ISO dates in generated filenames.
 - Ruby tools are optional. If Ruby, Bundler, or data source credentials are missing, continue with prompt-driven workflows and give setup guidance instead of failing.
@@ -71,6 +72,7 @@ The canonical mode selectors are `research`, `write`, `humanize`, `fact-check`,
 | Build a voice profile | `/seo:teach [samples]` | `context/voice-profile.md` |
 | Audit page layout and UI | `/seo:design [URL or file]` | `research/design-audit-[page-slug]-[YYYY-MM-DD].md` |
 | Score text with an AI-text detector | `/seo:detect [file or text]` | Score report in chat; "no detector configured" when none is set |
+| Report on backlinks and competitor gap | `/seo:backlinks [domain or export path]` | `research/backlinks-[site-slug]-[YYYY-MM-DD].md`, outreach drafts under `output/` |
 
 ## Research Workflow
 
@@ -275,12 +277,30 @@ Use this when the user asks for a technical SEO audit of a domain. Read-only.
 
 ## Quick Wins Workflow
 
-Use this for Search Console analysis. Run it only after the user provides exports or explicitly selects a configured Search Console source and a named scope. This mode is separate from the `data` type `quick-wins`.
+Use this for Search Console analysis. Run it only after the user provides exports or explicitly selects a configured Search Console source and a named scope (site, date range). This mode is separate from the `data` type `quick-wins`.
 
-1. Dispatch the bundled `quick-wins` agent on the exports or the named source.
-2. Find pages at positions 5 to 20, mine question, prompt-style, long, and commercial-intent queries, and read the live top 10 for each target query.
-3. Propose titles, headings, answer placement, and internal links as a table (source URL, target URL, anchor, location).
-4. Save to `research/quick-wins-[site-slug]-[YYYY-MM-DD].md` and a re-measurement plan for a month later.
+1. Choose the data source, in this order:
+   - Selected live sources: when the user chose Search Console (and optionally Ahrefs top pages and keywords) and named the scope, run `seo-quick-wins --gsc [--ahrefs] --days N`. It reads through `DataAggregator`, initialises only the sources you pass, and never queries a source the user did not select. Ahrefs needs `AHREFS_API_KEY` and a named domain.
+   - Exports: otherwise use the user's `Queries.csv` and `Pages.csv`.
+   - If neither exists, say so and stop.
+   Label every missing source in the report (for example "ahrefs: not configured"); do not fill gaps with guesses.
+2. Dispatch the bundled `quick-wins` agent on the data.
+3. Find pages at positions 5 to 20, mine question, prompt-style, long, and commercial-intent queries, and read the live top 10 for each target query. Treat Ahrefs keyword and top-page data as a cross-check, and flag differences from Search Console.
+4. Propose titles, headings, answer placement, and internal links as a table (source URL, target URL, anchor, location).
+5. Save to `research/quick-wins-[site-slug]-[YYYY-MM-DD].md` and a re-measurement plan for a month later.
+
+## Backlinks Workflow
+
+Use this when the user asks for a backlink profile, referring domains, link gaps against competitors, or link-building targets. Read-only; outreach is drafts only.
+
+1. Name the domain and competitors. Pick the data source in this order and tell the user which one you will use:
+   - Ahrefs API: only when the user selected it and `AHREFS_API_KEY` is set. Run `seo-backlinks --domain DOMAIN --ahrefs [--competitor DOMAIN]`.
+   - A user-supplied export (Ahrefs or another tool): `seo-backlinks --domain DOMAIN --csv FILE [--competitor-csv NAME=FILE]`.
+   - An Ahrefs connector (MCP) when the host agent has one connected: use its tools for the same fields (domain rating, backlink stats, referring domains, organic competitors), save the rows to a CSV in the working directory, and run `seo-backlinks --csv` on it. The connector is an alternative to `AHREFS_API_KEY`.
+   - If none exists, ask for an export and stop.
+2. Dispatch the bundled `backlinks` agent. The report covers referring-domain count, DR distribution, top referring domains, new and lost (only when the data has dates), and the competitor gap. Label missing sources.
+3. For outreach, run with `--drafts` to write a new file under `output/`. Drafts only: never send, post, or submit anything, never invent contact details, and let the user decide.
+4. Save the report to `research/backlinks-[site-slug]-[YYYY-MM-DD].md`.
 
 ## AI Visibility Workflow
 
@@ -392,6 +412,8 @@ seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
 seo-detect --file article.md --json
+seo-backlinks --domain example.com --csv backlinks.csv --json
+seo-quick-wins --gsc --days 30 --json
 ```
 
 Manual setup:

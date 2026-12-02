@@ -97,6 +97,7 @@ Claude Code users can use these slash commands:
 | `/seo:teach [samples]` | Build a voice profile from writing samples |
 | `/seo:design [URL or file]` | Audit page layout and UI for generic visual tells (read-only) |
 | `/seo:detect [file or text]` | Optional AI-text detector score (Pangram or a local command); indicative, not proof |
+| `/seo:backlinks [domain or export path]` | Referring domains, DR distribution, competitor gap, and outreach drafts (never sent) |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -132,6 +133,22 @@ Use Agent SEO to humanize, fact-check, and optimize the draft.
 ```
 
 Each step builds on the previous one. Research saves a brief, writing loads it automatically when available, and review steps work on saved drafts.
+
+## Backlinks and Ahrefs
+
+`/seo:backlinks` builds a report from the first source available: the Ahrefs API
+(`AHREFS_API_KEY`, with `seo-backlinks --ahrefs`), else an Ahrefs or other CSV
+export you provide, else an Ahrefs connector (MCP) already connected to your
+host agent. The connector is an alternative to `AHREFS_API_KEY`, not an
+addition. The report covers the referring-domain count, DR distribution, top
+referring domains, new and lost domains when the data has dates, and the
+competitor gap (domains that link to competitors but not to you). Outreach is
+written as drafts under `output/` and is never sent. No keys go in files.
+
+`/seo:quick-wins` can use Search Console, and optionally Ahrefs top pages and
+keywords, through `seo-quick-wins --gsc [--ahrefs]` when you select those
+sources and name the scope. Otherwise it uses exports. Missing sources are
+labelled in the report.
 
 ## Optional AI-text detector scoring
 
@@ -173,6 +190,8 @@ seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
 seo-detect --file article.md --json
+seo-backlinks --domain example.com --csv backlinks.csv --json
+seo-quick-wins --gsc --days 30 --json
 ```
 
 `seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to

@@ -15,6 +15,7 @@
       "seo:ai-visibility": ["/seo:ai-visibility [domain]"],
       "seo:analyze-existing": ["/seo:analyze-existing [URL or file path]"],
       "seo:audit": ["/seo:audit [domain]"],
+      "seo:backlinks": ["/seo:backlinks [domain or export path]"],
       "seo:data": ["/seo:data [type] [arguments]"],
       "seo:design": ["/seo:design [URL or file]"],
       "seo:detect": ["/seo:detect [file or text]"],

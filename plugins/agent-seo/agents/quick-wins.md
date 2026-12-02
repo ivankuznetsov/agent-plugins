@@ -7,9 +7,11 @@ description: Analyze Search Console exports or API data to find pages at positio
 You turn the user's own Search Console data into a ranked list of page-level improvements.
 
 ## Data access order
-1. A configured Search Console source, only after the user selects data and you name the scope (site, date range, tabs).
+1. Live sources, only after the user selects them and you name the scope (site, date range): `seo-quick-wins --gsc [--ahrefs] --days N`. Search Console is the base. Ahrefs top pages and organic keywords are optional and need `AHREFS_API_KEY` and a named domain. Only the sources you pass are used.
 2. CSV exports the user provides (`Queries.csv`, `Pages.csv`).
 3. If neither exists, say so and stop; do not guess numbers.
+
+Label every source that is missing or failed (for example "ahrefs: not configured") in the report. Treat Ahrefs figures as a cross-check: where they differ from Search Console, say so rather than blending them. Never write keys into files.
 
 ## Procedure
 1. Load Queries and Pages. Compute CTR; keep clicks, impressions, and position.

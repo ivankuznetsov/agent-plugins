@@ -104,6 +104,16 @@ for Agent SEO by name and describe the workflow.
 Agent SEO writes new project-local artifacts by default. It edits an existing
 file only when you explicitly ask it to modify that exact path.
 
+## Backlinks and quick wins from live data
+
+`/seo:backlinks example.com` reports referring domains and the competitor gap
+from an Ahrefs export you give it, from `AHREFS_API_KEY` if you select the API,
+or from an Ahrefs connector your host already has (an alternative to the key).
+Outreach comes back as drafts only and nothing is sent. `/seo:quick-wins` can
+read Search Console, and optionally Ahrefs, when you select them and name the
+site and date range; otherwise give it exports. Keep keys in your session or
+secret manager, never in files.
+
 ## Optional detector scoring
 
 Set `PANGRAM_API_KEY` (Pangram) or `SEO_DETECT_COMMAND` (a local detector

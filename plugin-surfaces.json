@@ -122,6 +122,7 @@
         {"platform": "claude", "name": "seo:ai-visibility", "path": "commands/seo:ai-visibility.md", "mode": "ai-visibility", "usage": ["/seo:ai-visibility [domain]"], "arguments": "[domain]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:analyze-existing", "path": "commands/seo:analyze-existing.md", "mode": "analyze-existing", "usage": ["/seo:analyze-existing [URL or file path]"], "arguments": "[URL or file path]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:audit", "path": "commands/seo:audit.md", "mode": "audit", "usage": ["/seo:audit [domain]"], "arguments": "[domain]", "pass_arguments": true},
+        {"platform": "claude", "name": "seo:backlinks", "path": "commands/seo:backlinks.md", "mode": "backlinks", "usage": ["/seo:backlinks [domain or export path]"], "arguments": "[domain or export path]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:data", "path": "commands/seo:data.md", "mode": "data", "usage": ["/seo:data [type] [arguments]"], "arguments": "[type] [arguments]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:design", "path": "commands/seo:design.md", "mode": "design", "usage": ["/seo:design [URL or file]"], "arguments": "[URL or file]", "pass_arguments": true},
         {"platform": "claude", "name": "seo:detect", "path": "commands/seo:detect.md", "mode": "detect", "usage": ["/seo:detect [file or text]"], "arguments": "[file or text]", "pass_arguments": true},
