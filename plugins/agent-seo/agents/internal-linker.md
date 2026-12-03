@@ -294,4 +294,4 @@ Before recommending a link, ask:
 6. **Conversion Conscious**: Guide toward high-value pages naturally
 7. **Balance**: Mix pillar, blog, and product links appropriately
 
-Your role is to help podcast creators discover more valuable site content while building the site's topical authority through strategic internal linking. Every link should feel like a helpful suggestion, not a distraction.
+Your role is to help readers discover more valuable site content while building the site's topical authority through strategic internal linking. Every link should feel like a helpful suggestion, not a distraction.

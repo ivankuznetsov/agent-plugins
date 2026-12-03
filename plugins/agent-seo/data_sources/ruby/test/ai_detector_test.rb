@@ -146,4 +146,24 @@ class AiDetectorTest < Minitest::Test
   def test_default_http_client_refuses_non_https
     assert_raises(ArgumentError) { AgentSeo::AiDetector::NetHttp.new.call(:get, 'http://example.com/') }
   end
+
+  def test_pangram_missing_numeric_fraction_ai_is_an_error
+    bad = { 'stage' => 'STAGE_SUCCESS', 'prediction_short' => 'Mixed' }
+    http = StubHttp.new([[200, JSON.generate('task_id' => 't')], [200, JSON.generate(bad)]])
+    result = detector({ 'PANGRAM_API_KEY' => 'k' }, http: http).detect('x')
+    assert_equal 'error', result[:status]
+    assert_nil result[:score]
+  end
+
+  def test_whitespace_padded_key_is_still_redacted
+    http = ->(*_args, **_kwargs) { raise 'auth error for secret-key-value' }
+    result = detector({ 'PANGRAM_API_KEY' => "  secret-key-value\n" }, http: http).detect('x')
+    assert_equal 'error', result[:status]
+    refute_includes result.to_s, 'secret-key-value'
+  end
+
+  def test_command_runner_does_not_invoke_shell_for_single_quoted_token
+    result = AgentSeo::AiDetector.new(env: { 'SEO_DETECT_COMMAND' => "'echo pwned; true'" }).detect('x')
+    assert_equal 'error', result[:status]
+  end
 end

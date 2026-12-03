@@ -274,7 +274,7 @@
       "resources": {
         "agents": {
           "exists": true,
-          "sha256": "1135bc60c3321ea4ee6935b61a5d6e2cb48813b5dc035e09d8d4c097d0d4e56a",
+          "sha256": "8cf7ad206c10395367cfc4df7486aa99d0964756cfb459981fa25659143d0f3f",
           "files": [
             "agents/agent-readiness.md",
             "agents/ai-markers.md",
@@ -313,7 +313,7 @@
         },
         "data_sources": {
           "exists": true,
-          "sha256": "0ed0f4c7db51245062fe323d3fda466a1fa871d19ccf46158b6bd31ef9cd836a",
+          "sha256": "669f571272d5f2f0d98af3f707fe6c10a309bb0942cca8afbd0c08d4102954b6",
           "files": [
             "data_sources/README.md",
             "data_sources/cache/.gitkeep",

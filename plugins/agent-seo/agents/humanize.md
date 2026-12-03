@@ -16,7 +16,7 @@ You revise prose so it reads clearly and specifically in the author's voice. Rev
 3. Do not add facts, numbers, sources, or quotations that are not in the draft. If something is vague because the facts are missing, flag it for the user instead of inventing detail.
 
 ## Optional score loop
-Run this only when a detector is configured: `PANGRAM_API_KEY` is set, or `SEO_DETECT_COMMAND` names a local detector. Check with `seo-detect --json`. If it reports `no_detector_configured`, skip the loop, say "no detector configured", and finish the normal revision.
+Run this only when a detector is configured: `PANGRAM_API_KEY` is set, or `SEO_DETECT_COMMAND` names a local detector. Check with `printf '' | seo-detect --json` (or `seo-detect --file <original> --json`). If it reports `no_detector_configured`, skip the loop, say "no detector configured", and finish the normal revision.
 
 1. Name the detector to the user before the first text is sent to it. Pangram is a third-party service; a local command is not.
 2. Score the original: `seo-detect --file <original>`. Record `fraction_ai` (lower is more human-like), plus `prediction_short`, `fraction_ai_assisted`, and `fraction_human` when present.

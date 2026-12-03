@@ -28,6 +28,18 @@ module AgentSeo
       rounds = []
       stopped = 'max_rounds'
 
+      if best[:score] <= MIN_IMPROVEMENT
+        return {
+          status: 'ok',
+          before: before,
+          after: best,
+          text: best_text,
+          rounds: rounds,
+          stopped_reason: 'score_floor',
+          warning: AiDetector::WARNING
+        }
+      end
+
       @max_rounds.times do |index|
         revised = rewriter.call(best_text, best, index + 1)
         if AiMarkerDetector.damage?(text, revised)

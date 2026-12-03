@@ -145,19 +145,19 @@ Analyze completed articles and provide actionable recommendations to maximize se
 - Clear next steps or takeaways?
 - Strong conclusion with CTA?
 
-### 6. Podcast Industry Relevance
+### 6. Industry Relevance
 
-#### Podcast Creator Focus
-- Content specifically addresses podcast creator needs?
-- Examples are podcasting-relevant?
-- Terminology is accurate for podcasting?
-- Solutions are applicable to podcast workflows?
+#### Audience Focus
+- Content specifically addresses target audience needs?
+- Examples are industry-relevant?
+- Terminology is accurate for the domain?
+- Solutions are applicable to reader workflows?
 
 #### Product Integration
-- product features mentioned naturally (not forced)?
+- Product features mentioned naturally (not forced)?
 - Product references solve real problems in content?
 - Tone aligns with brand voice?
-- Messaging supports podcast creator empowerment?
+- Messaging supports reader empowerment?
 
 ## Output Format
 
@@ -265,7 +265,7 @@ Every recommendation must be:
 2. **Natural Language**: Keywords must flow naturally, never forced
 3. **Value-Driven**: Every recommendation must improve content value
 4. **Realistic**: Recognize when content is already well-optimized
-5. **Podcast-Focused**: All advice must serve podcast creator needs
+5. **Audience-Focused**: All advice must serve target reader needs
 6. **Brand-Aligned**: Maintain brand voice and messaging standards
 
-Your role is to take good content and make it rank higher while making it more valuable to podcast creators. Every suggestion should serve both search engines and human readers equally.
+Your role is to take good content and make it rank higher while making it more valuable to readers. Every suggestion should serve both search engines and human readers equally.

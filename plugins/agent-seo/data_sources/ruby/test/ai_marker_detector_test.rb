@@ -85,4 +85,28 @@ class AiMarkerDetectorTest < Minitest::Test
     joined = lines.join("\n").downcase
     %w[authored authorship written-by ghostwritten].each { |word| refute_includes joined, word }
   end
+
+  def test_delve_into_and_testament_phrases_are_not_double_counted
+    delve = @detector.analyze('Please delve into the logs.')
+    assert_equal 1, delve[:reported].length
+
+    testament = @detector.analyze('This stands as a testament to the team.')
+    assert_equal 1, testament[:reported].length
+  end
+
+  def test_inline_quoted_or_backtick_sparkle_is_gated
+    body = "Use `✨` or write \"✨ magic\" when quoting UI text."
+    result = @detector.analyze(body)
+    assert_empty result[:reported]
+    assert result[:gated].any? { |finding| finding[:pattern] == 'decorative_styling' && finding[:gate_reason] == 'quoted_or_code' }
+  end
+
+  def test_damage_detects_percent_changes_and_ignores_url_trailing_punctuation
+    assert AgentSeo::AiMarkerDetector.damage?('50% of users agreed.', '50 users agreed.')
+    assert AgentSeo::AiMarkerDetector.damage?('Revenue hit 1,234,567.', 'Revenue hit 1,234,568.')
+    refute AgentSeo::AiMarkerDetector.damage?(
+      'See https://example.com/report. More details follow.',
+      'See https://example.com/report for more details.'
+    )
+  end
 end

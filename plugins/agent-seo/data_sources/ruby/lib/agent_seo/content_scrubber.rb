@@ -125,7 +125,9 @@ module AgentSeo
 
     def self.clean_text(content)
       without_controls = content.gsub(FORMAT_CONTROL_PATTERN, '')
-      without_controls.gsub(/[[:space:]]*—[[:space:]]*/, ' - ')
+      without_controls
+        .gsub(/[ \t]*—[ \t]*(?=\r?\n|\z)/, ' -')
+        .gsub(/[ \t]*—[ \t]*/, ' - ')
     end
 
     # Resolve dest inside the working directory. missing: the file need not exist.
@@ -138,6 +140,8 @@ module AgentSeo
       else
         ancestor = absolute
         until File.exist?(ancestor)
+          raise ArgumentError, 'formatting audit refuses symlinks' if File.symlink?(ancestor)
+
           parent = File.dirname(ancestor)
           if parent == ancestor
             raise PathNotAllowedError, "path is outside the working directory: #{path}"

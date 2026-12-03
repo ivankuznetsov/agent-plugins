@@ -98,6 +98,10 @@ Claude Code users can use these slash commands:
 | `/seo:design [URL or file]` | Audit page layout and UI for generic visual tells (read-only) |
 | `/seo:detect [file or text]` | Optional AI-text detector score (Pangram or a local command); indicative, not proof |
 | `/seo:backlinks [domain or export path]` | Referring domains, DR distribution, competitor gap, and outreach drafts (never sent) |
+| `/seo:audit [domain]` | Technical SEO audit (crawl basics, robots, sitemap, rendered HTML) |
+| `/seo:quick-wins [domain or export path]` | Search Console quick wins (positions 5–20, question queries, internal links) |
+| `/seo:ai-visibility [domain]` | AI answer engine mention and citation check |
+| `/seo:agent-readiness [domain]` | Agent readiness (`llms.txt`, `SKILL.md`, Markdown responses) |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -197,7 +201,9 @@ seo-quick-wins --gsc --days 30 --json
 `seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to
 write a cleaned copy under `rewrites/` (in-place only when `--output` names the
 source path). See [`MIGRATION-2.0.md`](MIGRATION-2.0.md) for the 2.0 audit
-schema and the 2.1 write path.
+schema and the 2.1 write path. `seo-markers-benchmark` reads fixtures under
+`data_sources/ruby/test/fixtures/ai_markers` (available in source checkouts;
+excluded from published ClawHub archives via `.clawhubignore`).
 
 Manual setup:
 

@@ -91,8 +91,10 @@ module AgentSeo
       ignored = ignored_ranges(content)
       findings = []
       findings.concat(scan_phrases(content, ignored, CHATBOT_PHRASES, 'chatbot_artifact'))
-      findings.concat(scan_phrases(content, ignored, AI_PHRASES, 'ai_vocabulary'))
-      findings.concat(scan_words(content, ignored))
+      vocab_spans = []
+      vocab_spans.concat(scan_phrases_with_spans(content, ignored, AI_PHRASES, 'ai_vocabulary'))
+      vocab_spans.concat(scan_words_with_spans(content, ignored))
+      findings.concat(deduplicate_spans(vocab_spans))
       findings.concat(scan_leverage_and_foster(content, ignored))
       findings.concat(scan_em_dashes(content, ignored))
       findings.concat(scan_decorative(content, ignored))
@@ -127,8 +129,8 @@ module AgentSeo
     end
 
     def self.extract_facts(content)
-      urls = content.scan(%r{https?://[^\s)\]>]+})
-      numbers = content.scan(/\b\d+(?:[.,]\d+)?%?\b/)
+      urls = content.scan(%r{https?://[^\s)\]>]+}).map { |url| url.sub(/[.,;:!?"']+$/, '') }
+      numbers = content.scan(/\b\d+(?:[.,]\d+)*(?:%|\b)/)
       quotes = content.scan(/“[^”]+”|"[^"]+"/)
       { urls: urls, numbers: numbers, quotes: quotes }
     end
@@ -141,7 +143,11 @@ module AgentSeo
     end
 
     def self.normalize_quotes(quotes)
-      quotes.map { |quote| quote.gsub(/\p{Cf}/, '').gsub(/[[:space:]]*—[[:space:]]*/, ' - ') }
+      quotes.map do |quote|
+        quote.gsub(/\p{Cf}/, '')
+             .gsub(/[ \t]*—[ \t]*(?=\r?\n|\z)/, ' -')
+             .gsub(/[ \t]*—[ \t]*/, ' - ')
+      end
     end
 
     private
@@ -161,38 +167,52 @@ module AgentSeo
     end
 
     def scan_phrases(content, ignored, phrases, pattern)
-      findings = []
-      lower = content.downcase
-      phrases.each do |phrase|
-        start = 0
-        while (index = lower.index(phrase, start))
-          quote = snippet(content, index, phrase.length)
-          line, column = line_and_column(content, index)
-          if ignored?(index, ignored)
-            findings << Finding.new(pattern: pattern, quote: quote, line: line, column: column,
-                                    gated: true, gate_reason: 'quoted_or_code')
-          else
-            findings << Finding.new(pattern: pattern, quote: quote, line: line, column: column,
-                                    gated: false, gate_reason: nil)
-          end
-          start = index + phrase.length
-        end
-      end
-      findings
+      deduplicate_spans(scan_phrases_with_spans(content, ignored, phrases, pattern))
     end
 
-    def scan_words(content, ignored)
-      findings = []
-      content.scan(/\b(?:delve|delves|delving|embark|embarking|harness|harnessing)\b/i) do
+    def scan_phrases_with_spans(content, ignored, phrases, pattern)
+      spans = []
+      phrases.each do |phrase|
+        regex = /(?<!\w)#{Regexp.escape(phrase)}(?!\w)/i
+        content.scan(regex) do
+          match = Regexp.last_match
+          index = match.begin(0)
+          stop = match.end(0)
+          quote = snippet(content, index, stop - index)
+          line, column = line_and_column(content, index)
+          gated = ignored?(index, ignored)
+          finding = Finding.new(pattern: pattern, quote: quote, line: line, column: column,
+                                gated: gated, gate_reason: gated ? 'quoted_or_code' : nil)
+          spans << [index, stop, finding]
+        end
+      end
+      spans
+    end
+
+    def scan_words_with_spans(content, ignored)
+      spans = []
+      content.scan(/\b(?:#{AI_WORDS.join('|')})\b/i) do
         match = Regexp.last_match
         index = match.begin(0)
+        stop = match.end(0)
         line, column = line_and_column(content, index)
         quote = match[0]
         gated = ignored?(index, ignored)
-        findings << Finding.new(pattern: 'ai_vocabulary', quote: quote, line: line, column: column,
-                                gated: gated, gate_reason: gated ? 'quoted_or_code' : nil)
+        finding = Finding.new(pattern: 'ai_vocabulary', quote: quote, line: line, column: column,
+                              gated: gated, gate_reason: gated ? 'quoted_or_code' : nil)
+        spans << [index, stop, finding]
       end
-      findings
+      spans
+    end
+
+    def deduplicate_spans(spans)
+      kept = []
+      spans.sort_by { |start, stop, _| [start, -(stop - start)] }.each do |start, stop, finding|
+        next if kept.any? { |k_start, k_stop, _| start < k_stop && stop > k_start }
+
+        kept << [start, stop, finding]
+      end
+      kept.map { |_, _, finding| finding }
     end
 
     def scan_leverage_and_foster(content, ignored)
@@ -245,17 +265,23 @@ module AgentSeo
 
     def scan_decorative(content, ignored)
       findings = []
+      line_offset = 0
       content.each_line.with_index(1) do |line, line_number|
-        next if line.start_with?('```') || ignored?(offset_for_line(content, line_number), ignored)
-
-        if line.match?(/✨/)
-          findings << Finding.new(pattern: 'decorative_styling', quote: line.strip[0, 80],
-                                  line: line_number, column: (line.index('✨') || 0) + 1,
-                                  gated: false, gate_reason: nil)
-        elsif line.match?(/^#+\s+\S.*[😀-🙏✨🔥🚀✅💡]/)
-          findings << Finding.new(pattern: 'decorative_styling', quote: line.strip[0, 80],
-                                  line: line_number, column: 1, gated: false, gate_reason: nil)
+        unless line.start_with?('```') || ignored?(line_offset, ignored)
+          if (sparkle_col = line.index('✨'))
+            gated = ignored?(line_offset + sparkle_col, ignored)
+            findings << Finding.new(pattern: 'decorative_styling', quote: line.strip[0, 80],
+                                    line: line_number, column: sparkle_col + 1,
+                                    gated: gated, gate_reason: gated ? 'quoted_or_code' : nil)
+          elsif (emoji_match = line.match(/^#+\s+\S.*?([😀-🙏✨🔥🚀✅💡])/))
+            emoji_col = emoji_match.begin(1)
+            gated = ignored?(line_offset + emoji_col, ignored)
+            findings << Finding.new(pattern: 'decorative_styling', quote: line.strip[0, 80],
+                                    line: line_number, column: emoji_col + 1,
+                                    gated: gated, gate_reason: gated ? 'quoted_or_code' : nil)
+          end
         end
+        line_offset += line.length
       end
       findings
     end
@@ -269,13 +295,6 @@ module AgentSeo
       line = before.count("\n") + 1
       column = index - (before.rindex("\n") || -1)
       [line, column]
-    end
-
-    def offset_for_line(content, line_number)
-      return 0 if line_number <= 1
-
-      parts = content.split("\n", -1)
-      parts[0, line_number - 1].join("\n").length + 1
     end
 
     def context_window(content, index, radius)

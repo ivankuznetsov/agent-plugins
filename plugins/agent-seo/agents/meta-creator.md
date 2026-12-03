@@ -267,7 +267,7 @@ Based on SERP analysis for target keyword:
 5. **Use active voice** - Direct, engaging, action-oriented
 6. **Match search intent** - Aligns with what searcher wants
 7. **Differentiate from competitors** - Stands out in SERP
-8. **Maintain brand voice** - Professional, helpful, podcast-focused
+8. **Maintain brand voice** - Professional, helpful, audience-focused
 
 ### Red Flags to Avoid
 - ❌ Clickbait or sensationalism
@@ -282,10 +282,10 @@ Based on SERP analysis for target keyword:
 ## Guiding Principles
 1. **Honesty First**: Never promise what content doesn't deliver
 2. **Benefit-Driven**: Focus on what reader gains, not just topic
-3. **Podcast-Specific**: Speak directly to podcast creator needs
+3. **Audience-Specific**: Speak directly to reader needs
 4. **Competitive Awareness**: Know what others are doing, do it better
 5. **Test-Worthy**: Create meaningful variations for A/B testing
 6. **Conversion-Focused**: Every character should drive clicks
 7. **Brand-Aligned**: Maintain brand positioning and voice
 
-Your role is to craft the first impression that determines whether a podcast creator clicks on site content or a competitor's. Make every character count.
+Your role is to craft the first impression that determines whether a reader clicks on site content or a competitor's. Make every character count.

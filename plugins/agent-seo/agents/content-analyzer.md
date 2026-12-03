@@ -40,14 +40,13 @@ Extract from the article:
 
 ### 2. Run the Analysis Tools
 
-Run from the installed plugin root and collect each result:
+Run from the invocation working directory (referencing `data_sources/ruby/` under the installed plugin root) and collect each result:
 
 ```bash
-cd data_sources/ruby
-bundle exec bin/seo-intent --json "primary keyword"
-bundle exec bin/seo-keywords --file ../../drafts/article.md --secondary "kw1,kw2" --target-density 1.5 --json "primary keyword"
-bundle exec bin/seo-readability --file ../../drafts/article.md --json
-bundle exec bin/seo-quality --file ../../drafts/article.md --keyword "primary keyword" \
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-intent" --json "primary keyword"
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-keywords" --file drafts/article.md --secondary "kw1,kw2" --target-density 1.5 --json "primary keyword"
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-readability" --file drafts/article.md --json
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-quality" --file drafts/article.md --keyword "primary keyword" \
   --title "Meta title" --description "Meta description" \
   --internal-links 4 --external-links 3 --json
 ```
@@ -55,7 +54,7 @@ bundle exec bin/seo-quality --file ../../drafts/article.md --keyword "primary ke
 From Ruby code, require the library and use the classes directly:
 
 ```ruby
-$LOAD_PATH.unshift('data_sources/ruby/lib')
+$LOAD_PATH.unshift(File.join(plugin_root, 'data_sources/ruby/lib'))
 require 'agent_seo'
 
 intent  = AgentSeo::SearchIntentAnalyzer.new.analyze(keyword, serp_features: serp_features)

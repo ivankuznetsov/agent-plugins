@@ -102,4 +102,13 @@ class HumanizeScoreLoopTest < Minitest::Test
     assert_equal 'detector_error', result[:stopped_reason]
     assert_equal 'x', result[:text]
   end
+
+  def test_short_circuits_when_initial_score_already_at_floor
+    loop, detector = loop_for({ 'already human' => 0.005 })
+    result = loop.run('already human') { raise 'must not rewrite' }
+    assert_equal 'ok', result[:status]
+    assert_equal 'score_floor', result[:stopped_reason]
+    assert_empty result[:rounds]
+    assert_equal ['already human'], detector.seen
+  end
 end

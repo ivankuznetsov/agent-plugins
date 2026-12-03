@@ -105,6 +105,11 @@ class ContentScrubberTest < Minitest::Test
     assert_equal 'left - right', AgentSeo::ContentScrubber.clean_content('left — right')
   end
 
+  def test_clean_preserves_newlines_around_em_dashes
+    source = "First paragraph—\n\nSecond paragraph."
+    assert_equal "First paragraph -\n\nSecond paragraph.", AgentSeo::ContentScrubber.clean_content(source)
+  end
+
   def test_scrub_file_with_output_writes_new_file_and_leaves_source
     in_project_dir do |dir|
       write_markdown(File.join(dir, 'article.md'), "Keep\u200Bthis—unchanged")

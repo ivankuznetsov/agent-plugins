@@ -45,7 +45,7 @@ module AgentSeo
     # Default command runner: callable(argv, stdin) -> [stdout, stderr, success?].
     class CommandRunner
       def call(argv, stdin)
-        stdout, stderr, status = Open3.capture3(*argv, stdin_data: stdin)
+        stdout, stderr, status = Open3.capture3([argv.first, argv.first], *argv[1..], stdin_data: stdin)
         [stdout, stderr, status.success?]
       end
     end
@@ -119,7 +119,7 @@ module AgentSeo
     end
 
     def redact(message)
-      key = @env['PANGRAM_API_KEY'].to_s
+      key = @env['PANGRAM_API_KEY'].to_s.strip
       key.empty? ? message : message.gsub(key, '[redacted]')
     end
 
@@ -154,6 +154,8 @@ module AgentSeo
 
     def pangram_result(data)
       fraction_ai = data['fraction_ai']
+      return error_result(:pangram, 'detector response has no numeric fraction_ai') unless fraction_ai.is_a?(Numeric)
+
       {
         status: 'ok',
         detector: 'pangram',

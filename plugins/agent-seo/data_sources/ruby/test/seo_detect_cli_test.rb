@@ -84,4 +84,28 @@ class SeoDetectCliTest < Minitest::Test
       end
     end
   end
+
+  def test_compare_surfaces_after_detector_error_in_top_level_status
+    Dir.mktmpdir('seo-detect-err') do |dir|
+      script = File.join(dir, 'detector.rb')
+      File.write(script, <<~'RUBY')
+        text = STDIN.read
+        if text.include?('fail')
+          warn 'detector crashed'
+          exit 1
+        end
+        puts '{"fraction_ai": 0.5}'
+      RUBY
+      File.write(File.join(dir, 'a.md'), 'Good text.')
+      File.write(File.join(dir, 'b.md'), 'Trigger fail text.')
+      env = CLEAN_ENV.merge('SEO_DETECT_COMMAND' => "#{RbConfig.ruby} #{script}")
+
+      stdout, stderr, status = run_cli('--compare', 'a.md', 'b.md', '--json', env: env, chdir: dir)
+      payload = JSON.parse(stdout)
+      assert status.success?, stderr
+      assert_equal 'error', payload['status']
+      assert_equal 'ok', payload['before']['status']
+      assert_equal 'error', payload['after']['status']
+    end
+  end
 end
