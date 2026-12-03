@@ -1,4 +1,5 @@
 ---
+name: backlinks
 description: Report on a site's referring domains and compare them with competitors, from Ahrefs data, an export, or an Ahrefs connector. Outreach output is drafts only.
 ---
 

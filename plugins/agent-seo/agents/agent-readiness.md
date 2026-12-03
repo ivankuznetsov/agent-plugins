@@ -1,4 +1,5 @@
 ---
+name: agent-readiness
 description: Test what a coding or research agent sees on a site (llms.txt, SKILL.md, Markdown responses, registries) and draft agent-readable files for review.
 ---
 

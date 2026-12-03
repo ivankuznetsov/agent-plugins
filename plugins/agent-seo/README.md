@@ -2,10 +2,11 @@
 
 Existing Claude Code installs that use `ivankuznetsov/claude-seo` remain supported. New installs should use the shared `ivankuznetsov/agent-plugins` marketplace.
 
-Agent SEO is a Claude Code, Codex, Pi, and OpenClaw plugin for creating,
-analyzing, and optimizing SEO content. Use it by name to research topics, write
-long-form articles, revise prose for clarity and brand voice, fact-check claims,
-analyze existing pages, and review performance data.
+Agent SEO is a plugin and `SKILL.md` package for Claude Code, Codex, Antigravity,
+Pi, OpenClaw, Hermes, and other `SKILL.md`-compatible agents. Use it by name to
+research topics, write articles, revise prose for clarity and brand voice,
+fact-check claims, analyze existing pages, audit technical SEO/AI visibility/agent
+readiness, and review performance or backlink data.
 
 ## Installation
 
@@ -43,6 +44,35 @@ Use Agent SEO to write an article from research/brief-podcast-monetization-2026-
 Use Agent SEO to audit drafts/podcast-monetization.md for SEO gaps and factual claims.
 ```
 
+### Antigravity
+
+Install as a full plugin (loads the `agent-seo` skill — invokable via `/agent-seo`
+or natural language — plus all 18 bundled subagents and optional Ruby tools):
+
+```bash
+agy plugin install /path/to/agent-plugins/plugins/agent-seo
+```
+
+Or install from GitHub once published:
+
+```bash
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-seo
+```
+
+For standalone skill-only discovery (without bundled subagents), copy
+`skills/agent-seo/` into `.agents/skills/agent-seo` (workspace) or
+`~/.gemini/config/skills/agent-seo` (global).
+
+### Hermes (and other `SKILL.md` agents)
+
+Install via the Hermes CLI or copy the skill folder:
+
+```bash
+hermes skills install ivankuznetsov/agent-plugins/plugins/agent-seo/skills/agent-seo
+# Or copy the whole plugin directory into your skills root for bundled agents/context/Ruby tools:
+cp -R /path/to/agent-plugins/plugins/agent-seo ~/.hermes/skills/agent-seo
+```
+
 ### Pi
 
 Install the self-contained package directory from a clone:
@@ -65,8 +95,8 @@ For development against a clone, install the local directory instead:
 openclaw plugins install /path/to/agent-plugins/plugins/agent-seo
 ```
 
-Pi and OpenClaw expose `agent-seo`, with the same ten modes and artifact paths
-as Claude Code and Codex. Invoke it by name, for example:
+Codex, Antigravity, Pi, OpenClaw, and Hermes expose `agent-seo` with the same
+nineteen modes and artifact paths as Claude Code. Invoke it by name, for example:
 
 ```text
 Use Agent SEO to audit article.md for formatting controls.
@@ -74,7 +104,7 @@ Use Agent SEO to audit article.md for formatting controls.
 
 ### Requirements
 
-- Claude Code, Codex, Pi, or OpenClaw
+- Claude Code, Codex, Antigravity, Pi, OpenClaw, Hermes, or another `SKILL.md`-compatible agent
 - Ruby 3.0+ with Bundler, optional and only needed for local analysis tools
 
 Core prompt-driven workflows work without Ruby: research, write, humanize, fact-check, optimize, rewrite, and analyze existing content.
@@ -254,7 +284,8 @@ agent-seo/
 │   └── marketplace.json
 ├── .codex-plugin/
 │   └── plugin.json
-├── skills/seo/SKILL.md
+├── .antigravity-plugin/plugin.json
+├── skills/agent-seo/SKILL.md
 ├── commands/
 ├── agents/
 ├── hooks/hooks.json

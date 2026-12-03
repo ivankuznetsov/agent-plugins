@@ -1,4 +1,5 @@
 ---
+name: audit
 description: Run a read-only technical SEO audit of a site (crawl basics, robots, sitemap, rendered HTML, duplicate intent) and return a prioritized fix table.
 ---
 

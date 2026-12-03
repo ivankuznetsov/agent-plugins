@@ -1,4 +1,5 @@
 ---
+name: content-analyzer
 description: Analyze content structure, readability, engagement, and SEO quality against the Agent SEO workflow.
 ---
 

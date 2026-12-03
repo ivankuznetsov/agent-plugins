@@ -1,14 +1,16 @@
 # Contributing to Agent SEO
 
 Thank you for improving Agent SEO. This package supports Claude Code, Codex,
-Pi, and OpenClaw, so changes should keep all four plugin surfaces working.
+Antigravity, Pi, OpenClaw, Hermes, and other `SKILL.md`-compatible agents, so
+changes should keep every plugin surface working.
 
 ## Project Surfaces
 
 - Claude manifest: `.claude-plugin/plugin.json`
 - Legacy Claude marketplace: `.claude-plugin/marketplace.json`
 - Codex manifest: `.codex-plugin/plugin.json`
-- Codex skill: `skills/seo/SKILL.md`
+- Antigravity manifest: `.antigravity-plugin/plugin.json`
+- Canonical skill: `skills/agent-seo/SKILL.md`
 - Claude command workflows: `commands/seo:*.md`
 - Claude agents: `agents/*.md`
 - Optional Ruby tools: `data_sources/ruby/`
@@ -45,10 +47,10 @@ When reporting bugs, include:
 ## Change Guidelines
 
 - Keep plugin name `agent-seo` stable.
-- Keep `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` versions synchronized.
+- Keep `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json` versions synchronized.
 - Preserve the legacy `.claude-plugin/marketplace.json` name and `source: "./"` path.
-- Do not promise Codex-native `/seo:*` slash commands; Codex uses the installed skill.
-- When updating Claude command behavior, update `skills/seo/SKILL.md` if Codex users need the same workflow.
+- Do not promise Codex-, Antigravity-, Pi-, OpenClaw-, or Hermes-native `/seo:*` slash commands; those hosts use the installed skill.
+- When updating Claude command behavior, update `skills/agent-seo/SKILL.md` so all hosts share the same workflow.
 - Ruby tooling must remain optional. Prompt-driven research, writing, humanization, fact-checking, optimization, rewriting, and analysis should still work without Ruby.
 
 ## Command Files
@@ -62,7 +64,7 @@ For `commands/seo:*.md` changes:
 
 ## Skill File
 
-For `skills/seo/SKILL.md` changes:
+For `skills/agent-seo/SKILL.md` changes:
 
 - Write for Codex users who invoke the skill through natural language.
 - Map natural-language requests to the same workflows as Claude commands.

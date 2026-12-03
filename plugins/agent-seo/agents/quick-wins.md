@@ -1,4 +1,5 @@
 ---
+name: quick-wins
 description: Analyze Search Console exports or API data to find pages at positions 5 to 20, question queries, content gaps, and internal-link opportunities.
 ---
 

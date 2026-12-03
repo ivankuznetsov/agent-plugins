@@ -1,4 +1,5 @@
 ---
+name: design
 description: Audit a published page's layout and UI for generic AI-looking design tells, then propose a direction. Read-only by default; no edits until the user asks.
 ---
 

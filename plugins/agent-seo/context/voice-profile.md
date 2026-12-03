@@ -2,7 +2,7 @@
 
 <!-- Filled by the teach mode from writing samples you provide.
      Leave this template in place until teach has been run, or fill it in by hand.
-     See the Teach Workflow in skills/seo/SKILL.md. -->
+     See the Teach Workflow in skills/agent-seo/SKILL.md. -->
 
 ## How this profile was built
 - Samples: [paths or URLs]

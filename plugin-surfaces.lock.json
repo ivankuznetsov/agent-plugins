@@ -239,42 +239,42 @@
     "agent-seo": {
       "version": "2.1.0",
       "canonical": {
-        "skills/seo/SKILL.md": {
-          "sha256": "2b18e70ce48e01054c300ae65cf2528b81a264e1b96dc749d36a2d39672fa06d",
-          "semantic_sha256": "fff1e045071d9441ab0fba75464179746f4536c03df803cff1cc9d822bf9d199",
+        "skills/agent-seo/SKILL.md": {
+          "sha256": "30a1174301d35a77b4f7f3b7cbea5e1e405fc77355e38d856420abe194f1d9bb",
+          "semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
           "sections": {
-            "1:agent seo": "a2e03140a173e0351f41a7004db3466c9249a44e4df1fe9da3f329252ef31cc1",
-            "2:invocation": "1c6ac7c713120e7e86228e5c1edcf6581c68ac5093532f5f8c405762abfe1ecc",
-            "2:shared ground rules": "ff6b2774741250996824dee9db798130f5f25b81a2beddfa73fa940dbcf68337",
-            "2:workflow map": "1d1ad06b5d717404b56cc323954f253726011391499d869f849a051df8116c86",
-            "2:research workflow": "51057f700f0ecbed08d1a50dc32a1d0a025360fb2232b96d88528b8d292dc76a",
-            "2:writing workflow": "973c1875f786dea7c9c135e59e4b027784898745a5a03de579dc27052259ce0f",
-            "2:humanize workflow": "5300837bc0b31f856eb62f6f13c1f1cdbb8a8f2b4149e2e8b526a53bd38ebe0a",
-            "2:fact-check workflow": "68013b8bc8da9b93c9dca04baed3e4b2650d1be02a3138329c0504ac9085d05c",
-            "2:optimization workflow": "a0fafb1cc84b4c4acceb3b8805fb8eff30bcb715487c8dfcaa62c52aa0852c01",
-            "2:analyze existing workflow": "9776893dc0682bb01988d92e4ed6d7e30a4425ee3065c428ecff48d90fc0cf3b",
-            "2:rewrite workflow": "027562be504dfafc3139ed2f54ecf93047499d8aeccc38ec67a1370a682597c7",
-            "2:scrub workflow": "540c990a7fcea5411bd863bb0536000bcf3b4a237cce47cffc6f12a0dc4f8cb2",
-            "2:data workflow": "d53a18873e3c892750622228722e64f3fa6ff69a196bd2d5b1072cc767f4d670",
-            "2:audit workflow": "0b592efe5ed8fa1ada841d8f5bd0d9408ae5117d9143ae95d47dcab4ea0d627e",
-            "2:quick wins workflow": "998e08d8dde25cd29ecb9d7920390fb2759e685b6a1b1eaaa7caeefe77a1d82c",
-            "2:backlinks workflow": "743b55470b5b6237263f8ddfa71a7e1913dec267c5a013d6c8b3bed1ae1bbdaa",
-            "2:ai visibility workflow": "9345925cc3468a8242b96da6f8a13bb2770ed905731a4c09a423e72406e1428e",
-            "2:agent readiness workflow": "ae9dbc032c9bff7d31d3221688ecdcea3b9d886a419e8ad91f54b0f217951775",
-            "2:performance review workflow": "a42211ef32258e3388746144bf28569fef4c569d8d3aa6e09ea52e19c118f847",
-            "2:ai markers workflow": "a4df1aa2ea6563b508d80004aed0edd669315cf49db456deebbbaf4ae6fdb275",
-            "2:teach workflow": "04511ee4a0f45a8f548d1fd4aebc081ebecca8bde7a12eff3b6c2b644c410d7a",
-            "2:design workflow": "bf132de52ce36342d62ceca0e7bc6ff52a7a4b68b94db09673d980d703e56877",
-            "2:detect workflow": "39e66c3318332bc61f67de286ee9b7e73b4893b44f392aba0393f714698663da",
-            "2:ruby analysis tools": "a577217bf573b77efbbd2e283e436cb3c08cdc95f6bb9cbca1c49dab1e857d8f",
-            "2:quality targets": "c7a7e5dabe8a3ae693fe7bfd26cfabe090a71b53d74ae23d0185e1a484d4dc43"
+            "1:agent seo": "43ce020ef1a29191cba319bb82d6a637eee257dc9788440e0d956788ef2cd24f",
+            "2:invocation": "80b6e9c4f232b8d103c5a946594cb6b9c18806b25c26ed9f7a66dc665409e878",
+            "2:shared ground rules": "aa3bbe63a6d3991f6022b1f051645455c378949bdf4e539389f80246cde8f00b",
+            "2:workflow map": "ab39ebcd44ebf9ea3e0cac8d8c0bb7f0d5d90b4161aa8800bcc3e91df5bab262",
+            "2:research workflow": "a3cbeed49161688a43fe4d1df6d3fb049b048679062f30b9dd343297b2561689",
+            "2:writing workflow": "1487553faaa4c62b00eb60ded3aa227722d4189d85e989f043e5da37b24b97d8",
+            "2:humanize workflow": "1646167a86581eb51ca4138d43d5d8176a45d44a432b745de16ce7d6e4f50ba9",
+            "2:fact-check workflow": "598121b8f73075a6f9f8186e4bf4548f8d95720f78795bce48856a40277b4a9e",
+            "2:optimization workflow": "c72ff7cf5d6ac0065d9565d99485c13abdd01281c3475bd43e4f0d924ff84b3c",
+            "2:analyze existing workflow": "96f602e29bc49a28277fd80c52918913d62691acd2214fa9fe535169d7eef6f7",
+            "2:rewrite workflow": "c5806c4a30dfe3ffddc968940c9d1f7d8ee3373856e33b6e002ac76a764c4144",
+            "2:scrub workflow": "68f8ab08c0ba4a08cbb0fb741bf39a2d7e7d948d56984fd04bf22b19ed468f04",
+            "2:data workflow": "291d198a75100b6f296a48e69649bce649c381da77b51d1673beaeac98b347b6",
+            "2:audit workflow": "00dd4a7a13c5cd95f952ad0033e35f1ed8e6212e512b7b23665e636cced10b43",
+            "2:quick wins workflow": "51ae9f6df9101e2ed5b58daa7533be68d328e8c1af88189bbc6f409ca314d327",
+            "2:backlinks workflow": "c329503b22743d231f38bf96e6e09500dd854f18d18b89a7808268ed49213090",
+            "2:ai visibility workflow": "85c519c659b71ac17062ab0a88778bacfdf1651b2dfc9c70e0d4fd69c39161d0",
+            "2:agent readiness workflow": "eb1bd13fb1c83c152f24aeb77712866e1e68e7665dc57698fd585d312fe1dda2",
+            "2:performance review workflow": "4b1d31e0b35468e84b99d0905b2b36c3ee3bf7d0ef8bf74dee40da70c04592d8",
+            "2:ai markers workflow": "e380a0d3d9861e152b15e767d403a062bd72ee2f28a39c598aa802e8915d9c9f",
+            "2:teach workflow": "b2663bcc41a66c04251e9cc518099cf16e62c92fcf50e40afb68d0ca30322c07",
+            "2:design workflow": "3b85a3531dc26f3cab6281b04fb48c1f9667e8a3b3eca1779e60d040b03dc9f5",
+            "2:detect workflow": "0d8f2e6d0639eca20b50cee958d154132411882ef146a0bd1e10fd3040f52e7b",
+            "2:ruby analysis tools": "de60fb87015e74c4876ebb6a9735835ad0f291df862c45f7c7a4dc4b3d3c98ab",
+            "2:quality targets": "8327f4dfa2913f979805fa5c68cd4cb5516ad03a2eb324d2e5a30ee3ffe437b8"
           }
         }
       },
       "resources": {
         "agents": {
           "exists": true,
-          "sha256": "8cf7ad206c10395367cfc4df7486aa99d0964756cfb459981fa25659143d0f3f",
+          "sha256": "af5eea57e5d80479964082adb2d3d40b4967b6d4967997599f847fbd2085a6c2",
           "files": [
             "agents/agent-readiness.md",
             "agents/ai-markers.md",
@@ -298,7 +298,7 @@
         },
         "context": {
           "exists": true,
-          "sha256": "cfa2b684303a423af5e81d33fb4f8e2f71fd8a8c8ff7b6eb9438d4144b65185a",
+          "sha256": "ed0d63b094eea9775ab6fc4287b461d8b652b272ba6f7253c74bbd1ff9638646",
           "files": [
             "context/brand-voice.md",
             "context/competitor-analysis.md",
@@ -407,9 +407,9 @@
       },
       "adapters": {
         "pi/skills/agent-seo/SKILL.md": {
-          "sha256": "6092cdf1da646760208f44efc7036a6caebbafd4bb97b0521ba2a1d4887194a8",
-          "canonical": "skills/seo/SKILL.md",
-          "canonical_semantic_sha256": "fff1e045071d9441ab0fba75464179746f4536c03df803cff1cc9d822bf9d199",
+          "sha256": "e88346d2c39f2932bc855aea39dd6dd09ad3933337aec8c60b1058d051c02c9d",
+          "canonical": "skills/agent-seo/SKILL.md",
+          "canonical_semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
           "overlays": [
             "frontmatter",
             "invocation",
@@ -417,9 +417,9 @@
           ]
         },
         "openclaw/skills/agent-seo/SKILL.md": {
-          "sha256": "5b04fa62cd2966ff4cbd6c32fe880e479049311d0a725ed7a8f7b77a32ff7a85",
-          "canonical": "skills/seo/SKILL.md",
-          "canonical_semantic_sha256": "fff1e045071d9441ab0fba75464179746f4536c03df803cff1cc9d822bf9d199",
+          "sha256": "4632ae01d8f942dd83b92b74a2fcdf4843745518b8b83f2d64dc98c0eb5201e0",
+          "canonical": "skills/agent-seo/SKILL.md",
+          "canonical_semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
           "overlays": [
             "frontmatter",
             "invocation",
@@ -429,8 +429,8 @@
       },
       "legacy_entrypoints": {
         "commands/seo:agent-readiness.md": {
-          "sha256": "0867532919a9df58e4a6d9548600b003e1fa2a9b8f487f68423f87d857f73632",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "8bc136def8621b68f87eb37606552e8b6fe0ca4f2092374a8233d59322b371af",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "agent-readiness",
           "arguments": "[domain]",
           "overlays": [
@@ -439,8 +439,8 @@
           ]
         },
         "commands/seo:ai-markers.md": {
-          "sha256": "8a5760761f6ce87d084cf5cab3e9a90a076fbfc98bc4b69142173540cec812ff",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "bf124c3d0477811f00994f505cad5b2562e5d6b8b8aeb63e4b72003f8a47f0ce",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "ai-markers",
           "arguments": "[file or text]",
           "overlays": [
@@ -449,8 +449,8 @@
           ]
         },
         "commands/seo:ai-visibility.md": {
-          "sha256": "6b8e38f5fcf2fc8316e1b31dcd04799d765f0289936ec2015010b5fffdcda8c1",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "44dc4e579878538ad836d94296fc54035ff799b38572eac6a7f58585eec8bb83",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "ai-visibility",
           "arguments": "[domain]",
           "overlays": [
@@ -459,8 +459,8 @@
           ]
         },
         "commands/seo:analyze-existing.md": {
-          "sha256": "626435ac8cd96b18100ca9d7828baa5a9614a9084f4839806002d8d8632bef5c",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "fe7a8ff91aeb5cf9f8ef5ea56bc4190bc36dd332b063971f6f8cea36f1475d88",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "analyze-existing",
           "arguments": "[URL or file path]",
           "overlays": [
@@ -469,8 +469,8 @@
           ]
         },
         "commands/seo:audit.md": {
-          "sha256": "d2e241a8170d0b56ed49beedaebbe0febc491ab0eb2f6e2e49e2d8ab82f9350c",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "dc4e172c683123a06061f0a0114d66f647cf796c7046c0f2aacd552e8c8ac093",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "audit",
           "arguments": "[domain]",
           "overlays": [
@@ -479,8 +479,8 @@
           ]
         },
         "commands/seo:backlinks.md": {
-          "sha256": "c5bb4c460bcf0e38aeda44217983e54c8d0d40dd8bdaacbd5882371306f90118",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "d902780338d6cba830e7ee4e4c57f5e661c435d056289890c9245ec4be2e47f3",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "backlinks",
           "arguments": "[domain or export path]",
           "overlays": [
@@ -489,8 +489,8 @@
           ]
         },
         "commands/seo:data.md": {
-          "sha256": "ce0f639d86b18ee08914ddc1ea3479588afa83f387f78ac0f1c8a3a2af671364",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "bc1c43ac24e5123b1ef8800c8bb3173374a7cb310bb9a764e2761909ae6c2ccf",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "data",
           "arguments": "[type] [arguments]",
           "overlays": [
@@ -499,8 +499,8 @@
           ]
         },
         "commands/seo:design.md": {
-          "sha256": "fb60ad6e19ef789f9194833af846d642ce0c950fe0384a41ea823296a90dd822",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "f347a1bdffbdabe2752c2232b5d47e89b915aae5d78326b3ee98ff936c2ea415",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "design",
           "arguments": "[URL or file]",
           "overlays": [
@@ -509,8 +509,8 @@
           ]
         },
         "commands/seo:detect.md": {
-          "sha256": "c998d4f7924f82cd0761234ef4e66f4a2840c9e4329b3929afedd83768ecd160",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "35daf4a005ebd21bfb84e98f621d642044f5d2e20045e940df17c20cdefae29c",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "detect",
           "arguments": "[file or text]",
           "overlays": [
@@ -519,8 +519,8 @@
           ]
         },
         "commands/seo:fact-check.md": {
-          "sha256": "b3354c060279edac9524de01e0c55e3d8193fa7c0fcd6899c983513eebc6f6d4",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "151bffa7c78f5c8f8c086eecbbf3bf2f633a0ba1395872622e82c6ea80e1460f",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "fact-check",
           "arguments": "[file path or paste text]",
           "overlays": [
@@ -529,8 +529,8 @@
           ]
         },
         "commands/seo:humanize.md": {
-          "sha256": "33f8e7703b64fbc417bfe12208dba6e17ba8da29d4124a4730ad91953d90d956",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "db7d18cea8e33f2e40c393af62081884b949113041b14859e5046a54a92c3a12",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "humanize",
           "arguments": "[file path or paste text]",
           "overlays": [
@@ -539,8 +539,8 @@
           ]
         },
         "commands/seo:optimize.md": {
-          "sha256": "5293e9d10f4482f3081c819fabf1b4abfb674fe79a39738d0c11da49634f28f5",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "0400c609dfbd42334137f428a40420164ebaafab6ad9020b971773416f9befef",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "optimize",
           "arguments": "[article file]",
           "overlays": [
@@ -549,8 +549,8 @@
           ]
         },
         "commands/seo:performance-review.md": {
-          "sha256": "6f603799a949c1734beee6745c9509371542d2baa7325d44598492f0309829c0",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "779440b2774d68fd220635cd67caf04833172198a5ad060f03cf956a081b3954",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "performance-review",
           "arguments": "[days]",
           "overlays": [
@@ -559,8 +559,8 @@
           ]
         },
         "commands/seo:quick-wins.md": {
-          "sha256": "515f6bc9f87259b73f2a92ba721152192a7b4cca6befc3d8ac2c595cabe30796",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "1e308ae6eed5b52d2dbd338a2715825b542e3e72e1d124221abca1d223335a2e",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "quick-wins",
           "arguments": "[domain or export path]",
           "overlays": [
@@ -569,8 +569,8 @@
           ]
         },
         "commands/seo:research.md": {
-          "sha256": "67702ca85a84cb7a1578e7ad55bec977e0df2fb8770dce547a6317d25d14f2c8",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "4e8b5609b072cee00ad462296e03a9fbe9f5ebee3dff6cc05bf8d74acf6b0655",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "research",
           "arguments": "[topic]",
           "overlays": [
@@ -579,8 +579,8 @@
           ]
         },
         "commands/seo:rewrite.md": {
-          "sha256": "c141e44da6626ce4c4c02c25359c17f954210c9961d438ba2e846e2441d025aa",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "1f43f5d0244c5fdbd7228d1f0c5a479703eeddd937bd396f074b274e302b51af",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "rewrite",
           "arguments": "[topic or analysis file]",
           "overlays": [
@@ -589,8 +589,8 @@
           ]
         },
         "commands/seo:scrub.md": {
-          "sha256": "e9374352fd79839e3ca5803eabe4b1a0a27b22ff53edda95fccdb4629978015b",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "520566085cd54bb85aa6289e54484dc6ed94d99244ced7719b78e1e147fad529",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "scrub",
           "arguments": "[file path]",
           "overlays": [
@@ -599,8 +599,8 @@
           ]
         },
         "commands/seo:teach.md": {
-          "sha256": "55ab809333f18ea5958e7a5248cfccda047f7c59ce3dc81cc45e275d80b6a98b",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "cb4d28b30980384443f92f2847bf8029bb5949aedc63da0d3bc2d27ae18a2d58",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "teach",
           "arguments": "[samples]",
           "overlays": [
@@ -609,8 +609,8 @@
           ]
         },
         "commands/seo:write.md": {
-          "sha256": "f034a5ab4587ccc96e4163878a181659983d6a2730d4f74966314a0189d715ef",
-          "canonical": "skills/seo/SKILL.md",
+          "sha256": "3da794c8ae211307027b1c9b135ac8a710a7209b162f40fe6fddfc792b0338b7",
+          "canonical": "skills/agent-seo/SKILL.md",
           "mode": "write",
           "arguments": "[topic or research brief]",
           "overlays": [

@@ -8,7 +8,7 @@
     }
   },
   "agent-seo": {
-    "canonical": "skills/seo/SKILL.md",
+    "canonical": "skills/agent-seo/SKILL.md",
     "commands": {
       "seo:agent-readiness": ["/seo:agent-readiness [domain]"],
       "seo:ai-markers": ["/seo:ai-markers [file or text]"],

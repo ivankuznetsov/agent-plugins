@@ -1,4 +1,5 @@
 ---
+name: seo-optimizer
 description: Audit and optimize on-page SEO, keyword use, metadata, links, and publishing readiness.
 ---
 

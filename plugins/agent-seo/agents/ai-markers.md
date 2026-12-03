@@ -1,4 +1,5 @@
 ---
+name: ai-markers
 description: Detect writing patterns in a draft, quote each match, and apply contextual gates. Detect only; do not claim authorship.
 ---
 

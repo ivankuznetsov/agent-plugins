@@ -1,4 +1,5 @@
 ---
+name: humanize
 description: Revise a draft for clarity, rhythm, specificity, and brand voice, with an optional detector score loop of up to three rounds.
 ---
 

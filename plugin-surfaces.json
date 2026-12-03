@@ -113,7 +113,7 @@
       "canonical": {
         "skill_roots": ["skills"],
         "skills": [
-          {"name": "agent-seo", "path": "skills/seo/SKILL.md"}
+          {"name": "agent-seo", "path": "skills/agent-seo/SKILL.md"}
         ]
       },
       "legacy_entrypoints": [

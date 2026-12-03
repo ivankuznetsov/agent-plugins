@@ -1,4 +1,5 @@
 ---
+name: ai-visibility
 description: Run a fixed set of buyer prompts across AI answer engines, log mentions and citations, and report gaps with a monthly diff.
 ---
 

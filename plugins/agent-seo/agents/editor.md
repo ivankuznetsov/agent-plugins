@@ -1,4 +1,5 @@
 ---
+name: editor
 description: Edit SEO content for clarity, brand voice, factual grounding, and publishing readiness.
 ---
 

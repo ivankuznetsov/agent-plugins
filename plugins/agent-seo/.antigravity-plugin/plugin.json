@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-seo",
+  "displayName": "Agent SEO",
+  "version": "2.1.0",
+  "description": "Research, write, fact-check, and optimize long-form SEO content; audit technical SEO, Search Console, AI visibility, and agent readiness.",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://github.com/ivankuznetsov/agent-seo",
+  "repository": "https://github.com/ivankuznetsov/agent-seo",
+  "suggestedPrompts": [
+    "Use Agent SEO to research a content topic and build a brief.",
+    "Use Agent SEO to run a read-only technical SEO audit on a domain.",
+    "Use Agent SEO to humanize and fact-check a draft."
+  ]
+}

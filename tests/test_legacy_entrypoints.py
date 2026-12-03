@@ -80,7 +80,7 @@ class LegacyEntrypointTests(unittest.TestCase):
         self.assertIn("explicitly opts in", anti_examples)
 
     def test_seo_canonical_skill_preserves_all_modes_and_orchestration(self):
-        body = (REPO_ROOT / "plugins/agent-seo/skills/seo/SKILL.md").read_text().lower()
+        body = (REPO_ROOT / "plugins/agent-seo/skills/agent-seo/SKILL.md").read_text().lower()
         for mode in ("analyze-existing", "data", "fact-check", "humanize", "optimize", "performance-review", "research", "rewrite", "scrub", "write", "audit", "quick-wins", "ai-visibility", "agent-readiness", "ai-markers", "teach", "design", "detect", "backlinks"):
             self.assertIn(f"`{mode}`", body)
         for phrase in ("content-analyzer", "seo-optimizer", "meta-creator", "internal-linker", "keyword-mapper", "read-only formatting audit", "explicitly asks to modify that exact path"):
@@ -90,7 +90,7 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_detector_is_optional_documented_and_keyless(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
-        skill = (plugin_root / "skills/seo/SKILL.md").read_text()
+        skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text()
         humanize = (plugin_root / "agents/humanize.md").read_text()
         detector = (plugin_root / "data_sources/ruby/lib/agent_seo/ai_detector.rb").read_text()
         for body in (skill, humanize):
@@ -108,7 +108,7 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_backlinks_and_quick_wins_integration_is_selected_draft_only_and_keyless(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
-        skill = (plugin_root / "skills/seo/SKILL.md").read_text()
+        skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text()
         agent = (plugin_root / "agents/backlinks.md").read_text()
         quick = (plugin_root / "agents/quick-wins.md").read_text()
         setup = (plugin_root / "data-sources-setup.md").read_text()
@@ -129,12 +129,12 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_workflows_reference_only_shipped_ruby_tools(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
-        paths = [plugin_root / "skills/seo/SKILL.md"]
+        paths = [plugin_root / "skills/agent-seo/SKILL.md"]
         paths += sorted((plugin_root / "agents").glob("*.md"))
         paths += sorted((plugin_root / "commands").glob("*.md"))
         for path in paths:
             body = path.read_text()
-            if path.parent.name != "seo":  # the canonical skill may say that no Python modules ship
+            if path.parent.name != "agent-seo":  # the canonical skill may say that no Python modules ship
                 self.assertNotIn("data_sources/modules", body, str(path))
             self.assertNotRegex(body, r"(?m)^\s*(from|import)\s+[\w.]+(\s+import\b|\s*$)", f"python import in {path}")
             self.assertNotIn("```python", body, str(path))
@@ -146,7 +146,7 @@ class LegacyEntrypointTests(unittest.TestCase):
 
     def test_seo_formatting_audit_keeps_default_read_only_and_safe_credentials(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
-        skill = (plugin_root / "skills/seo/SKILL.md").read_text().lower()
+        skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text().lower()
         scrubber = (plugin_root / "data_sources/ruby/lib/agent_seo/content_scrubber.rb").read_text().lower()
         cli = (plugin_root / "data_sources/ruby/bin/seo-scrub").read_text().lower()
         clawhub_ignore = (plugin_root / ".clawhubignore").read_text().splitlines()
@@ -185,13 +185,26 @@ class LegacyEntrypointTests(unittest.TestCase):
     def test_seo_generated_discovery_names_every_supported_host(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
         for relative in (
-            "skills/seo/SKILL.md",
+            "skills/agent-seo/SKILL.md",
             "pi/skills/agent-seo/SKILL.md",
             "openclaw/skills/agent-seo/SKILL.md",
         ):
             body = (plugin_root / relative).read_text().lower()
-            for host in ("claude code", "codex", "pi", "openclaw"):
+            for host in ("claude code", "codex", "antigravity", "pi", "openclaw", "hermes"):
                 self.assertIn(host, body, f"{relative} omits {host}")
+
+    def test_seo_antigravity_and_hermes_package_contract(self):
+        plugin_root = REPO_ROOT / "plugins/agent-seo"
+        manifest = json.loads((plugin_root / ".antigravity-plugin/plugin.json").read_text())
+        self.assertEqual("agent-seo", manifest["name"])
+        self.assertEqual(self.plugins["agent-seo"]["version"], manifest["version"])
+        skill_text = (plugin_root / "skills/agent-seo/SKILL.md").read_text(encoding="utf-8")
+        parts = skill_text.split("---", 2)
+        self.assertEqual(3, len(parts))
+        self.assertLessEqual(len(parts[2].encode("utf-8")), 24000)
+        for agent_path in sorted((plugin_root / "agents").glob("*.md")):
+            frontmatter = agent_path.read_text(encoding="utf-8").split("---", 2)[1]
+            self.assertIn(f"name: {agent_path.stem}", frontmatter, str(agent_path))
 
     def test_codex_roots_and_llm_wiki_pi_names_remain_stable(self):
         for plugin in self.plugins.values():

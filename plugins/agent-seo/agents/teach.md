@@ -1,4 +1,5 @@
 ---
+name: teach
 description: Build a voice profile from writing samples and save it to context/voice-profile.md.
 ---
 

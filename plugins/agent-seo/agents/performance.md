@@ -1,4 +1,5 @@
 ---
+name: performance
 description: Analyze content-performance data and rank SEO opportunities by impact, effort, and confidence.
 ---
 

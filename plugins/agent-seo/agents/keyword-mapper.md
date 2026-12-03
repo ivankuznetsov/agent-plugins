@@ -1,4 +1,5 @@
 ---
+name: keyword-mapper
 description: Map primary, secondary, semantic, and long-tail keywords across an SEO article without stuffing.
 ---
 

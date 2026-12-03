@@ -1,4 +1,5 @@
 ---
+name: fact-checker
 description: Extract and verify factual claims in SEO content using authoritative current sources.
 ---
 

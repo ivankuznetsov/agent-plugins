@@ -1,4 +1,5 @@
 ---
+name: internal-linker
 description: Find relevant internal-link opportunities and recommend descriptive anchors for SEO content.
 ---
 

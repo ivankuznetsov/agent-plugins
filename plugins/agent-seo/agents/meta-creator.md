@@ -1,4 +1,5 @@
 ---
+name: meta-creator
 description: Create search-focused titles, descriptions, slugs, and structured-data recommendations.
 ---
 

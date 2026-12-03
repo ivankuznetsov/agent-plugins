@@ -1,7 +1,8 @@
 # Quick Start
 
-Agent SEO works in Claude Code, Codex, Pi, and OpenClaw. New Claude/Codex
-installs use the shared marketplace; OpenClaw installs use ClawHub.
+Agent SEO works in Claude Code, Codex, Antigravity, Pi, OpenClaw, Hermes, and
+other `SKILL.md`-compatible agents. New Claude/Codex installs use the shared
+marketplace; OpenClaw installs use ClawHub.
 
 ## 1. Install
 
@@ -21,6 +22,18 @@ codex plugin marketplace add ivankuznetsov/agent-plugins
 Then open Codex, run `/plugins`, select `aikuznetsov-marketplace`, and install `agent-seo`.
 
 Existing Claude Code users with `ivankuznetsov/claude-seo` can keep that marketplace installed.
+
+Antigravity from a clone:
+
+```bash
+agy plugin install /path/to/agent-plugins/plugins/agent-seo
+```
+
+Hermes:
+
+```bash
+hermes skills install ivankuznetsov/agent-plugins/plugins/agent-seo/skills/agent-seo
+```
 
 Pi from a clone:
 
@@ -68,7 +81,7 @@ Use Agent SEO to write an article from the research brief.
 Use Agent SEO to humanize the draft for clarity and brand voice, then fact-check and optimize it.
 ```
 
-Pi and OpenClaw use the same named-skill form:
+Antigravity, Pi, OpenClaw, and Hermes use the same named-skill form:
 
 ```text
 Use Agent SEO to audit drafts/your-topic.md for formatting controls.
@@ -98,8 +111,8 @@ Fetch quick-win keyword data
 Score a draft with an optional AI-text detector
 ```
 
-In Claude Code these map to `/seo:*` commands. In Codex, Pi, and OpenClaw, ask
-for Agent SEO by name and describe the workflow.
+In Claude Code these map to `/seo:*` commands. In Codex, Antigravity, Pi,
+OpenClaw, and Hermes, ask for Agent SEO by name and describe the workflow.
 
 Agent SEO writes new project-local artifacts by default. It edits an existing
 file only when you explicitly ask it to modify that exact path.
