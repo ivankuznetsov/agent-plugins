@@ -1,32 +1,37 @@
-# SEO Guidelines for Castos Content
+# SEO Guidelines
 
-This document outlines SEO best practices and requirements for all Castos blog content to maximize organic search visibility and rankings.
+This document outlines SEO best practices and requirements for all of your blog content to maximize organic search visibility and rankings. Replace `[YOUR COMPANY]` with your brand name.
 
-## Content Length Requirements
+## Content Length and Evidence Requirements
 
-### Target Word Counts
-- **Standard Blog Post**: 1,500-3,000 words (target: 2,000-2,500)
-- **Pillar Content / Comprehensive Guides**: 3,000-5,000 words maximum
-- **How-To Guides**: 1,500-2,500 words
-- **News / Updates**: 800-1,200 words (exception to standard)
+### Set Length From the Live Results and Intent
+There is no fixed word target. Longer content does not rank higher by itself.
 
-### Important Length Guidelines
-- **Maximum for most articles**: 3,000 words
-- **Maximum for pillar content**: 5,000 words
-- If a topic requires more than the maximum, break it into a series of related articles
-- Aim for the lower end of ranges when possible—concise, focused content often performs better
+1. Search the primary keyword and read the live top 10 results.
+2. Note each result's page type (guide, list, tool, comparison, product page), its length, and which questions it answers or leaves unanswered.
+3. Classify the search intent (informational, commercial investigation, transactional, navigational) and choose the shortest format that fully answers it.
+4. Set the length as the range needed to cover the questions the top results cover, plus the gaps they leave. Record the benchmark and the reasoning in the research brief.
+5. If the intent is quick (a definition, a price, a how-to with five steps), a short page that answers in the first 40-120 words is correct. Do not pad.
+6. If a topic needs far more than competitors cover, split it into linked articles with one intent per URL.
 
-### Why Length Matters
-- Longer content typically ranks higher in search results
-- More words = more opportunities for keyword integration and topic coverage
-- Comprehensive content earns more backlinks and engagement
-- Depth signals expertise and authority to search engines
+### First-Hand Element (Required)
+Every article must contain at least one first-hand element that a rewrite of existing pages could not contain:
+- your own test, with the setup and result described
+- your own numbers (internal data, a survey, a benchmark), with the method
+- a method or dataset published at a stable URL that readers can check
+
+If no first-hand element is available, say so in the brief and ask the user to supply one before drafting.
+
+### Sourced Statistics (Required)
+- Every statistic needs a source URL and the date the source was published or accessed.
+- Prefer the primary source over a page that quotes it.
+- Drop any number that cannot be traced. Do not trust figures from memory, including AI-generated ones.
+- Re-verify numbers in a separate fact-check pass.
 
 ### Quality Over Quantity
-- Don't add fluff just to hit word counts
+- Don't add fluff to reach a length
 - Every section should provide genuine value
-- Better to have 2,000 valuable words than 3,000 padded words
-- **Stay within the maximum word counts**—overly long articles hurt user experience
+- Overly long articles hurt user experience when the intent is simple
 
 ## Keyword Optimization
 
@@ -40,7 +45,7 @@ Before writing any article:
 
 ### Keyword Density Guidelines
 - **Primary Keyword**: 1-2% density
-  - Example: In a 2,000-word article, use keyword 20-40 times
+  - Example: In a 1,500-word article, 15-30 uses is typical
   - Natural integration is critical—never force keywords
 - **Secondary Keywords**: 0.5-1% density each
 - **LSI Keywords**: Sprinkle throughout naturally
@@ -58,16 +63,16 @@ Primary keyword MUST appear in:
 ### Keyword Integration Best Practices
 - **Natural language first**: Write for humans, optimize for search engines
 - **Use variations**: Don't repeat exact phrase robotically
-  - Example: "podcast hosting" → "hosting your podcast" → "podcast host"
+  - Example: "espresso machine" → "machine for espresso" → "espresso maker"
 - **Question formats**: Include conversational variations
-  - "How to start a podcast" vs "starting a podcast"
+  - "How to descale an espresso machine" vs "descaling an espresso machine"
 - **Semantic keywords**: Use related terms to support topical authority
-  - For "podcast editing": include "audio editing", "post-production", "editing workflow"
+  - For "espresso machine": include "grinder", "portafilter", "brewing pressure"
 
 ### Keyword Stuffing (Avoid)
-❌ "Podcast hosting is important. Podcast hosting helps podcasters. Our podcast hosting platform offers podcast hosting services for podcast hosting needs."
+❌ "Espresso machines are important. Espresso machines help espresso fans. Our espresso machines are the best espresso machines for espresso needs."
 
-✅ "Podcast hosting is important for creators who want to distribute their show to major platforms. A reliable host ensures your episodes are accessible wherever listeners discover new content."
+✅ "A good espresso machine matters for anyone who wants cafe-quality drinks at home. Pressure stability and a quality grinder decide most of the result."
 
 ## Content Structure Requirements
 
@@ -136,23 +141,23 @@ Primary keyword MUST appear in:
 
 ### Meta Title
 **Requirements**:
-- **Length**: 50-60 characters (including "| Castos" if used)
+- **Length**: 50-60 characters (including "| [YOUR COMPANY]" if used)
 - **Primary keyword**: Must be included
 - **Compelling**: Should encourage clicks from SERP
-- **Unique**: Different from all other Castos page titles
+- **Unique**: Different from all other page titles on your site
 - **Accurate**: Must match page content
 
 **Format Options**:
 - `[Primary Keyword]: [Benefit/Promise]`
 - `How to [Goal] | [Qualifier]`
 - `[Number] Ways to [Achieve Benefit]`
-- `[Topic] Guide for [Audience] | Castos`
+- `[Topic] Guide for [Audience] | [YOUR COMPANY]`
 
 **Examples**:
-- ✅ "How to Start a Podcast in 2025: Complete Guide"
-- ✅ "12 Proven Podcast Growth Strategies | Castos"
-- ❌ "Podcast Tips and Tricks" (too vague, no keyword)
-- ❌ "The Ultimate Comprehensive Guide to Everything About Starting Your First Podcast Successfully" (too long)
+- ✅ "How to Descale an Espresso Machine: Step-by-Step Guide"
+- ✅ "12 Espresso Machine Tips From Our Own Tests | [YOUR COMPANY]"
+- ❌ "Coffee Tips and Tricks" (too vague, no keyword)
+- ❌ "The Ultimate Comprehensive Guide to Everything About Choosing Your First Espresso Machine Successfully" (too long)
 
 ### Meta Description
 **Requirements**:
@@ -169,9 +174,9 @@ Primary keyword MUST appear in:
 ```
 
 **Examples**:
-- ✅ "Learn how to start a podcast with our step-by-step guide. Everything from equipment to launch strategy. Perfect for beginners. Start your show today." (159 chars)
-- ✅ "Discover 12 proven podcast growth strategies that top creators use. Increase downloads, engagement, and audience loyalty. Actionable tips inside." (155 chars)
-- ❌ "This is a blog post about podcasting where we discuss many podcast-related topics." (vague, no value prop, no CTA)
+- ✅ "Learn how to descale an espresso machine in six steps. Tested on four popular models, with timings. Keep your machine running well. Start today." (144 chars)
+- ✅ "Discover 12 espresso machine tips from our own side-by-side tests. Improve taste, consistency, and machine lifespan. Measured results inside." (141 chars)
+- ❌ "This is a blog post about coffee where we discuss many coffee-related topics." (vague, no value prop, no CTA)
 
 ### URL Slug
 **Requirements**:
@@ -184,10 +189,10 @@ Primary keyword MUST appear in:
 **Format**: `/blog/[primary-keyword-phrase]`
 
 **Examples**:
-- ✅ `/blog/start-podcast-guide`
-- ✅ `/blog/podcast-growth-strategies`
-- ✅ `/blog/podcast-editing-software`
-- ❌ `/blog/how-to-start-a-podcast-in-2025-the-complete-guide` (too long)
+- ✅ `/blog/descale-espresso-machine`
+- ✅ `/blog/espresso-machine-tips`
+- ✅ `/blog/best-espresso-grinders`
+- ❌ `/blog/how-to-descale-an-espresso-machine-in-2025-the-complete-guide` (too long)
 - ❌ `/blog/post-12345` (no keywords)
 
 ## Internal Linking Strategy
@@ -195,14 +200,14 @@ Primary keyword MUST appear in:
 ### Requirements
 - **Minimum**: 3 internal links per article
 - **Optimal**: 4-5 internal links
-- **Maximum**: 7 internal links (unless 3,000+ word article)
+- **Maximum**: 7 internal links (more only for very long articles)
 
 ### Link Types to Include
 
 #### 1. Pillar Content (1-2 links)
 - Link to main comprehensive guides on related topics
 - Builds topic cluster authority
-- Usually 2,000+ word cornerstone content
+- Usually comprehensive cornerstone content
 
 #### 2. Related Blog Posts (2-3 links)
 - Link to articles on related subtopics
@@ -211,7 +216,7 @@ Primary keyword MUST appear in:
 
 #### 3. Product/Feature Pages (0-1 link)
 - Only when contextually relevant
-- Natural mention of how Castos solves problem
+- Natural mention of how your product solves the problem
 - Never forced or overly promotional
 
 #### 4. Resource Pages (0-1 link)
@@ -222,8 +227,8 @@ Primary keyword MUST appear in:
 ### Internal Linking Best Practices
 
 **Anchor Text**:
-- ✅ Descriptive and keyword-rich: "our complete guide to podcast analytics"
-- ✅ Natural in sentence flow: "Learn more about podcast SEO strategies"
+- ✅ Descriptive and keyword-rich: "our complete guide to espresso extraction"
+- ✅ Natural in sentence flow: "Learn more about grinder settings"
 - ❌ Generic: "click here" or "read more"
 - ❌ Exact match repeatedly: Always using same anchor text for same page
 
@@ -253,7 +258,7 @@ Primary keyword MUST appear in:
 
 ### External Link Quality Standards
 - **Authority**: Link to credible, well-known sources
-  - ✅ Industry publications (Podcast Host, Podnews, etc.)
+  - ✅ Industry publications and trade press
   - ✅ Research institutions and studies
   - ✅ Established media outlets
   - ❌ Random blogs with no authority
@@ -307,16 +312,16 @@ Use transition words to improve flow (target: one per paragraph):
 ### Expertise, Authoritativeness, Trustworthiness (E-A-T)
 
 #### Expertise
-- Provide accurate, detailed information on podcasting topics
+- Provide accurate, detailed information on your topic
 - Back claims with data and examples
-- Demonstrate deep understanding of podcast creator needs
+- Demonstrate deep understanding of your audience's needs
 - Include actionable, practical advice
 
 #### Authoritativeness
 - Cite credible sources
 - Reference industry data and trends
 - Include expert quotes when relevant
-- Leverage Castos's position as hosting platform
+- Leverage your brand's real position and first-hand experience
 
 #### Trustworthiness
 - Be transparent and honest
@@ -335,8 +340,8 @@ Use transition words to improve flow (target: one per paragraph):
 ### Factual Accuracy
 - **Verify statistics**: Check all numbers and data points
 - **Current information**: Ensure practices/processes are up-to-date
-- **Technical accuracy**: Podcasting terminology and processes must be correct
-- **Castos features**: Ensure product references are accurate
+- **Technical accuracy**: Terminology and processes must be correct
+- **Product features**: Ensure product references are accurate
 
 ## Image Optimization
 
@@ -349,14 +354,14 @@ Use transition words to improve flow (target: one per paragraph):
 ### Image SEO
 **File Names**:
 - Descriptive and keyword-rich
-- ✅ `podcast-editing-software-interface.jpg`
+- ✅ `espresso-machine-portafilter-closeup.jpg`
 - ❌ `IMG_12345.jpg`
 
 **Alt Text**:
 - Describe what image shows (accessibility + SEO)
 - Include keywords naturally where relevant
 - 125 characters or less
-- ✅ "Podcast editing software interface showing waveform and timeline"
+- ✅ "Espresso machine portafilter with a fresh shot pulling into a glass"
 - ❌ "Image"
 
 **Placement**:
@@ -375,9 +380,9 @@ Featured snippets appear at position 0 in Google search results. Optimize for th
 
 **Example**:
 ```markdown
-## What is Podcast Hosting?
+## What is an Espresso Machine?
 
-Podcast hosting is a service that stores your audio files and generates an RSS feed that distributes your episodes to podcast platforms like Apple Podcasts, Spotify, and Google Podcasts. Without a host, listeners can't discover or access your show on their favorite apps.
+An espresso machine forces hot water through finely ground coffee at about 9 bars of pressure to produce a concentrated shot in 25 to 30 seconds. Without that pressure, the drink is strong coffee, not espresso.
 ```
 
 ### List-Based Snippets
@@ -427,7 +432,9 @@ Podcast hosting is a service that stores your audio files and generates an RSS f
 Before publishing, verify:
 
 ### Content
-- [ ] 2,000+ words (or appropriate for content type)
+- [ ] Length set from the live top 10 and intent (benchmark recorded)
+- [ ] At least one first-hand element (own test, own numbers, or method at a stable URL)
+- [ ] Every statistic has a dated source URL
 - [ ] Primary keyword identified
 - [ ] Keyword density 1-2%
 - [ ] 3-5 secondary keywords included
@@ -496,4 +503,4 @@ Before publishing, verify:
 
 ---
 
-**Remember**: SEO serves the user, not the algorithm. Never sacrifice content quality, accuracy, or helpfulness for keyword optimization. The best SEO is great content that genuinely helps podcast creators succeed.
+**Remember**: SEO serves the user, not the algorithm. Never sacrifice content quality, accuracy, or helpfulness for keyword optimization. The best SEO is great content that genuinely helps your readers succeed.

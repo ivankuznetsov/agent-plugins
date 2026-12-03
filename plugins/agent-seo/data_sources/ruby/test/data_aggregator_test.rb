@@ -420,4 +420,70 @@ class DataAggregatorTest < Minitest::Test
     assert_kind_of Array, result
     assert_empty result
   end
+
+  # Quick-wins data (GSC base, optional Ahrefs extras)
+  class StubGsc
+    attr_reader :args
+
+    def get_quick_wins(**kwargs)
+      @args = kwargs
+      [{ keyword: 'how to x', position: 12.0, impressions: 900, clicks: 3 },
+       { keyword: 'x pricing', position: 8.0, impressions: 400, clicks: 9 }]
+    end
+  end
+
+  class StubAhrefsData
+    def get_top_pages(domain, limit:, **) = { pages: [{ url: "https://#{domain}/a", sum_traffic: 10 }] }
+    def get_organic_keywords(domain, limit:, **) = { keywords: [{ keyword: 'k', best_position: 4 }] }
+  end
+
+  def test_sources_option_limits_environment_initialisation
+    aggregator = AgentSeo::DataAggregator.new(sources: [])
+
+    assert_nil aggregator.ga
+    assert_nil aggregator.gsc
+    assert_nil aggregator.dfs
+    assert_nil aggregator.ahrefs
+  end
+
+  def test_quick_wins_data_uses_gsc_and_ahrefs_when_both_present
+    gsc = StubGsc.new
+    aggregator = AgentSeo::DataAggregator.new(gsc: gsc, ahrefs: StubAhrefsData.new, sources: [])
+    result = aggregator.get_quick_wins_data(days: 14, limit: 1, domain: 'https://www.example.com/')
+
+    assert_equal 14, gsc.args[:days]
+    assert_equal 1, result[:gsc].length
+    assert_equal 'example.com', result[:ahrefs][:domain]
+    assert_equal 1, result[:ahrefs][:top_pages].length
+    assert_empty result[:missing_sources]
+  end
+
+  def test_quick_wins_data_labels_missing_sources
+    result = AgentSeo::DataAggregator.new(gsc: StubGsc.new, sources: []).get_quick_wins_data
+
+    assert_equal 2, result[:gsc].length
+    assert_nil result[:ahrefs]
+    assert(result[:missing_sources].any? { |m| m.include?('ahrefs') })
+  end
+
+  def test_quick_wins_data_labels_a_failing_source_and_keeps_the_others
+    failing = Object.new
+    def failing.get_quick_wins(**) = raise('quota exceeded')
+    result = AgentSeo::DataAggregator.new(gsc: failing, ahrefs: StubAhrefsData.new, sources: [])
+                                     .get_quick_wins_data(domain: 'example.com')
+
+    assert_nil result[:gsc]
+    assert_equal 'error', result[:sources].first[:status]
+    assert(result[:missing_sources].any? { |m| m.include?('search console') })
+    assert_equal 1, result[:ahrefs][:top_pages].length
+  end
+
+  def test_quick_wins_data_skips_ahrefs_without_a_domain
+    ENV.delete('GSC_SITE_URL')
+    result = AgentSeo::DataAggregator.new(gsc: StubGsc.new, ahrefs: StubAhrefsData.new, sources: [])
+                                     .get_quick_wins_data
+
+    assert_nil result[:ahrefs]
+    assert(result[:missing_sources].any? { |m| m.include?('no domain named') })
+  end
 end

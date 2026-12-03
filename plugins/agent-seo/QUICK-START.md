@@ -1,7 +1,8 @@
 # Quick Start
 
-Agent SEO works in Claude Code, Codex, Pi, and OpenClaw. New Claude/Codex
-installs use the shared marketplace; OpenClaw installs use ClawHub.
+Agent SEO works in Claude Code, Codex, Antigravity, Pi, OpenClaw, Hermes, and
+other `SKILL.md`-compatible agents. New Claude/Codex installs use the shared
+marketplace; OpenClaw installs use ClawHub.
 
 ## 1. Install
 
@@ -21,6 +22,18 @@ codex plugin marketplace add ivankuznetsov/agent-plugins
 Then open Codex, run `/plugins`, select `aikuznetsov-marketplace`, and install `agent-seo`.
 
 Existing Claude Code users with `ivankuznetsov/claude-seo` can keep that marketplace installed.
+
+Antigravity from a clone:
+
+```bash
+agy plugin install /path/to/agent-plugins/plugins/agent-seo
+```
+
+Hermes:
+
+```bash
+hermes skills install ivankuznetsov/agent-plugins/plugins/agent-seo/skills/agent-seo
+```
 
 Pi from a clone:
 
@@ -68,7 +81,7 @@ Use Agent SEO to write an article from the research brief.
 Use Agent SEO to humanize the draft for clarity and brand voice, then fact-check and optimize it.
 ```
 
-Pi and OpenClaw use the same named-skill form:
+Antigravity, Pi, OpenClaw, and Hermes use the same named-skill form:
 
 ```text
 Use Agent SEO to audit drafts/your-topic.md for formatting controls.
@@ -78,7 +91,7 @@ Research briefs are saved in `research/`. Drafts are saved in `drafts/`.
 
 ## Optional Ruby Tools
 
-Core workflows do not require Ruby. Install the optional local analysis tools only if you want keyword density, readability, SEO quality, search intent, and the read-only formatting audit CLI:
+Core workflows do not require Ruby. Install the optional local analysis tools only if you want keyword density, readability, SEO quality, search intent, and the formatting-audit CLI (read-only by default, with an optional cleaned copy):
 
 ```bash
 cd data_sources/ruby
@@ -95,14 +108,33 @@ Analyze an existing URL or local article
 Rewrite outdated content
 Run a final optimization pass
 Fetch quick-win keyword data
+Score a draft with an optional AI-text detector
 ```
 
-In Claude Code these map to `/seo:*` commands. In Codex, Pi, and OpenClaw, ask
-for Agent SEO by name and describe the workflow.
+In Claude Code these map to `/seo:*` commands. In Codex, Antigravity, Pi,
+OpenClaw, and Hermes, ask for Agent SEO by name and describe the workflow.
 
 Agent SEO writes new project-local artifacts by default. It edits an existing
-file only when you explicitly ask it to modify that exact path, and it preserves
-authorship, provenance, and AI-use disclosures.
+file only when you explicitly ask it to modify that exact path.
+
+## Backlinks and quick wins from live data
+
+`/seo:backlinks example.com` reports referring domains and the competitor gap
+from an Ahrefs export you give it, from `AHREFS_API_KEY` if you select the API,
+or from an Ahrefs connector your host already has (an alternative to the key).
+Outreach comes back as drafts only and nothing is sent. `/seo:quick-wins` can
+read Search Console, and optionally Ahrefs, when you select them and name the
+site and date range; otherwise give it exports. Keep keys in your session or
+secret manager, never in files.
+
+## Optional detector scoring
+
+Connect Pangram's opt-in remote OAuth MCP server (`https://www.pangram.com/mcp`,
+no local API key needed — see `data-sources-setup.md`), or set `PANGRAM_API_KEY`
+or `SEO_DETECT_COMMAND` (a local detector command) in your session, not in a
+file. Then `/seo:detect drafts/topic.md` or `humanize` can report before and
+after scores. With none configured, Agent SEO calls nothing and says "no
+detector configured". Scores are indicative, not proof.
 
 ## More Detail
 

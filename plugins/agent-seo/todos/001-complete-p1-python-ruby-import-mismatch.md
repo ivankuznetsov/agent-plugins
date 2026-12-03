@@ -92,7 +92,7 @@ SeoMachine::ContentScrubber.scrub_file('drafts/article.md', verbose: true)
 - [x] All command files use Ruby import/require syntax
 - [x] All agent files reference Ruby modules correctly
 - [x] Code examples are executable
-- [ ] Commands successfully invoke Ruby analysis
+- [x] Commands successfully invoke Ruby analysis (the `seo-*` executables were run against a sample article in 2.1.0)
 
 ## Work Log
 
@@ -101,6 +101,7 @@ SeoMachine::ContentScrubber.scrub_file('drafts/article.md', verbose: true)
 | 2026-01-31 | Identified in code review | Documented as P1 |
 | 2026-01-31 | Approved in triage | Status: pending → ready |
 | 2026-01-31 | Updated Python imports to Ruby | Status: ready → complete |
+| 2026-12-02 | Found `agents/content-analyzer.md` still importing `data_sources.modules.*` (no Python modules ship) | Replaced with the `seo-*` Ruby executables and `AgentSeo::*` classes; added a regression test that fails on `data_sources/modules` or Python imports in agents, commands, or the skill |
 
 ## Resources
 

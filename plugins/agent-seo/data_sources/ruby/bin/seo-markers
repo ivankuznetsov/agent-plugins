@@ -1,0 +1,74 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'agent_seo'
+require 'json'
+require 'optparse'
+
+options = {}
+
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: seo-markers [options]'
+  opts.separator ''
+  opts.separator 'Detect writing patterns and quote each match. This command'
+  opts.separator 'never writes files and never claims authorship.'
+  opts.separator ''
+  opts.separator 'Options:'
+
+  opts.on('-f', '--file FILE', 'Markdown file to scan (reads from stdin if omitted)') do |file|
+    options[:file] = file
+  end
+
+  opts.on('--json', 'Output findings as JSON') do
+    options[:json] = true
+  end
+
+  opts.on('-h', '--help', 'Show this help message') do
+    puts opts
+    exit
+  end
+end
+
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  warn "Error: #{e.message}"
+  exit 2
+end
+
+begin
+  content = if options[:file]
+              path = options[:file]
+              begin
+                stat = File.lstat(path)
+              rescue Errno::ENOENT
+                raise ArgumentError, "No such file: #{path}"
+              end
+              raise ArgumentError, 'refuses symlinks' if stat.symlink?
+              raise ArgumentError, 'requires a regular file' unless stat.file?
+
+              root = File.realpath(Dir.pwd)
+              real = File.realpath(path)
+              unless real == root || real.start_with?(root + File::SEPARATOR)
+                raise ArgumentError, 'file is outside the working directory'
+              end
+
+              File.read(path, encoding: 'UTF-8')
+            elsif !$stdin.tty?
+              $stdin.read
+            else
+              warn 'Error: No content provided. Use -f FILE or pipe content to stdin.'
+              exit 1
+            end
+  result = AgentSeo::AiMarkerDetector.new.analyze(content)
+rescue ArgumentError, SystemCallError, Encoding::InvalidByteSequenceError, Encoding::UndefinedConversionError => e
+  warn "Error: #{e.message}"
+  exit 1
+end
+
+if options[:json]
+  puts JSON.pretty_generate(result)
+else
+  puts AgentSeo::AiMarkerDetector.new.report_lines(result)
+end

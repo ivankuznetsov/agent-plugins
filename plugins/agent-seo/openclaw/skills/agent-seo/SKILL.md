@@ -1,8 +1,8 @@
 ---
 name: agent-seo
-description: "Complete SEO content workflow for Claude Code, Codex, Pi, and OpenClaw. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, or performance-review. Do not select it for generic writing or analytics discussion. The legacy scrub mode performs a read-only formatting audit. All four hosts can invoke Agent SEO by name; Claude Code also exposes the workflows as /seo:* commands."
+description: "Complete SEO content workflow for Claude Code, Codex, Antigravity, Pi, OpenClaw, Hermes, and other SKILL.md-compatible agents. Use only when the user explicitly asks for Agent SEO, agent-seo, a /seo:* command, or one of its named SEO modes: research, write, humanize, fact-check, optimize, analyze-existing, rewrite, scrub, data, performance-review, audit, quick-wins, ai-visibility, agent-readiness, ai-markers, teach, design, detect, or backlinks. Do not select it for generic writing or analytics discussion. The scrub mode is a read-only formatting audit by default, with an explicit option to write a cleaned copy under rewrites/. Every supported host can invoke Agent SEO by name; Claude Code also exposes /seo:* commands."
 metadata:
-  generated-from: skills/seo/SKILL.md
+  generated-from: skills/agent-seo/SKILL.md
   generated-for: openclaw
 ---
 
@@ -10,7 +10,7 @@ metadata:
 
 # agent-seo
 
-Load and follow the canonical skill at [skills/seo/SKILL.md](../../../skills/seo/SKILL.md).
+Load and follow the canonical skill at [skills/agent-seo/SKILL.md](../../../skills/agent-seo/SKILL.md).
 That in-package file is the behavioral authority. Resolve its agents, scripts,
 references, context, and output paths relative to this plugin package or the
 invocation working directory exactly as the canonical skill specifies.

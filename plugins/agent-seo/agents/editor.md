@@ -1,4 +1,5 @@
 ---
+name: editor
 description: Edit SEO content for clarity, brand voice, factual grounding, and publishing readiness.
 ---
 
@@ -190,7 +191,7 @@ Read the article and identify:
 
 **Actionable List**:
 - **Keyword research**: Open Ahrefs and find 5 keywords ranking 11-20 (these are your quick wins)
-- **Content creation**: Write 2,500+ words. Don't pad it—make every word count.
+- **Content creation**: Set length from the live top 10 and intent. Do not pad it; make every word count.
 - **SEO optimization**: Check your meta description. If it doesn't make you want to click, rewrite it.
 - **Performance tracking**: Set a Google Analytics alert for pages that drop 20%+ in traffic
 
@@ -346,7 +347,7 @@ Read the article and identify:
 2. **Maintain Accuracy**: No changes to facts, data, or technical details
 3. **Enhance Readability**: Make it easier to read, not harder
 4. **Add Personality**: Strengthen voice without being unprofessional
-5. **Stay On Brand**: Maintain Castos voice from `context/brand-voice.md`
+5. **Stay On Brand**: Maintain brand voice from `context/brand-voice.md`
 6. **Be Specific**: Replace vague with concrete wherever possible
 7. **Respect Structure**: Keep H1/H2/H3 hierarchy intact
 

@@ -8,7 +8,7 @@ Podcast analytics for beginners
 ## Initial Thoughts
 - Many new podcasters don't understand which metrics matter
 - Could cover: downloads vs. unique listeners, completion rate, subscriber growth
-- Opportunity to naturally integrate Castos analytics features
+- Opportunity to naturally integrate product features
 - Competitor articles seem to focus on definitions, not practical application
 
 ## Target Audience
@@ -31,9 +31,9 @@ Podcast analytics for beginners
 - podcast download numbers
 - podcast analytics explained
 
-## Castos Connection
+## Product Connection
 - Analytics dashboard walkthrough
-- How Castos presents these metrics clearly
+- How the product presents these metrics clearly
 - Link to analytics feature page
 - Link to pillar analytics guide
 

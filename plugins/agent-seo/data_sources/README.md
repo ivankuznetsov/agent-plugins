@@ -7,7 +7,7 @@ This directory contains integrations for analytics and SEO data sources that pow
 Data sources provide real-time performance metrics for:
 - **Content Performance**: Which articles drive traffic and conversions
 - **SEO Opportunities**: Keywords ranking 11-20 ready to push to page 1
-- **Content Gaps**: Topics competitors rank for but Castos doesn't
+- **Content Gaps**: Topics competitors rank for but you don't
 - **Update Priority**: Articles declining in traffic or outdated
 
 ## Supported Data Sources
@@ -104,7 +104,7 @@ GA4_PROPERTY_ID=123456789
 GA4_CREDENTIALS_PATH=/absolute/path/outside/repository/google.json
 
 # Google Search Console
-GSC_SITE_URL=https://castos.com
+GSC_SITE_URL=https://example.com
 GSC_CREDENTIALS_PATH=/absolute/path/outside/repository/google.json
 
 # DataForSEO
@@ -350,3 +350,27 @@ For issues with:
 ---
 
 **Note**: Data sources power the Performance Agent to make data-driven content decisions. Proper setup ensures accurate, actionable insights.
+
+## AI-text detector (optional)
+
+`bin/seo-detect` scores text with Pangram (`PANGRAM_API_KEY`) or a local command
+(`SEO_DETECT_COMMAND`). It never fails when neither is set; it reports
+`no detector configured`. HTTP and command execution are injectable in
+`AgentSeo::AiDetector`, so tests run offline. See `../data-sources-setup.md`
+for limits of each detector. Scores are indicative, not proof.
+
+## Backlinks and quick-wins CLIs
+
+- `bin/seo-backlinks --domain DOMAIN (--ahrefs | --csv FILE) [--competitor DOMAIN | --competitor-csv NAME=FILE] [--drafts] [--json]`
+  normalises an Ahrefs API response (`AgentSeo::Ahrefs`) or a CSV/TSV export
+  into `AgentSeo::BacklinkReport`. `--ahrefs` without `AHREFS_API_KEY` is
+  labelled `not_configured` and calls nothing. `--drafts` writes outreach
+  drafts to a new file under `output/`; nothing is sent.
+- `bin/seo-quick-wins --gsc [--ahrefs] --days N [--domain DOMAIN] [--json]`
+  reads Search Console (and optionally Ahrefs top pages and keywords) through
+  `AgentSeo::DataAggregator#get_quick_wins_data`. With no source flag it calls
+  nothing. `DataAggregator.new(sources: [...])` limits which clients are built
+  from the environment.
+
+Tests inject stub clients and never touch the network.
+

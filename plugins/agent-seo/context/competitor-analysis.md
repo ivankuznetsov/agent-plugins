@@ -1,6 +1,6 @@
 # Competitor Analysis
 
-This document tracks key competitors in the podcast hosting and podcasting content space, analyzing their content strategies to identify opportunities for Castos.
+This document tracks key competitors in your space and analyzes their content strategies to identify opportunities for your brand. For a fully configured example, see `examples/castos/competitor-analysis.md`.
 
 ## Instructions
 Fill in this template with your main competitors' information. Update quarterly or when significant competitive shifts occur.
@@ -13,7 +13,7 @@ Fill in this template with your main competitors' information. Update quarterly 
 
 **Company Overview**:
 - **Website**: [URL]
-- **Primary Offering**: [Podcast hosting / All-in-one / Specific niche]
+- **Primary Offering**: [Core product / All-in-one / Specific niche]
 - **Target Audience**: [Beginners / Pro / Enterprise / etc.]
 - **Pricing**: [Brief pricing overview]
 - **Market Position**: [Leader / Challenger / Niche player]
@@ -45,12 +45,12 @@ Fill in this template with your main competitors' information. Update quarterly 
 - [Weakness 3: e.g., "Outdated articles (1-2 years old)"]
 
 **Content Gaps** (Topics they don't cover well):
-- [Gap 1: Topic Castos could own]
+- [Gap 1: Topic [YOUR COMPANY] could own]
 - [Gap 2: Underserved keyword area]
 - [Gap 3: Missing perspective or angle]
 
 **Differentiation Opportunities**:
-- [How Castos can stand out vs. this competitor]
+- [How [YOUR COMPANY] can stand out vs. this competitor]
 - [Unique angle or approach to take]
 - [Topics to focus on to win against them]
 
@@ -86,7 +86,7 @@ These may not be direct product competitors but compete for content visibility:
 
 ### Publisher 1: [Name]
 - **Website**: [URL]
-- **Focus**: [Podcast education / Industry news / etc.]
+- **Focus**: [Education / Industry news / etc.]
 - **Why They Matter**: [Authority in space, ranks for key terms, etc.]
 - **Content Approach**: [Brief description]
 - **Opportunity vs. Them**: [How to compete]
@@ -98,7 +98,7 @@ These may not be direct product competitors but compete for content visibility:
 
 ## Competitive Keyword Analysis
 
-### Keywords Competitors Dominate (Castos doesn't rank top 10):
+### Keywords Competitors Dominate ([YOUR COMPANY] doesn't rank top 10):
 
 **Keyword**: [keyword]
 - **Difficulty**: [score]
@@ -107,10 +107,10 @@ These may not be direct product competitors but compete for content visibility:
   1. [Competitor] - Position 1
   2. [Competitor] - Position 2
   3. [Competitor] - Position 3
-- **Castos Position**: [rank or "Not ranking"]
+- **[YOUR COMPANY] Position**: [rank or "Not ranking"]
 - **Their Content Type**: [Guide / Comparison / How-to / etc.]
 - **What They Do Well**: [Analysis of why they rank]
-- **Castos Strategy**: [How to compete - new content, optimize existing, etc.]
+- **[YOUR COMPANY] Strategy**: [How to compete - new content, optimize existing, etc.]
 
 [List 10-15 high-priority competitive keywords]
 
@@ -119,9 +119,9 @@ These may not be direct product competitors but compete for content visibility:
 ## Competitive Content Patterns
 
 ### Common Topics All Competitors Cover:
-1. [Topic 1 - e.g., "How to start a podcast"]
+1. [Topic 1 - e.g., "How to get started with [topic]"]
    - Standard approach: [How most competitors handle it]
-   - Castos differentiation: [How we can be different/better]
+   - [YOUR COMPANY] differentiation: [How we can be different/better]
 
 2. [Topic 2]
    [Continue]
@@ -133,7 +133,7 @@ These may not be direct product competitors but compete for content visibility:
 ### Unique Topics Only One Competitor Covers:
 - [Topic]: Only [Competitor name]
   - Why they own it: [Analysis]
-  - Should Castos pursue?: [Yes/No and why]
+  - Should [YOUR COMPANY] pursue?: [Yes/No and why]
 
 ---
 
@@ -142,33 +142,33 @@ These may not be direct product competitors but compete for content visibility:
 ### Word Count Analysis:
 - **Competitor Average**: [X words]
 - **Top Ranking Articles**: [X words]
-- **Castos Target**: [X words to compete]
+- **[YOUR COMPANY] Target**: [X words to compete]
 
 ### Content Depth:
 - **Comprehensive Guides**: [Which competitors do this well]
 - **Tactical How-Tos**: [Who excels at this]
 - **Quick Tips**: [Who focuses here]
-- **Castos Sweet Spot**: [Where we should focus]
+- **[YOUR COMPANY] Sweet Spot**: [Where we should focus]
 
 ### Visual Content:
 - **Screenshots**: [Who uses extensively]
 - **Custom Graphics**: [Who creates these]
 - **Videos**: [Who embeds video]
 - **Charts/Data Viz**: [Who visualizes data well]
-- **Castos Opportunity**: [Where we can excel]
+- **[YOUR COMPANY] Opportunity**: [Where we can excel]
 
 ### Update Frequency:
 - **Regular Updates**: [Competitors who update old content]
 - **Publication Dates**: [Who shows dates prominently]
 - **Content Freshness**: [Who keeps content current]
-- **Castos Approach**: [Our update strategy]
+- **[YOUR COMPANY] Approach**: [Our update strategy]
 
 ---
 
 ## Link Building & Authority
 
 ### Domain Authority Comparison:
-- **Castos**: DR [score]
+- **[YOUR COMPANY]**: DR [score]
 - **[Competitor 1]**: DR [score]
 - **[Competitor 2]**: DR [score]
 - **[Competitor 3]**: DR [score]
@@ -177,16 +177,16 @@ These may not be direct product competitors but compete for content visibility:
 ### Backlink Strategies They Use:
 - **[Competitor]**: [Guest posting / Original research / Tools / etc.]
 - **[Competitor]**: [Their link building approach]
-- **Castos Opportunity**: [Link building tactics to pursue]
+- **[YOUR COMPANY] Opportunity**: [Link building tactics to pursue]
 
 ### Content Formats That Earn Links:
 - [Format 1: e.g., "Original surveys and data"]
   - Who does it: [Competitors]
-  - Castos potential: [Could we do this?]
+  - [YOUR COMPANY] potential: [Could we do this?]
 
 - [Format 2: e.g., "Free tools and calculators"]
   - Who does it: [Competitors]
-  - Castos potential: [Assessment]
+  - [YOUR COMPANY] potential: [Assessment]
 
 ---
 
@@ -197,13 +197,13 @@ These may not be direct product competitors but compete for content visibility:
 - **Jump Links**: [Who implements]
 - **Formatting**: [Who has best readability]
 - **CTAs**: [Who has compelling calls-to-action]
-- **Castos Benchmark**: [What we should emulate/avoid]
+- **[YOUR COMPANY] Benchmark**: [What we should emulate/avoid]
 
 ### On-Page Engagement:
 - **Comments**: [Who has active comment sections]
 - **Social Sharing**: [Who optimizes for shares]
 - **Related Content**: [Who does internal linking well]
-- **Castos Focus**: [Our engagement strategy]
+- **[YOUR COMPANY] Focus**: [Our engagement strategy]
 
 ---
 
@@ -213,16 +213,16 @@ These may not be direct product competitors but compete for content visibility:
 **Keywords with Snippets**:
 - [Keyword]: Held by [Competitor]
   - Format: [Paragraph / List / Table]
-  - Castos Strategy: [How to win it]
+  - [YOUR COMPANY] Strategy: [How to win it]
 
 ### People Also Ask (PAA):
 - Common questions: [List questions that appear frequently]
 - Who answers them: [Which competitors appear in PAA]
-- Castos opportunities: [Questions we should target]
+- [YOUR COMPANY] opportunities: [Questions we should target]
 
 ### Video Results:
 - [Keyword]: [Competitor] has video
-  - Should Castos create video?: [Assessment]
+  - Should [YOUR COMPANY] create video?: [Assessment]
 
 ---
 
@@ -232,16 +232,16 @@ These may not be direct product competitors but compete for content visibility:
 **[Competitor 1]**:
 - [Advantage: e.g., "Market leader brand recognition"]
 - [Advantage: e.g., "10+ years of content and backlinks"]
-- [How Castos can compete anyway]: [Strategy]
+- [How [YOUR COMPANY] can compete anyway]: [Strategy]
 
 **[Competitor 2]**:
 - [Their advantages]
 - [Our counter-strategy]
 
-### Castos's Unique Advantages:
+### [YOUR COMPANY]'s Unique Advantages:
 - [Advantage 1: e.g., "WordPress integration expertise"]
 - [Advantage 2: e.g., "Focus on serious creators vs. hobbyists"]
-- [Advantage 3: e.g., "Private podcasting specialization"]
+- [Advantage 3: e.g., "Specialized niche expertise"]
 - [How to leverage]: [Content strategy to amplify these]
 
 ---
@@ -251,7 +251,7 @@ These may not be direct product competitors but compete for content visibility:
 ### High Opportunity (Low competition, high value):
 1. [Topic/Keyword]
    - Why opportunity: [Competitors don't cover well]
-   - Business value: [Why it matters for Castos]
+   - Business value: [Why it matters for your brand]
    - Action: [Create priority content]
 
 [List top opportunities]
@@ -279,12 +279,12 @@ These may not be direct product competitors but compete for content visibility:
 - [Change 2]
 
 **New Topics Competitors Are Covering**:
-- [Topic 1] - Should Castos cover?: [Yes/No]
+- [Topic 1] - Should [YOUR COMPANY] cover?: [Yes/No]
 - [Topic 2]
 
 **Ranking Changes**:
-- Keywords Castos gained: [List]
-- Keywords Castos lost: [List]
+- Keywords [YOUR COMPANY] gained: [List]
+- Keywords [YOUR COMPANY] lost: [List]
 - Keywords competitors gained: [List]
 
 **Action Items from This Review**:
@@ -324,14 +324,14 @@ These may not be direct product competitors but compete for content visibility:
 2. Don't copy - identify what's missing and add it
 3. Find unique angle or perspective
 4. Aim to create the definitive resource on topic
-5. Differentiate with Castos-specific insights
+5. Differentiate with [YOUR COMPANY]-specific insights
 
 ### When Analyzing Performance:
-1. Compare Castos rankings to competitor rankings
+1. Compare [YOUR COMPANY] rankings to competitor rankings
 2. Identify which competitors won rankings we wanted
 3. Analyze why their content outperformed ours
 4. Adapt strategy based on what's working for them
-5. Double down on areas where Castos has unique advantage
+5. Double down on areas where [YOUR COMPANY] has unique advantage
 
 ---
 
@@ -348,4 +348,4 @@ These may not be direct product competitors but compete for content visibility:
 
 ---
 
-**Note**: Competitive analysis isn't about copying - it's about understanding the landscape so Castos can create better, more differentiated content that serves podcast creators in unique ways. Always filter competitive insights through "What would best serve our audience?"
+**Note**: Competitive analysis isn't about copying - it's about understanding the landscape so [YOUR COMPANY] can create better, more differentiated content that serves your audience in unique ways. Always filter competitive insights through "What would best serve our audience?"

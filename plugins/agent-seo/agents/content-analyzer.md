@@ -1,4 +1,5 @@
 ---
+name: content-analyzer
 description: Analyze content structure, readability, engagement, and SEO quality against the Agent SEO workflow.
 ---
 
@@ -11,13 +12,22 @@ Analyze completed articles using multiple specialized modules to provide actiona
 
 ## Analysis Modules Available
 
-You have access to these Python analysis modules in `data_sources/modules/`:
+The optional Ruby tools live in `data_sources/ruby/` under the installed plugin
+root. Use the executables in `data_sources/ruby/bin/`; each reads a file with
+`--file` (or stdin) and prints JSON with `--json`:
 
-1. **search_intent_analyzer.py** - Determines search intent (informational, navigational, transactional, commercial)
-2. **keyword_analyzer.py** - Analyzes keyword density, distribution, clustering, and stuffing risk
-3. **content_length_comparator.py** - Compares word count against top SERP competitors
-4. **readability_scorer.py** - Calculates Flesch scores, grade level, sentence structure
-5. **seo_quality_rater.py** - Rates content against SEO best practices (0-100 score)
+1. **seo-intent** - Determines search intent (informational, navigational, transactional, commercial)
+2. **seo-keywords** - Analyzes keyword density, distribution, clustering, and stuffing risk
+3. **seo-readability** - Calculates Flesch scores, grade level, sentence structure
+4. **seo-quality** - Rates content against SEO best practices (0-100 score)
+
+Content-length comparison is a prompt-driven step: compare the draft's length
+with the live top 10 results (`AgentSeo::ContentLengthComparator` is available
+from Ruby when you have SERP data). Length is judged against the live top 10
+and the search intent, not a fixed word target.
+
+If Ruby or Bundler is missing, do the same analysis by hand and label the
+report as partial. Never call Python modules; none are shipped.
 
 ## Analysis Process
 
@@ -29,53 +39,30 @@ Extract from the article:
 - Secondary keywords (if specified)
 - Target URL or existing SERP data (if available)
 
-### 2. Run All Analysis Modules
+### 2. Run the Analysis Tools
 
-Execute each module and collect results:
+Run from the invocation working directory (referencing `data_sources/ruby/` under the installed plugin root) and collect each result:
 
-```python
-# Search Intent Analysis
-from data_sources.modules.search_intent_analyzer import analyze_intent
-intent_result = analyze_intent(
-    keyword=primary_keyword,
-    serp_features=serp_features,  # From DataForSEO if available
-    top_results=top_results  # From DataForSEO if available
-)
+```bash
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-intent" --json "primary keyword"
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-keywords" --file drafts/article.md --secondary "kw1,kw2" --target-density 1.5 --json "primary keyword"
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-readability" --file drafts/article.md --json
+BUNDLE_GEMFILE="$PLUGIN_ROOT/data_sources/ruby/Gemfile" bundle exec "$PLUGIN_ROOT/data_sources/ruby/bin/seo-quality" --file drafts/article.md --keyword "primary keyword" \
+  --title "Meta title" --description "Meta description" \
+  --internal-links 4 --external-links 3 --json
+```
 
-# Keyword Analysis
-from data_sources.modules.keyword_analyzer import analyze_keywords
-keyword_result = analyze_keywords(
-    content=article_content,
-    primary_keyword=primary_keyword,
-    secondary_keywords=secondary_keywords,
-    target_density=1.5
-)
+From Ruby code, require the library and use the classes directly:
 
-# Content Length Comparison
-from data_sources.modules.content_length_comparator import compare_content_length
-length_result = compare_content_length(
-    keyword=primary_keyword,
-    your_word_count=word_count,
-    serp_results=serp_results,  # From DataForSEO if available
-    fetch_content=True
-)
+```ruby
+$LOAD_PATH.unshift(File.join(plugin_root, 'data_sources/ruby/lib'))
+require 'agent_seo'
 
-# Readability Scoring
-from data_sources.modules.readability_scorer import score_readability
-readability_result = score_readability(content=article_content)
-
-# SEO Quality Rating
-from data_sources.modules.seo_quality_rater import rate_seo_quality
-seo_result = rate_seo_quality(
-    content=article_content,
-    meta_title=meta_title,
-    meta_description=meta_description,
-    primary_keyword=primary_keyword,
-    secondary_keywords=secondary_keywords,
-    keyword_density=keyword_result['primary_keyword']['density'],
-    internal_link_count=internal_links,
-    external_link_count=external_links
-)
+intent  = AgentSeo::SearchIntentAnalyzer.new.analyze(keyword, serp_features: serp_features)
+density = AgentSeo::KeywordAnalyzer.new.analyze(content, keyword, secondary_keywords: secondary, target_density: 1.5)
+reading = AgentSeo::ReadabilityScorer.new.analyze(content)
+quality = AgentSeo::SeoQualityRater.new.rate(content: content, meta_title: title, meta_description: description,
+                                             primary_keyword: keyword, internal_link_count: 4, external_link_count: 3)
 ```
 
 ### 3. Synthesize Results

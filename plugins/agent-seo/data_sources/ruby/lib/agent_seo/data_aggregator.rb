@@ -15,11 +15,54 @@ module AgentSeo
     # @param gsc [GoogleSearchConsole, nil] Optional Google Search Console client
     # @param dfs [DataForSeo, nil] Optional DataForSEO client
     # @param ahrefs [Ahrefs, nil] Optional Ahrefs client
-    def initialize(ga: nil, gsc: nil, dfs: nil, ahrefs: nil)
-      @ga = ga || safe_init('Google Analytics') { GoogleAnalytics.new }
-      @gsc = gsc || safe_init('Google Search Console') { GoogleSearchConsole.new }
-      @dfs = dfs || safe_init('DataForSEO') { DataForSeo.new }
-      @ahrefs = ahrefs || safe_init('Ahrefs') { Ahrefs.new }
+    # @param sources [Array<Symbol>, nil] Limit which sources are initialised from the
+    #   environment (:ga, :gsc, :dfs, :ahrefs). nil keeps the original behaviour of trying
+    #   all of them. Injected clients are always used as given.
+    def initialize(ga: nil, gsc: nil, dfs: nil, ahrefs: nil, sources: nil)
+      allowed = sources&.map(&:to_sym)
+      allow = ->(name) { allowed.nil? || allowed.include?(name) }
+      @ga = ga || (allow.call(:ga) ? safe_init('Google Analytics') { GoogleAnalytics.new } : nil)
+      @gsc = gsc || (allow.call(:gsc) ? safe_init('Google Search Console') { GoogleSearchConsole.new } : nil)
+      @dfs = dfs || (allow.call(:dfs) ? safe_init('DataForSEO') { DataForSeo.new } : nil)
+      @ahrefs = ahrefs || (allow.call(:ahrefs) ? safe_init('Ahrefs') { Ahrefs.new } : nil)
+    end
+
+    # Quick-wins data for the quick-wins mode. Only the sources the aggregator holds are
+    # used; a missing source is labelled, never guessed. Search Console is the base; Ahrefs
+    # top pages and organic keywords are optional extras. Read-only.
+    #
+    # @param days [Integer] GSC date range
+    # @param limit [Integer] Rows kept per source
+    # @param domain [String, nil] Domain for Ahrefs (defaults to the GSC_SITE_URL host)
+    # @return [Hash] gsc rows, ahrefs rows, per-source status, and missing source labels
+    def get_quick_wins_data(days: 30, limit: 50, domain: nil, position_min: 5, position_max: 20, min_impressions: 50)
+      result = { period_days: days, gsc: nil, ahrefs: nil, sources: [], missing_sources: [] }
+
+      if @gsc
+        quick_source(result, 'google search console', result_key: :gsc) do
+          @gsc.get_quick_wins(days: days, position_min: position_min, position_max: position_max,
+                              min_impressions: min_impressions).first(limit)
+        end
+      else
+        result[:missing_sources] << 'google search console (not configured or not selected)'
+      end
+
+      if @ahrefs
+        target = BacklinkReport.normalize_domain(domain || ENV.fetch('GSC_SITE_URL', ''))
+        if target.to_s.empty?
+          result[:sources] << { name: 'ahrefs', status: 'skipped', detail: 'no domain named for Ahrefs' }
+          result[:missing_sources] << 'ahrefs top pages and keywords (no domain named)'
+        else
+          quick_source(result, 'ahrefs top pages and keywords', result_key: :ahrefs) do
+            { domain: target,
+              top_pages: list_from(@ahrefs.get_top_pages(target, limit: limit), :pages),
+              organic_keywords: list_from(@ahrefs.get_organic_keywords(target, limit: limit), :keywords) }
+          end
+        end
+      else
+        result[:missing_sources] << 'ahrefs top pages and keywords (not configured or not selected)'
+      end
+      result
     end
 
     # Get all available data for a specific page
@@ -223,6 +266,23 @@ module AgentSeo
     end
 
     private
+
+    def quick_source(result, name, result_key:)
+      result[result_key] = yield
+      count = result[result_key].is_a?(Array) ? result[result_key].length : result[result_key].values.grep(Array).sum(&:length)
+      result[:sources] << { name: name, status: 'ok', detail: "#{count} row(s)" }
+    rescue StandardError => e
+      result[:sources] << { name: name, status: 'error', detail: e.message.to_s }
+      result[:missing_sources] << "#{name} (request failed)"
+    end
+
+    def list_from(response, *keys)
+      return response if response.is_a?(Array)
+      return [] unless response.respond_to?(:key?)
+
+      keys.each { |k| return response[k] if response[k].is_a?(Array) }
+      response.values.find { |v| v.is_a?(Array) } || []
+    end
 
     # Safely initialize a service, returning nil if initialization fails
     #

@@ -2,10 +2,11 @@
 
 Existing Claude Code installs that use `ivankuznetsov/claude-seo` remain supported. New installs should use the shared `ivankuznetsov/agent-plugins` marketplace.
 
-Agent SEO is a Claude Code, Codex, Pi, and OpenClaw plugin for creating,
-analyzing, and optimizing SEO content. Use it by name to research topics, write
-long-form articles, revise prose for clarity and brand voice, fact-check claims,
-analyze existing pages, and review performance data.
+Agent SEO is a plugin and `SKILL.md` package for Claude Code, Codex, Antigravity,
+Pi, OpenClaw, Hermes, and other `SKILL.md`-compatible agents. Use it by name to
+research topics, write articles, revise prose for clarity and brand voice,
+fact-check claims, analyze existing pages, audit technical SEO/AI visibility/agent
+readiness, and review performance or backlink data.
 
 ## Installation
 
@@ -43,6 +44,35 @@ Use Agent SEO to write an article from research/brief-podcast-monetization-2026-
 Use Agent SEO to audit drafts/podcast-monetization.md for SEO gaps and factual claims.
 ```
 
+### Antigravity
+
+Install as a full plugin (loads the `agent-seo` skill — invokable via `/agent-seo`
+or natural language — plus all 18 bundled subagents and optional Ruby tools):
+
+```bash
+agy plugin install /path/to/agent-plugins/plugins/agent-seo
+```
+
+Or install from GitHub once published:
+
+```bash
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-seo
+```
+
+For standalone skill-only discovery (without bundled subagents), copy
+`skills/agent-seo/` into `.agents/skills/agent-seo` (workspace) or
+`~/.gemini/config/skills/agent-seo` (global).
+
+### Hermes (and other `SKILL.md` agents)
+
+Install via the Hermes CLI or copy the skill folder:
+
+```bash
+hermes skills install ivankuznetsov/agent-plugins/plugins/agent-seo/skills/agent-seo
+# Or copy the whole plugin directory into your skills root for bundled agents/context/Ruby tools:
+cp -R /path/to/agent-plugins/plugins/agent-seo ~/.hermes/skills/agent-seo
+```
+
 ### Pi
 
 Install the self-contained package directory from a clone:
@@ -65,8 +95,8 @@ For development against a clone, install the local directory instead:
 openclaw plugins install /path/to/agent-plugins/plugins/agent-seo
 ```
 
-Pi and OpenClaw expose `agent-seo`, with the same ten modes and artifact paths
-as Claude Code and Codex. Invoke it by name, for example:
+Codex, Antigravity, Pi, OpenClaw, and Hermes expose `agent-seo` with the same
+nineteen modes and artifact paths as Claude Code. Invoke it by name, for example:
 
 ```text
 Use Agent SEO to audit article.md for formatting controls.
@@ -74,7 +104,7 @@ Use Agent SEO to audit article.md for formatting controls.
 
 ### Requirements
 
-- Claude Code, Codex, Pi, or OpenClaw
+- Claude Code, Codex, Antigravity, Pi, OpenClaw, Hermes, or another `SKILL.md`-compatible agent
 - Ruby 3.0+ with Bundler, optional and only needed for local analysis tools
 
 Core prompt-driven workflows work without Ruby: research, write, humanize, fact-check, optimize, rewrite, and analyze existing content.
@@ -92,7 +122,16 @@ Claude Code users can use these slash commands:
 | `/seo:optimize [file]` | Final SEO optimization |
 | `/seo:rewrite [topic]` | Update existing content |
 | `/seo:analyze-existing [URL or file]` | Analyze content for improvements |
-| `/seo:scrub [file]` | Run a read-only formatting-control audit |
+| `/seo:scrub [file]` | Audit formatting controls (optional cleaned copy under `rewrites/`) |
+| `/seo:ai-markers [file]` | Detect writing patterns and quote each match (no authorship claim) |
+| `/seo:teach [samples]` | Build a voice profile from writing samples |
+| `/seo:design [URL or file]` | Audit page layout and UI for generic visual tells (read-only) |
+| `/seo:detect [file or text]` | Optional AI-text detector score (Pangram or a local command); indicative, not proof |
+| `/seo:backlinks [domain or export path]` | Referring domains, DR distribution, competitor gap, and outreach drafts (never sent) |
+| `/seo:audit [domain]` | Technical SEO audit (crawl basics, robots, sitemap, rendered HTML) |
+| `/seo:quick-wins [domain or export path]` | Search Console quick wins (positions 5–20, question queries, internal links) |
+| `/seo:ai-visibility [domain]` | AI answer engine mention and citation check |
+| `/seo:agent-readiness [domain]` | Agent readiness (`llms.txt`, `SKILL.md`, Markdown responses) |
 | `/seo:data [type]` | Fetch GA4/GSC/DataForSEO/Ahrefs data |
 | `/seo:performance-review [days]` | Review content performance |
 
@@ -129,6 +168,52 @@ Use Agent SEO to humanize, fact-check, and optimize the draft.
 
 Each step builds on the previous one. Research saves a brief, writing loads it automatically when available, and review steps work on saved drafts.
 
+## Backlinks and Ahrefs
+
+`/seo:backlinks` builds a report from the first source available: the Ahrefs API
+(`AHREFS_API_KEY`, with `seo-backlinks --ahrefs`), else an Ahrefs or other CSV
+export you provide, else an Ahrefs connector (MCP) already connected to your
+host agent. The connector is an alternative to `AHREFS_API_KEY`, not an
+addition. The report covers the referring-domain count, DR distribution, top
+referring domains, new and lost domains when the data has dates, and the
+competitor gap (domains that link to competitors but not to you). Outreach is
+written as drafts under `output/` and is never sent. No keys go in files.
+
+`/seo:quick-wins` can use Search Console, and optionally Ahrefs top pages and
+keywords, through `seo-quick-wins --gsc [--ahrefs]` when you select those
+sources and name the scope. Otherwise it uses exports. Missing sources are
+labelled in the report.
+
+## Optional AI-text detector scoring
+
+`seo-detect` and the `humanize` score loop are optional and off unless a
+detector is configured. Scores are **indicative, not proof**. Never put keys in
+files; use a secret manager or a protected shell session.
+
+- **Pangram OAuth MCP (opt-in, no local API key)**: connect your host to
+  `https://www.pangram.com/mcp` via OAuth (`check_for_ai`). Your key stays
+  server-side; see [`data-sources-setup.md`](data-sources-setup.md).
+- **Pangram REST API (CLI fallback)**: set `PANGRAM_API_KEY`. The CLI POSTs the
+  text to `https://text.external-api.pangram.com/task` with `model: pangram-4`
+  and an `x-api-key` header, then polls `GET /task/{id}` until `STAGE_SUCCESS`.
+  It reports `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, and
+  `fraction_human`. Your text is sent to Pangram.
+- **Local command hook**: set `SEO_DETECT_COMMAND` to a command that reads text
+  on stdin and prints JSON with `fraction_ai` (or `score`) between 0 and 1.
+  Wrap an open-source detector such as Binoculars, Fast-DetectGPT, or the OpenAI
+  RoBERTa detector. Nothing is sent over the network by Agent SEO in this mode.
+- **Neither set**: nothing is called and the result is `no detector configured`
+  (exit status 0).
+
+Limits to keep in mind: detectors are English-biased, weak against paraphrase,
+and can misjudge human text. Fast-DetectGPT has a high false-positive rate at
+its default threshold; the OpenAI RoBERTa detector is older and was trained on
+GPT-2 output. Treat all scores as a hint to review, not a verdict.
+
+`humanize` runs up to 3 revision rounds only when a detector is configured. It
+reports the score before and after, stops early when the score stops improving,
+and rejects any round that changes numbers, URLs, or quotations.
+
 ## Optional Ruby Analysis Tools
 
 Ruby tools live in `data_sources/ruby/bin/`:
@@ -139,10 +224,19 @@ seo-readability --file article.md --json
 seo-quality --file article.md --keyword "podcast tips" --json
 seo-intent --keyword "how to start a podcast"
 seo-scrub --file article.md --stats
+seo-markers --file article.md --json
+seo-markers-benchmark --json
+seo-detect --file article.md --json
+seo-backlinks --domain example.com --csv backlinks.csv --json
+seo-quick-wins --gsc --days 30 --json
 ```
 
-Agent SEO 2.0 makes `seo-scrub` a read-only audit. See
-[`MIGRATION-2.0.md`](MIGRATION-2.0.md) before upgrading automation from 1.x.
+`seo-scrub` is a read-only audit by default. Pass `--clean` or `--output` to
+write a cleaned copy under `rewrites/` (in-place only when `--output` names the
+source path). See [`MIGRATION-2.0.md`](MIGRATION-2.0.md) for the 2.0 audit
+schema and the 2.1 write path. `seo-markers-benchmark` reads fixtures under
+`data_sources/ruby/test/fixtures/ai_markers` (available in source checkouts;
+excluded from published ClawHub archives via `.clawhubignore`).
 
 Manual setup:
 
@@ -193,7 +287,8 @@ agent-seo/
 │   └── marketplace.json
 ├── .codex-plugin/
 │   └── plugin.json
-├── skills/seo/SKILL.md
+├── .antigravity-plugin/plugin.json
+├── skills/agent-seo/SKILL.md
 ├── commands/
 ├── agents/
 ├── hooks/hooks.json
@@ -210,7 +305,7 @@ agent-seo/
 
 ```bash
 cd data_sources/ruby
-bundle exec ruby -Ilib:test test/*_test.rb
+bundle exec ruby -Ilib:test -e 'Dir["test/*_test.rb"].sort.each { |f| require File.expand_path(f) }'
 ```
 
 ## License

@@ -108,13 +108,13 @@ Implement Option A with whitelist of allowed directories.
 ### Test Cases Needed
 - [x] Test with `../` path traversal attempts
 - [x] Test with absolute paths outside project
-- [ ] Test with symlinks
+- [x] Test with symlinks (final component and symlinked directories)
 - [x] Test with allowed paths (should work)
 
 ## Acceptance Criteria
 
 - [x] Path validation added to Ruby scrub_file
-- [ ] Path validation added to Python scrub_file
+- [x] Python scrub_file: not applicable, no Python modules ship
 - [x] SecurityError raised for traversal attempts
 - [x] Existing tests still pass
 - [x] New security tests added
@@ -126,6 +126,7 @@ Implement Option A with whitelist of allowed directories.
 | 2026-01-31 | Identified in security review | Documented as P1 |
 | 2026-01-31 | Approved in triage | Status: pending → ready |
 | 2026-01-31 | Ruby implementation complete | Added ALLOWED_DIRS constant and validate_path! method with 7 security tests |
+| 2026-12-02 | Verified against the 2.0 read-only scrubber: it never writes, but it still read any `.md` path on disk | `scrub_file` now resolves the real path and raises `PathNotAllowedError` (an `ArgumentError`) unless it is inside the working directory; covers `../`, absolute paths, and symlinked directories; tests added |
 
 ## Resources
 

@@ -8,7 +8,7 @@ argument-hint: "[days]"
 # /seo:performance-review
 
 This legacy Claude Code command selects mode `performance-review` from the
-canonical [skills/seo/SKILL.md](../skills/seo/SKILL.md) workflow.
+canonical [skills/agent-seo/SKILL.md](../skills/agent-seo/SKILL.md) workflow.
 
 Pass `$ARGUMENTS` unchanged to that mode. The canonical skill owns validation,
 defaults, resources, safety rules, stop conditions, and artifact paths.

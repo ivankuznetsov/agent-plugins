@@ -62,3 +62,20 @@ Agent SEO no longer auto-loads `data_sources/config/.env`. Export the required
 environment variables through a protected process environment or secret
 manager. Keep unavoidable credential files outside the repository with mode
 `0600`; see `data-sources-setup.md`.
+
+## Agent SEO 2.1 write path
+
+2.1 keeps the default read-only audit from 2.0 and restores an explicit write
+path:
+
+- `seo-scrub --file article.md` is still a report only, with
+  `content_changed: false`.
+- `seo-scrub --file article.md --clean` writes
+  `rewrites/<stem>-scrubbed.md` (format controls removed, em dashes replaced
+  with a spaced hyphen). The source is left unchanged.
+- `seo-scrub --file article.md --output PATH` writes the cleaned copy to PATH.
+  PATH must stay inside the working directory, must be Markdown, and must not
+  already exist unless it is the input path (an explicit in-place edit).
+- `ContentScrubber.scrub` and `ContentScrubber.scrub_content` remain read-only.
+  Use `clean`, `clean_content`, `scrub_file(..., clean: true)` or
+  `write_cleaned_content` to produce cleaned text.

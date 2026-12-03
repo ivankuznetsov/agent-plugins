@@ -1,0 +1,11 @@
+{
+  "files": [
+    {"path": "clean/bike-repair.md", "label": "human"},
+    {"path": "clean/quoted-and-code.md", "label": "human"},
+    {"path": "clean/finance-and-care.md", "label": "human"},
+    {"path": "clean/closing-essay.md", "label": "human"},
+    {"path": "sloppy/tapestry-guide.md", "label": "sloppy"},
+    {"path": "sloppy/chatbot-opener.md", "label": "sloppy"},
+    {"path": "sloppy/formulaic.md", "label": "sloppy"}
+  ]
+}

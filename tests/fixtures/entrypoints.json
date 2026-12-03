@@ -8,17 +8,26 @@
     }
   },
   "agent-seo": {
-    "canonical": "skills/seo/SKILL.md",
+    "canonical": "skills/agent-seo/SKILL.md",
     "commands": {
+      "seo:agent-readiness": ["/seo:agent-readiness [domain]"],
+      "seo:ai-markers": ["/seo:ai-markers [file or text]"],
+      "seo:ai-visibility": ["/seo:ai-visibility [domain]"],
       "seo:analyze-existing": ["/seo:analyze-existing [URL or file path]"],
+      "seo:audit": ["/seo:audit [domain]"],
+      "seo:backlinks": ["/seo:backlinks [domain or export path]"],
       "seo:data": ["/seo:data [type] [arguments]"],
+      "seo:design": ["/seo:design [URL or file]"],
+      "seo:detect": ["/seo:detect [file or text]"],
       "seo:fact-check": ["/seo:fact-check [file path or paste text]"],
       "seo:humanize": ["/seo:humanize [file path or paste text]"],
       "seo:optimize": ["/seo:optimize [article file]"],
       "seo:performance-review": ["/seo:performance-review [days]"],
+      "seo:quick-wins": ["/seo:quick-wins [domain or export path]"],
       "seo:research": ["/seo:research [topic]"],
       "seo:rewrite": ["/seo:rewrite [topic or analysis file]"],
       "seo:scrub": ["/seo:scrub [file path]"],
+      "seo:teach": ["/seo:teach [samples]"],
       "seo:write": ["/seo:write [topic or research brief]"]
     }
   },

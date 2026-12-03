@@ -1,4 +1,5 @@
 ---
+name: search-intent-analyzer
 description: Classify keyword search intent and recommend a matching content format and angle.
 ---
 

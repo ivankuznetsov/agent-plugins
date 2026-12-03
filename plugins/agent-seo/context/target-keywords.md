@@ -1,6 +1,6 @@
 # Target Keywords & Topic Clusters
 
-This document organizes Castos's target keywords by topic cluster for strategic content planning and SEO optimization.
+This document organizes your target keywords by topic cluster for strategic content planning and SEO optimization. For a fully configured example, see `examples/castos/target-keywords.md`.
 
 ## Instructions
 Fill in this template with your target keywords organized by topic cluster. Update regularly based on keyword research and content performance.
@@ -17,38 +17,23 @@ Each topic cluster should have:
 
 ---
 
-## Cluster 1: Podcast Hosting
+## Cluster 1: [Topic Cluster Name]
 
 ### Pillar Keyword
-- **Keyword**: podcast hosting
+- **Keyword**: [pillar keyword]
 - **Search Volume**: [monthly searches]
 - **Difficulty**: [competition level]
-- **Intent**: Commercial
+- **Intent**: [Informational / Commercial / Transactional]
 - **Current Ranking**: [position if known]
 - **Pillar Content URL**: [URL of main guide]
 
 ### Cluster Keywords (Subtopics)
-1. **best podcast hosting**
+1. **[cluster keyword 1]**
    - Volume: [searches]
    - Difficulty: [level]
    - Content: [URL if exists, or "Not yet created"]
 
-2. **podcast hosting platform**
-   - Volume: [searches]
-   - Difficulty: [level]
-   - Content: [URL or status]
-
-3. **podcast hosting comparison**
-   - Volume: [searches]
-   - Difficulty: [level]
-   - Content: [URL or status]
-
-4. **free podcast hosting**
-   - Volume: [searches]
-   - Difficulty: [level]
-   - Content: [URL or status]
-
-5. **podcast hosting pricing**
+2. **[cluster keyword 2]**
    - Volume: [searches]
    - Difficulty: [level]
    - Content: [URL or status]
@@ -56,156 +41,28 @@ Each topic cluster should have:
 [Add 5-10 cluster keywords total]
 
 ### Long-Tail Keywords
-- how to choose a podcast host
-- podcast hosting for beginners
-- podcast hosting with unlimited bandwidth
-- podcast hosting that includes a website
-- difference between podcast hosting and website hosting
-- what to look for in a podcast host
-- podcast hosting for multiple shows
-- [Add 10-15 long-tail variations]
+- [specific lower-volume phrase]
+- [question-style phrase]
+[Add 10-15 long-tail keywords]
 
 ### Related Questions (People Also Ask)
-- What is podcast hosting?
-- Do I need podcast hosting?
-- How much does podcast hosting cost?
-- Can I host my podcast for free?
-- [Add questions from PAA boxes]
+- [Question 1]?
+- [Question 2]?
+[Add questions found in the live results]
 
 ---
 
-## Cluster 2: Podcast Analytics
+## Cluster 2: [Additional Cluster]
 
-### Pillar Keyword
-- **Keyword**: podcast analytics
-- **Search Volume**: [monthly searches]
-- **Difficulty**: [competition level]
-- **Intent**: Informational
-- **Current Ranking**: [position if known]
-- **Pillar Content URL**: [URL or "To create"]
-
-### Cluster Keywords (Subtopics)
-1. **podcast metrics**
-2. **podcast download statistics**
-3. **podcast listener data**
-4. **podcast performance tracking**
-5. **podcast growth metrics**
-[Continue with 5-10 cluster keywords]
-
-### Long-Tail Keywords
-- how to track podcast analytics
-- understanding podcast download numbers
-- most important podcast metrics
-- how to measure podcast success
-- podcast analytics tools
-[Add 10-15 long-tail variations]
-
-### Related Questions
-[Add PAA questions]
-
----
-
-## Cluster 3: Podcast Growth
-
-### Pillar Keyword
-- **Keyword**: grow podcast audience
-- **Search Volume**: [monthly searches]
-- **Difficulty**: [competition level]
-- **Intent**: Informational
-- **Current Ranking**: [position]
-- **Pillar Content URL**: [URL or status]
-
-### Cluster Keywords
-1. **podcast growth strategies**
-2. **increase podcast downloads**
-3. **podcast marketing**
-4. **podcast promotion**
-5. **podcast audience development**
-[Continue with cluster keywords]
-
-### Long-Tail Keywords
-- how to get more podcast listeners
-- promote your podcast free
-- grow podcast audience fast
-- podcast growth tips for beginners
-[Add long-tail variations]
-
-### Related Questions
-[Add PAA questions]
-
----
-
-## Cluster 4: Podcast Monetization
-
-### Pillar Keyword
-- **Keyword**: podcast monetization
-- **Search Volume**: [monthly searches]
-- **Difficulty**: [competition level]
-- **Intent**: Commercial/Informational
-- **Current Ranking**: [position]
-- **Pillar Content URL**: [URL or status]
-
-### Cluster Keywords
-1. **how to monetize a podcast**
-2. **podcast advertising**
-3. **podcast sponsorships**
-4. **make money podcasting**
-5. **podcast revenue streams**
-[Continue]
-
-### Long-Tail Keywords
-[Add 10-15 variations]
-
-### Related Questions
-[Add PAA questions]
-
----
-
-## Cluster 5: Starting a Podcast
-
-### Pillar Keyword
-- **Keyword**: how to start a podcast
-- **Search Volume**: [monthly searches]
-- **Difficulty**: [competition level]
-- **Intent**: Informational
-- **Current Ranking**: [position]
-- **Pillar Content URL**: [URL or status]
-
-### Cluster Keywords
-1. **podcast equipment**
-2. **podcast recording software**
-3. **podcast editing**
-4. **podcast launch checklist**
-5. **podcast setup**
-[Continue]
-
-### Long-Tail Keywords
-[Add variations]
-
-### Related Questions
-[Add PAA questions]
-
----
-
-## Cluster 6: [Additional Cluster]
-
-[Follow same format for:]
-- Podcast SEO
-- Podcast Distribution
-- Podcast Equipment
-- Podcast Editing
-- Podcast Formats
-- Private Podcasting
-- Podcast for Business
-- etc.
+[Repeat the Cluster 1 format for each additional topic cluster.]
 
 ---
 
 ## Seasonal/Trending Keywords
 
 ### Q1 Keywords (Jan-Mar)
-- New year podcast goals
-- Podcast trends 2025
+- [New year topic]
+- [Trend topic for the year]
 - [Add seasonal opportunities]
 
 ### Q2 Keywords (Apr-Jun)
@@ -221,12 +78,12 @@ Each topic cluster should have:
 
 ## Competitor Keyword Gaps
 
-Track keywords where competitors rank but Castos doesn't:
+Track keywords where competitors rank but you don't:
 
 ### Competitor: [Name]
 - **Keyword**: [keyword they rank for]
   - Their Position: [rank]
-  - Castos Position: [rank or "Not ranking"]
+  - Your Position: [rank or "Not ranking"]
   - Opportunity: [High/Medium/Low]
   - Action: [Create content, optimize existing, etc.]
 
@@ -259,7 +116,7 @@ Keywords with high volume, achievable difficulty, strong business value:
 ## Keyword Tracking & Performance
 
 ### Top Performing Keywords
-Keywords where Castos ranks in positions 1-10:
+Keywords where you rank in positions 1-10:
 
 1. **Keyword**: [keyword]
    - Position: [current rank]
@@ -300,35 +157,16 @@ Track multiple pages targeting same/similar keywords:
 
 ## LSI & Semantic Keywords
 
-Common related terms to include across podcasting content:
+Common related terms to include across content in your topic area:
 
-### Podcast Industry Terms
-- RSS feed
-- podcast directory
-- podcast app
-- podcast player
-- episode
-- show notes
-- audio content
-- podcast network
+### [Term Group 1, e.g. Core Concepts]
+- [term]
+- [term]
 [Add more]
 
-### Podcast Creation Terms
-- recording
-- editing
-- post-production
-- audio quality
-- microphone
-- podcast equipment
-[Add more]
-
-### Podcast Growth Terms
-- downloads
-- listeners
-- audience
-- subscribers
-- engagement
-- retention
+### [Term Group 2, e.g. Process Terms]
+- [term]
+- [term]
 [Add more]
 
 ---
