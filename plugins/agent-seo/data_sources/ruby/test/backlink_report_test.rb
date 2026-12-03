@@ -221,4 +221,34 @@ class BacklinkReportTest < Minitest::Test
   def test_requires_domain
     assert_raises(ArgumentError) { AgentSeo::BacklinkReport.new(domain: ' ') }
   end
+
+  def test_parses_non_ascii_utf8_export_without_encoding_error
+    csv = "Domain,Domain rating,Notes\ncafé.example,52,über\n"
+    result = report_for(csv: csv).report
+
+    assert_equal 'ok', result[:sources].first[:status]
+    assert_equal 1, result[:referring_domain_count]
+    assert_equal 'café.example', result[:top_referring_domains].first[:domain]
+  end
+
+  def test_buckets_fractional_dr_near_bucket_edges
+    csv = "Domain,Domain rating,Backlinks\na.com,19.5,1\nb.com,79.9,1\nc.com,100.0,1\n"
+    dist = report_for(csv: csv).report[:dr_distribution]
+
+    assert_equal 1, dist['0-19']
+    assert_equal 1, dist['60-79']
+    assert_equal 1, dist['80-100']
+    assert_equal 0, dist['unknown']
+  end
+
+  def test_redacts_whitespace_padded_api_key
+    original_key = ENV.fetch('AHREFS_API_KEY', nil)
+    ENV['AHREFS_API_KEY'] = "  SECRET123\n"
+    r = AgentSeo::BacklinkReport.new(domain: 'example.com')
+    r.load_api(FakeAhrefs.new(fail_on: :get_domain_rating))
+
+    refute_includes JSON.generate(r.report), 'SECRET123'
+  ensure
+    original_key ? ENV['AHREFS_API_KEY'] = original_key : ENV.delete('AHREFS_API_KEY')
+  end
 end

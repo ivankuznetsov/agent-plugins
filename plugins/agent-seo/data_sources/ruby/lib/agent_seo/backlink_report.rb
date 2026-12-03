@@ -74,8 +74,7 @@ module AgentSeo
     end
 
     def self.decode(text)
-      raw = text.dup
-      raw.force_encoding(Encoding::BINARY) if raw.encoding != Encoding::UTF_8
+      raw = text.dup.force_encoding(Encoding::BINARY)
       if raw.start_with?("\xFF\xFE".b)
         raw = raw.byteslice(2..).force_encoding(Encoding::UTF_16LE).encode(Encoding::UTF_8)
       elsif raw.start_with?("\xFE\xFF".b)
@@ -292,7 +291,7 @@ module AgentSeo
     end
 
     def redact(message)
-      key = ENV.fetch('AHREFS_API_KEY', '').to_s
+      key = ENV.fetch('AHREFS_API_KEY', '').to_s.strip
       key.empty? ? message.to_s : message.to_s.gsub(key, '[redacted]')
     end
 
@@ -404,11 +403,12 @@ module AgentSeo
       dist = DR_BUCKETS.to_h { |lo, hi| ["#{lo}-#{hi}", 0] }
       dist['unknown'] = 0
       domains.each do |d|
-        if d[:dr].nil?
+        if d[:dr].nil? || d[:dr] < 0 || d[:dr] > 100
           dist['unknown'] += 1
           next
         end
-        bucket = DR_BUCKETS.find { |lo, hi| d[:dr] >= lo && d[:dr] <= hi }
+        score = d[:dr].floor
+        bucket = DR_BUCKETS.find { |lo, hi| score >= lo && score <= hi }
         dist[bucket ? "#{bucket[0]}-#{bucket[1]}" : 'unknown'] += 1
       end
       dist
