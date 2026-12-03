@@ -75,17 +75,46 @@ export AHREFS_API_KEY="your-api-key"
 
 Ahrefs requires an account with API access and may impose plan or usage limits.
 
-### Ahrefs connector (MCP) instead of an API key
+### Ahrefs connector (MCP) instead of an API key (opt-in)
 
-If your host agent already has an Ahrefs connector (MCP server) connected, the
-`backlinks` mode can use its tools instead of `AHREFS_API_KEY`: domain rating,
-backlink stats, referring domains, and organic competitors. The connector is an
-alternative to the key, not an addition, and its own sign-in holds the
-credential, so nothing goes in a file. Use it through the host agent only (do
-not script the MCP endpoint). The agent saves the rows it gets to a CSV in your
-working directory and runs `seo-backlinks --csv` on that file, so the report is
-built the same way as from an export. See Ahrefs' MCP docs for plan
-requirements.
+Ahrefs provides an official remote **OAuth 2.0 MCP server** (Streamable HTTP) at
+`https://api.ahrefs.com/mcp/mcp` on **Lite** and higher plans — unlike direct
+REST API v3 (`AHREFS_API_KEY`), which requires an Enterprise plan. Leave it
+opt-in in your host's user MCP configuration rather than bundling it in the
+plugin so users without Ahrefs are not prompted to sign in.
+
+- **Antigravity** (`~/.gemini/config/mcp_config.json`):
+
+  ```json
+  {
+    "mcpServers": {
+      "ahrefs": {
+        "url": "https://api.ahrefs.com/mcp/mcp"
+      }
+    }
+  }
+  ```
+
+- **Claude Code**:
+
+  ```bash
+  claude mcp add ahrefs --transport http https://api.ahrefs.com/mcp/mcp
+  ```
+
+- **Codex, Hermes, and other MCP hosts**: register the same Streamable HTTP URL
+  (`https://api.ahrefs.com/mcp/mcp`).
+
+On first connect, your browser opens Ahrefs' OAuth consent screen and mints an
+MCP-scoped key (separate from REST API v3 keys; not interchangeable with
+`AHREFS_API_KEY`). Calls draw from your monthly API unit quota.
+
+When the connector is active, `backlinks` can use its tools instead of
+`AHREFS_API_KEY` (domain rating, backlink stats, referring domains, and organic
+competitors). The connector is an alternative to the key, not an addition, and
+its OAuth sign-in holds the credential so nothing goes in a file. Use it through
+the host agent only (do not script the MCP endpoint). The agent saves the rows
+it gets to a CSV in your working directory and runs `seo-backlinks --csv` on
+that file so the report is built the same way as from an export.
 
 ### What each mode uses Ahrefs for
 
