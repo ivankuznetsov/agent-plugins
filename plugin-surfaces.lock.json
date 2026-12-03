@@ -240,12 +240,12 @@
       "version": "2.1.0",
       "canonical": {
         "skills/agent-seo/SKILL.md": {
-          "sha256": "30a1174301d35a77b4f7f3b7cbea5e1e405fc77355e38d856420abe194f1d9bb",
-          "semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
+          "sha256": "d661e58d9868ecf4794ed6e0f3cd0463485b272d5fa9a744cef0934f04f9e82b",
+          "semantic_sha256": "8ebf39d741f75ecff2c8e9caecb943de3a146d8bff5c913ff3f7c8c496a5b0bf",
           "sections": {
             "1:agent seo": "43ce020ef1a29191cba319bb82d6a637eee257dc9788440e0d956788ef2cd24f",
             "2:invocation": "80b6e9c4f232b8d103c5a946594cb6b9c18806b25c26ed9f7a66dc665409e878",
-            "2:shared ground rules": "aa3bbe63a6d3991f6022b1f051645455c378949bdf4e539389f80246cde8f00b",
+            "2:shared ground rules": "5b6784de489e009d457a2887d99c4a23aff534e7b93764bb0365c19486b4fc3e",
             "2:workflow map": "ab39ebcd44ebf9ea3e0cac8d8c0bb7f0d5d90b4161aa8800bcc3e91df5bab262",
             "2:research workflow": "a3cbeed49161688a43fe4d1df6d3fb049b048679062f30b9dd343297b2561689",
             "2:writing workflow": "1487553faaa4c62b00eb60ded3aa227722d4189d85e989f043e5da37b24b97d8",
@@ -265,7 +265,7 @@
             "2:ai markers workflow": "e380a0d3d9861e152b15e767d403a062bd72ee2f28a39c598aa802e8915d9c9f",
             "2:teach workflow": "b2663bcc41a66c04251e9cc518099cf16e62c92fcf50e40afb68d0ca30322c07",
             "2:design workflow": "3b85a3531dc26f3cab6281b04fb48c1f9667e8a3b3eca1779e60d040b03dc9f5",
-            "2:detect workflow": "0d8f2e6d0639eca20b50cee958d154132411882ef146a0bd1e10fd3040f52e7b",
+            "2:detect workflow": "1240a6c0e4cf12ff8b25d9cedb20edecd5007fa762a7f9d1b38628d728c7b1d2",
             "2:ruby analysis tools": "de60fb87015e74c4876ebb6a9735835ad0f291df862c45f7c7a4dc4b3d3c98ab",
             "2:quality targets": "8327f4dfa2913f979805fa5c68cd4cb5516ad03a2eb324d2e5a30ee3ffe437b8"
           }
@@ -274,7 +274,7 @@
       "resources": {
         "agents": {
           "exists": true,
-          "sha256": "af5eea57e5d80479964082adb2d3d40b4967b6d4967997599f847fbd2085a6c2",
+          "sha256": "cac1db97e8c188f7824a3eccbe86b831178582b1fe543255b56e250f4f88e421",
           "files": [
             "agents/agent-readiness.md",
             "agents/ai-markers.md",
@@ -402,14 +402,14 @@
         },
         "data-sources-setup.md": {
           "exists": true,
-          "sha256": "b1fe0eecc387dda257c7747c32002410ca897552c3c26614214befce9fc88da6"
+          "sha256": "dc4428a8490b9f31ca17779babfa42df0a59209eb11f90cf99f87f07780f92b9"
         }
       },
       "adapters": {
         "pi/skills/agent-seo/SKILL.md": {
           "sha256": "e88346d2c39f2932bc855aea39dd6dd09ad3933337aec8c60b1058d051c02c9d",
           "canonical": "skills/agent-seo/SKILL.md",
-          "canonical_semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
+          "canonical_semantic_sha256": "8ebf39d741f75ecff2c8e9caecb943de3a146d8bff5c913ff3f7c8c496a5b0bf",
           "overlays": [
             "frontmatter",
             "invocation",
@@ -419,7 +419,7 @@
         "openclaw/skills/agent-seo/SKILL.md": {
           "sha256": "4632ae01d8f942dd83b92b74a2fcdf4843745518b8b83f2d64dc98c0eb5201e0",
           "canonical": "skills/agent-seo/SKILL.md",
-          "canonical_semantic_sha256": "4a59e84293d9dd217be7c5200d31a860c746f0483c455a34dfec14bb1135bdfd",
+          "canonical_semantic_sha256": "8ebf39d741f75ecff2c8e9caecb943de3a146d8bff5c913ff3f7c8c496a5b0bf",
           "overlays": [
             "frontmatter",
             "invocation",

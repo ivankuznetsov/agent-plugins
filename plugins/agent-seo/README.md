@@ -190,10 +190,13 @@ labelled in the report.
 detector is configured. Scores are **indicative, not proof**. Never put keys in
 files; use a secret manager or a protected shell session.
 
-- **Pangram** (primary): set `PANGRAM_API_KEY`. The CLI POSTs the text to
-  `https://text.external-api.pangram.com/task` with `model: pangram-4` and an
-  `x-api-key` header, then polls `GET /task/{id}` until `STAGE_SUCCESS`. It
-  reports `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, and
+- **Pangram OAuth MCP (opt-in, no local API key)**: connect your host to
+  `https://www.pangram.com/mcp` via OAuth (`check_for_ai`). Your key stays
+  server-side; see [`data-sources-setup.md`](data-sources-setup.md).
+- **Pangram REST API (CLI fallback)**: set `PANGRAM_API_KEY`. The CLI POSTs the
+  text to `https://text.external-api.pangram.com/task` with `model: pangram-4`
+  and an `x-api-key` header, then polls `GET /task/{id}` until `STAGE_SUCCESS`.
+  It reports `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, and
   `fraction_human`. Your text is sent to Pangram.
 - **Local command hook**: set `SEO_DETECT_COMMAND` to a command that reads text
   on stdin and prints JSON with `fraction_ai` (or `score`) between 0 and 1.

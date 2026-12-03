@@ -29,7 +29,7 @@ Canonical mode selectors: `research`, `write`, `humanize`, `fact-check`, `optimi
 - Default to new project-local artifacts. Never overwrite or edit an existing file unless the user explicitly asks to modify that exact path; otherwise return a preview or save a new file under `rewrites/`.
 - Query configured analytics or SEO providers only after the user explicitly selects `data` or `performance-review` (or selects sources in `quick-wins`/`backlinks`). Name configured sources and requested scope before the first external call; never expose credentials or unrelated records.
 - Use Ahrefs (API key or connector) only when the user selects `backlinks`, `quick-wins` with Ahrefs, or `data`, and names the domain. Outreach is drafts only: never send, post, or submit it. Never write API keys or tokens into files.
-- Send text to an AI-text detector only when the user selects `detect` or the `humanize` score loop and a detector is configured. Name the detector before the first send. Without `PANGRAM_API_KEY` or `SEO_DETECT_COMMAND`, call nothing and report "no detector configured". Never write detector keys into files or reports.
+- Send text to an AI-text detector only when the user selects `detect` or the `humanize` score loop and a detector is configured (an opt-in Pangram MCP connector, `PANGRAM_API_KEY`, or `SEO_DETECT_COMMAND`). Name the detector before the first send. With none configured, call nothing and report "no detector configured". Never write detector keys into files or reports.
 - Ruby tools are optional. If Ruby, Bundler, or credentials are missing, continue with prompt-driven workflows and give setup guidance instead of failing.
 - Resolve bundled `agents/`, `context/`, `data_sources/`, `hooks/`, and `scripts/` relative to the installed plugin root. Artifacts belong in the invocation working directory. Never depend on another checkout or developer-specific absolute paths.
 - Call only the Ruby executables under `data_sources/ruby/bin/` and configured Ruby integrations. No Python modules ship; ignore older prose naming `data_sources/modules` and continue with Ruby or clearly labeled partial data.
@@ -177,8 +177,8 @@ Read-only UI/layout audit. Dispatch `design` (`agents/design.md`) on URL, screen
 ## Detect Workflow
 
 Optional AI-text detector scoring (indicative, not proof).
-1. If `PANGRAM_API_KEY` is set, use Pangram (`pangram-4`, async task poll to `STAGE_SUCCESS`); else if `SEO_DETECT_COMMAND` is set, run the local command (stdin -> JSON with `fraction_ai` or `score`); else report "no detector configured" and stop without calling anything.
-2. Name the detector, then run `seo-detect --file PATH` (or stdin). Report `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, `fraction_human` (or local score).
+1. Check available detector in order: (a) an opt-in **Pangram connector (MCP)** (`https://www.pangram.com/mcp`, OAuth — no local API key needed; call `check_for_ai`), else (b) `PANGRAM_API_KEY` via `seo-detect` (`pangram-4`, async task poll to `STAGE_SUCCESS`), else (c) `SEO_DETECT_COMMAND` via `seo-detect` (local command, stdin -> JSON with `fraction_ai` or `score`), else report "no detector configured" and stop without calling anything.
+2. Name the detector, then score the file or text (`check_for_ai` on the Pangram MCP connector, or `seo-detect --file PATH`). Report `prediction_short`, `fraction_ai`, `fraction_ai_assisted`, `fraction_human` (or local score).
 3. State limits (English-biased, weak vs paraphrase, Fast-DetectGPT high default FPR); never claim authorship from a score; never write keys into files or reports.
 
 ## Ruby Analysis Tools

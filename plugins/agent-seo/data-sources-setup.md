@@ -145,12 +145,47 @@ credentials or failing the whole workflow.
 
 ## AI-text detectors (optional)
 
-Used by `seo-detect` and the `humanize` score loop. Scores are indicative, not
-proof. Nothing is called unless one of these is configured, and a missing
-configuration is reported as `no detector configured`, not an error.
+Used by `detect` (`seo-detect` or an opt-in Pangram MCP connector) and the
+`humanize` score loop. Scores are indicative, not proof. Nothing is called
+unless one of these is configured, and a missing configuration is reported as
+`no detector configured`, not an error.
+
+### Pangram remote OAuth MCP (opt-in, no API key needed)
+
+Pangram provides an official hosted **OAuth 2.0 MCP server** (Streamable HTTP)
+at `https://www.pangram.com/mcp` exposing `check_for_ai`,
+`check_for_similarity`, and `list_models`. Your API key stays server-side and
+usage draws from your Pangram account balance. Keep it opt-in in your host's
+user MCP config rather than bundling it in the plugin:
+
+- **Antigravity** (`~/.gemini/config/mcp_config.json`):
+
+  ```json
+  {
+    "mcpServers": {
+      "pangram": {
+        "url": "https://www.pangram.com/mcp"
+      }
+    }
+  }
+  ```
+
+- **Claude Code**:
+
+  ```bash
+  claude mcp add pangram --transport http https://www.pangram.com/mcp
+  ```
+
+- **Codex, Cursor, Hermes, and other MCP hosts**: register the same Streamable
+  HTTP URL (`https://www.pangram.com/mcp`).
+
+### CLI / headless fallback (`seo-detect`)
+
+When no MCP connector is configured, `seo-detect` supports `PANGRAM_API_KEY` or
+a local command hook:
 
 ```bash
-# Pangram (sends the text to Pangram; model pangram-4)
+# Pangram REST API (sends the text to Pangram; model pangram-4)
 export PANGRAM_API_KEY="..."   # set from your secret manager, not from a file
 
 # Or a local command that reads text on stdin and prints {"fraction_ai": 0.0-1.0}

@@ -129,11 +129,12 @@ secret manager, never in files.
 
 ## Optional detector scoring
 
-Set `PANGRAM_API_KEY` (Pangram) or `SEO_DETECT_COMMAND` (a local detector
-command) in your session, not in a file. Then `/seo:detect drafts/topic.md` or
-`humanize` can report before and after scores. With neither set, Agent SEO
-calls nothing and says "no detector configured". Scores are indicative, not
-proof.
+Connect Pangram's opt-in remote OAuth MCP server (`https://www.pangram.com/mcp`,
+no local API key needed — see `data-sources-setup.md`), or set `PANGRAM_API_KEY`
+or `SEO_DETECT_COMMAND` (a local detector command) in your session, not in a
+file. Then `/seo:detect drafts/topic.md` or `humanize` can report before and
+after scores. With none configured, Agent SEO calls nothing and says "no
+detector configured". Scores are indicative, not proof.
 
 ## More Detail
 
