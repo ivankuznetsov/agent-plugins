@@ -190,6 +190,12 @@ labelled in the report.
 detector is configured. Scores are **indicative, not proof**. Never put keys in
 files; use a secret manager or a protected shell session.
 
+- **StealthGPT OAuth MCP (optional humanizer pass)**: connect your host to
+  `https://www.stealthgpt.ai/api/mcp/mcp` via OAuth (`humanize_text`,
+  `get_run_status`). In `humanize`, chunk prose-only blocks (~300–1,000 words),
+  cache `runId`s locally, splice output verbatim without LLM polishing, apply
+  surgical single-token fact-check fixes only, and optionally verify with
+  `seo-humanize-guard` and Pangram. See [`data-sources-setup.md`](data-sources-setup.md).
 - **Pangram OAuth MCP (opt-in, no local API key)**: connect your host to
   `https://www.pangram.com/mcp` via OAuth (`check_for_ai`). Your key stays
   server-side; see [`data-sources-setup.md`](data-sources-setup.md).
@@ -227,6 +233,7 @@ seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
 seo-detect --file article.md --json
+seo-humanize-guard --original orig.md --raw stealthgpt.md --final final.md --json
 seo-backlinks --domain example.com --csv backlinks.csv --json
 seo-quick-wins --gsc --days 30 --json
 ```

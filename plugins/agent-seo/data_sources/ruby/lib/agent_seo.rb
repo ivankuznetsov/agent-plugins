@@ -23,6 +23,7 @@ module AgentSeo
   autoload :AiMarkerBenchmark, 'agent_seo/ai_marker_benchmark'
   autoload :AiDetector, 'agent_seo/ai_detector'
   autoload :HumanizeScoreLoop, 'agent_seo/humanize_score_loop'
+  autoload :HumanizeGuard, 'agent_seo/humanize_guard'
   autoload :BacklinkReport, 'agent_seo/backlink_report'
 
   class Error < StandardError; end

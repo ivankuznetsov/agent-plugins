@@ -158,6 +158,12 @@ at `https://www.pangram.com/mcp` exposing `check_for_ai`,
 usage draws from your Pangram account balance. Keep it opt-in in your host's
 user MCP config rather than bundling it in the plugin:
 
+- **Antigravity CLI**:
+
+  ```bash
+  agy mcp add pangram -- npx -y mcp-remote https://www.pangram.com/mcp
+  ```
+
 - **Antigravity** (`~/.gemini/config/mcp_config.json`):
 
   ```json
@@ -178,6 +184,52 @@ user MCP config rather than bundling it in the plugin:
 
 - **Codex, Cursor, Hermes, and other MCP hosts**: register the same Streamable
   HTTP URL (`https://www.pangram.com/mcp`).
+
+## StealthGPT humanizer (optional)
+
+Used by the optional StealthGPT pass in `humanize` (`agents/humanize.md`) ahead
+of surgical fact-checking and optional Pangram verification. Nothing is called
+unless the StealthGPT MCP connector is registered and selected.
+
+### StealthGPT remote OAuth MCP (opt-in, no API key needed)
+
+StealthGPT provides an official remote **OAuth MCP server** at
+`https://www.stealthgpt.ai/api/mcp/mcp` exposing `humanize_text` and
+`get_run_status`. Usage draws from your StealthGPT account credits. Keep it
+opt-in in your host's user MCP config rather than bundling it in the plugin so
+users without StealthGPT are not prompted to sign in:
+
+- **Antigravity CLI**:
+
+  ```bash
+  agy mcp add stealthgpt -- npx -y mcp-remote https://www.stealthgpt.ai/api/mcp/mcp
+  ```
+
+- **Antigravity** (`~/.gemini/config/mcp_config.json`):
+
+  ```json
+  {
+    "mcpServers": {
+      "stealthgpt": {
+        "url": "https://www.stealthgpt.ai/api/mcp/mcp"
+      }
+    }
+  }
+  ```
+
+- **Claude Code**:
+
+  ```bash
+  claude mcp add stealthgpt --transport http https://www.stealthgpt.ai/api/mcp/mcp
+  ```
+
+- **Codex, Cursor, Hermes, and other MCP hosts**: register the same MCP URL
+  (`https://www.stealthgpt.ai/api/mcp/mcp`).
+
+Credit discipline: send prose-only section chunks (~300–1,000 words) after
+stripping tables, code blocks, and short UI labels, and cache `runId`s locally
+so completed runs are never re-paid. Do not let an LLM polish the returned
+prose; apply surgical single-token fact-check fixes only.
 
 ### CLI / headless fallback (`seo-detect`)
 

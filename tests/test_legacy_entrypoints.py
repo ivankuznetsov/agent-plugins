@@ -106,6 +106,25 @@ class LegacyEntrypointTests(unittest.TestCase):
         env_example = (plugin_root / ".env.example").read_text()
         self.assertIn("# PANGRAM_API_KEY=your_pangram_key_here", env_example)
 
+    def test_seo_stealthgpt_pass_and_humanize_guard_contract(self):
+        plugin_root = REPO_ROOT / "plugins/agent-seo"
+        skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text()
+        humanize = (plugin_root / "agents/humanize.md").read_text()
+        setup = (plugin_root / "data-sources-setup.md").read_text()
+        guard_cli = (plugin_root / "data_sources/ruby/bin/seo-humanize-guard").read_text()
+        guard_wrapper = plugin_root / "scripts/humanize-guard.sh"
+
+        for body in (skill, humanize):
+            self.assertIn("stealthgpt:humanize_text", body)
+            self.assertIn("stealthgpt:get_run_status", body)
+            self.assertIn("howLikelyToBeDetected >= 80", body)
+            self.assertIn("seo-humanize-guard", body)
+        self.assertIn("https://www.stealthgpt.ai/api/mcp/mcp", setup)
+        self.assertIn("agy mcp add stealthgpt", setup)
+        self.assertIn("agy mcp add pangram", setup)
+        self.assertIn("File.realpath", guard_cli)
+        self.assertTrue(guard_wrapper.is_file())
+
     def test_seo_backlinks_and_quick_wins_integration_is_selected_draft_only_and_keyless(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"
         skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text()
