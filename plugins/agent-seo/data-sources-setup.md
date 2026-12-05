@@ -83,13 +83,20 @@ REST API v3 (`AHREFS_API_KEY`), which requires an Enterprise plan. Leave it
 opt-in in your host's user MCP configuration rather than bundling it in the
 plugin so users without Ahrefs are not prompted to sign in.
 
-- **Antigravity** (`~/.gemini/config/mcp_config.json`):
+- **Antigravity CLI** (registers via `mcp-remote` in `~/.gemini/config/mcp_config.json`):
+
+  ```bash
+  agy mcp add ahrefs -- npx -y mcp-remote https://api.ahrefs.com/mcp/mcp
+  ```
+
+- **Antigravity manual `mcp_config.json`** (`~/.gemini/config/mcp_config.json`):
 
   ```json
   {
     "mcpServers": {
       "ahrefs": {
-        "url": "https://api.ahrefs.com/mcp/mcp"
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://api.ahrefs.com/mcp/mcp"]
       }
     }
   }
@@ -158,13 +165,20 @@ at `https://www.pangram.com/mcp` exposing `check_for_ai`,
 usage draws from your Pangram account balance. Keep it opt-in in your host's
 user MCP config rather than bundling it in the plugin:
 
-- **Antigravity** (`~/.gemini/config/mcp_config.json`):
+- **Antigravity CLI** (registers via `mcp-remote` in `~/.gemini/config/mcp_config.json`):
+
+  ```bash
+  agy mcp add pangram -- npx -y mcp-remote https://www.pangram.com/mcp
+  ```
+
+- **Antigravity manual `mcp_config.json`** (`~/.gemini/config/mcp_config.json`):
 
   ```json
   {
     "mcpServers": {
       "pangram": {
-        "url": "https://www.pangram.com/mcp"
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://www.pangram.com/mcp"]
       }
     }
   }
@@ -202,3 +216,56 @@ Open-source options for the local hook and their limits:
 
 For all detectors: do not treat a score as evidence of authorship, and do not
 use one to accuse a writer. Use it as a hint to review the text.
+
+## StealthGPT humanizer (optional)
+
+Used by the opt-in StealthGPT pass (Path B) in `humanize` (`agents/humanize.md`)
+ahead of surgical fact-checking and an optional single Pangram verification
+check. Standard editorial revision (Path A) remains the default; StealthGPT is
+never called in `detect` and runs in `humanize` only when connected and
+explicitly requested or confirmed before the first paid chunk.
+
+### StealthGPT remote OAuth MCP (opt-in, no API key needed)
+
+StealthGPT provides an official remote **OAuth MCP server** at
+`https://www.stealthgpt.ai/api/mcp/mcp` (Agent SEO uses `humanize_text` and
+`get_run_status`). Usage draws from your StealthGPT account credits. Keep it
+opt-in in your host's user MCP config rather than bundling it in the plugin so
+users without StealthGPT are not prompted to sign in:
+
+- **Antigravity CLI** (registers via `mcp-remote` in `~/.gemini/config/mcp_config.json`):
+
+  ```bash
+  agy mcp add stealthgpt -- npx -y mcp-remote https://www.stealthgpt.ai/api/mcp/mcp
+  ```
+
+- **Antigravity manual `mcp_config.json`** (`~/.gemini/config/mcp_config.json`):
+
+  ```json
+  {
+    "mcpServers": {
+      "stealthgpt": {
+        "command": "npx",
+        "args": ["-y", "mcp-remote", "https://www.stealthgpt.ai/api/mcp/mcp"]
+      }
+    }
+  }
+  ```
+
+- **Claude Code**:
+
+  ```bash
+  claude mcp add stealthgpt --transport http https://www.stealthgpt.ai/api/mcp/mcp
+  ```
+
+- **Codex, Cursor, Hermes, and other MCP hosts**: register the same Streamable
+  HTTP URL (`https://www.stealthgpt.ai/api/mcp/mcp`).
+
+Credit discipline and cache hygiene: send prose-only section chunks
+(~300–1,000 words) after stripping tables, code blocks, frontmatter, and short
+UI labels, and cache both `runId`s and raw prose under workspace-local
+`tmp/stealthgpt-cache/` (gitignored; inside `Dir.pwd` so `seo-humanize-guard --raw`
+can read it) so completed runs are never re-paid. Cap retries at 1 retry per
+chunk if `howLikelyToBeDetected < 80`, splice verbatim without LLM polishing,
+apply surgical single-token fact-check fixes only, and skip the 3-round
+editorial detector score loop.

@@ -18,3 +18,6 @@ __pycache__/
 
 # Private eval sample data — never commit
 plugins/agent-reviewer/eval/samples/
+
+# Local StealthGPT runId/raw prose cache (workspace-local, never commit)
+tmp/stealthgpt-cache/

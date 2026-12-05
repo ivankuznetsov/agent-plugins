@@ -184,9 +184,21 @@ keywords, through `seo-quick-wins --gsc [--ahrefs]` when you select those
 sources and name the scope. Otherwise it uses exports. Missing sources are
 labelled in the report.
 
+## Optional StealthGPT humanizer pass
+
+`humanize` defaults to standard editorial revision. When the opt-in
+**StealthGPT OAuth MCP** server (`https://www.stealthgpt.ai/api/mcp/mcp`, using
+`humanize_text` and `get_run_status`) is connected and explicitly requested or
+confirmed, `humanize` runs a mutually exclusive StealthGPT pass: prose-only
+chunking (~300–1,000 words), local `runId` + raw prose caching under
+`tmp/stealthgpt-cache/`, verbatim splicing without LLM polishing, surgical
+single-token fact-checking verified with `seo-humanize-guard`, and an optional
+single Pangram check (skipping the 3-round editorial detector score loop). See
+[`data-sources-setup.md`](data-sources-setup.md).
+
 ## Optional AI-text detector scoring
 
-`seo-detect` and the `humanize` score loop are optional and off unless a
+`seo-detect` and the editorial `humanize` score loop are optional and off unless a
 detector is configured. Scores are **indicative, not proof**. Never put keys in
 files; use a secret manager or a protected shell session.
 
@@ -210,9 +222,11 @@ and can misjudge human text. Fast-DetectGPT has a high false-positive rate at
 its default threshold; the OpenAI RoBERTa detector is older and was trained on
 GPT-2 output. Treat all scores as a hint to review, not a verdict.
 
-`humanize` runs up to 3 revision rounds only when a detector is configured. It
-reports the score before and after, stops early when the score stops improving,
-and rejects any round that changes numbers, URLs, or quotations.
+In editorial revision mode (Path A), `humanize` runs up to 3 revision rounds
+only when a detector is configured. It reports the score before and after, stops
+early when the score stops improving, and rejects any round that changes
+numbers, URLs, or quotations. When the StealthGPT pass (Path B) runs, this
+3-round loop is skipped in favor of a single verification check.
 
 ## Optional Ruby Analysis Tools
 
@@ -227,6 +241,7 @@ seo-scrub --file article.md --stats
 seo-markers --file article.md --json
 seo-markers-benchmark --json
 seo-detect --file article.md --json
+seo-humanize-guard --original orig.md --raw stealthgpt.md --final final.md --json
 seo-backlinks --domain example.com --csv backlinks.csv --json
 seo-quick-wins --gsc --days 30 --json
 ```
@@ -292,7 +307,9 @@ agent-seo/
 ├── commands/
 ├── agents/
 ├── hooks/hooks.json
-├── scripts/ensure-deps.sh
+├── scripts/
+│   ├── ensure-deps.sh
+│   └── humanize-guard.sh
 ├── data_sources/ruby/
 ├── context/
 ├── drafts/
