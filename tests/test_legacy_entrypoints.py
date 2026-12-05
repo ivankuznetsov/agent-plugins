@@ -111,6 +111,7 @@ class LegacyEntrypointTests(unittest.TestCase):
         skill = (plugin_root / "skills/agent-seo/SKILL.md").read_text()
         humanize = (plugin_root / "agents/humanize.md").read_text()
         setup = (plugin_root / "data-sources-setup.md").read_text()
+        clawhub_ignore = (plugin_root / ".clawhubignore").read_text().splitlines()
         guard_cli = (plugin_root / "data_sources/ruby/bin/seo-humanize-guard").read_text()
         guard_wrapper = plugin_root / "scripts/humanize-guard.sh"
 
@@ -118,12 +119,20 @@ class LegacyEntrypointTests(unittest.TestCase):
             self.assertIn("stealthgpt:humanize_text", body)
             self.assertIn("stealthgpt:get_run_status", body)
             self.assertIn("howLikelyToBeDetected >= 80", body)
+            self.assertIn("at most once", body)
+            self.assertIn("mutually exclusive", body)
+            self.assertIn("tmp/stealthgpt-cache/", body)
             self.assertIn("seo-humanize-guard", body)
         self.assertIn("https://www.stealthgpt.ai/api/mcp/mcp", setup)
+        self.assertIn("agy mcp add ahrefs", setup)
         self.assertIn("agy mcp add stealthgpt", setup)
         self.assertIn("agy mcp add pangram", setup)
+        self.assertLess(setup.index("### CLI / headless fallback (`seo-detect`)"), setup.index("## StealthGPT humanizer (optional)"))
+        self.assertIn("tmp/", clawhub_ignore)
         self.assertIn("File.realpath", guard_cli)
+        self.assertIn("valid_encoding?", guard_cli)
         self.assertTrue(guard_wrapper.is_file())
+        self.assertNotIn("CLAUDE_PLUGIN_ROOT", guard_wrapper.read_text())
 
     def test_seo_backlinks_and_quick_wins_integration_is_selected_draft_only_and_keyless(self):
         plugin_root = REPO_ROOT / "plugins/agent-seo"

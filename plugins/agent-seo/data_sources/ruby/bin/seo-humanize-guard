@@ -18,13 +18,18 @@ parser = OptionParser.new do |opts|
   opts.separator 'Verify a finalized humanized file against original numbers/URLs/quotes'
   opts.separator 'and raw StealthGPT output token overlap. Read-only.'
   opts.separator ''
+  opts.separator 'Exit codes:'
+  opts.separator '  0  Clean report (or warnings reported without --strict)'
+  opts.separator '  1  Guard warnings reported with --strict, or file/encoding error'
+  opts.separator '  2  Invalid CLI arguments'
+  opts.separator ''
   opts.separator 'Options:'
 
   opts.on('--original FILE', 'Original pre-humanize Markdown or text file (required)') { |f| options[:original] = f }
   opts.on('--final FILE', 'Final post-fact-check Markdown or text file (required)') { |f| options[:final] = f }
   opts.on('--raw FILE', 'Raw StealthGPT output file to measure phrasing retention') { |f| options[:raw] = f }
   opts.on('--max-rewrite-ratio FLOAT', Float, 'Warn if rewritten fraction exceeds this ratio (default: 0.20)') do |r|
-    unless r >= 0.0 && r <= 1.0
+    unless r.finite? && r >= 0.0 && r <= 1.0
       warn 'Error: --max-rewrite-ratio must be between 0.0 and 1.0'
       exit 2
     end
@@ -45,6 +50,11 @@ rescue OptionParser::ParseError => e
   exit 2
 end
 
+unless ARGV.empty?
+  warn "Error: unexpected positional arguments: #{ARGV.join(' ')}"
+  exit 2
+end
+
 unless options[:original] && options[:final]
   warn 'Error: --original and --final are required.'
   exit 2
@@ -57,11 +67,15 @@ def read_confined(path)
 
   root = File.realpath(Dir.pwd)
   real = File.realpath(path)
-  unless real == root || real.start_with?(root + File::SEPARATOR)
+  prefix = root.end_with?(File::SEPARATOR) ? root : root + File::SEPARATOR
+  unless real == root || real.start_with?(prefix)
     raise ArgumentError, "path is outside the working directory: #{path}"
   end
 
-  File.read(path, encoding: 'UTF-8')
+  content = File.read(real, encoding: 'UTF-8')
+  raise Encoding::InvalidByteSequenceError, "invalid UTF-8 in #{path}" unless content.valid_encoding?
+
+  content
 end
 
 begin
