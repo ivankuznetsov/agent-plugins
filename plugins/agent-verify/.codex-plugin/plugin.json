@@ -1,0 +1,44 @@
+{
+  "name": "agent-verify",
+  "version": "0.1.0",
+  "description": "Standalone, harness-universal runtime verification plugin. Bootstrap a project-owned .verify/ (or .hive/verify/) harness, prove changes against the running app with read-back state checks and surviving evidence, and audit verification docs without hiding product regressions. Inspired by Lauren Tan (poteto) and cursor/plugins/pstack.",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "email": "github@ivankuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+  "repository": "https://github.com/ivankuznetsov/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "agent-verify",
+    "codex-plugin",
+    "claude-code",
+    "antigravity",
+    "pi",
+    "openclaw",
+    "verification",
+    "runtime-proof",
+    "pstack"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Verify",
+    "shortDescription": "Bootstrap, run, and maintain project-owned live verification with read-back proof.",
+    "longDescription": "Agent Verify is a standalone, harness-universal runtime verification workflow for Claude Code, Codex, Antigravity, Pi, OpenClaw, OpenCode, and other SKILL.md hosts. It bootstraps a project-owned .verify/ runner and cold-agent driving guide (and transparently interoperates with Hive's .hive/verify/ v1 contract without requiring Hive), proves changes against the running app using read-back persistence checks and surviving evidence outside disposable data directories, enforces fail-closed and anti-sabotage rules, and audits verification docs against live behavior without masking product regressions. Inspired by Lauren Tan (poteto) and cursor/plugins/pstack, rebuilt independently as an open multi-harness skill package.",
+    "developerName": "Ivan Kuznetsov",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/ivankuznetsov/agent-plugins",
+    "defaultPrompt": [
+      "Use Agent Verify to bootstrap a project-owned .verify/ verification harness for this repository.",
+      "Use Agent Verify to verify my current changes against the running app with read-back proof.",
+      "Use Agent Verify to audit our verification docs and adapter against live behavior."
+    ],
+    "screenshots": []
+  }
+}

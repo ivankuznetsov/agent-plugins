@@ -1,6 +1,6 @@
 # Architecture
 
-`agent-plugins` distributes five independently versioned plugin directories.
+`agent-plugins` distributes six independently versioned plugin directories.
 The two root catalogs—`.claude-plugin/marketplace.json` and
 `.agents/plugins/marketplace.json`—plus the top-level directories under
 `plugins/` define the shipped inventory. `plugin-surfaces.json` must reconcile

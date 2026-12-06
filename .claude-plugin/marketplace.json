@@ -158,6 +158,39 @@
         "pull-request",
         "team-of-rivals"
       ]
+    },
+    {
+      "name": "agent-verify",
+      "source": "./plugins/agent-verify",
+      "description": "Standalone, harness-universal runtime verification plugin. Bootstrap a project-owned .verify/ (or .hive/verify/) harness, prove changes against the running app with read-back persistence checks and surviving evidence, and audit verification docs without hiding product regressions. Inspired by Lauren Tan (poteto) and cursor/plugins/pstack.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ivankuznetsov",
+        "url": "https://github.com/ivankuznetsov"
+      },
+      "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+      "repository": "https://github.com/ivankuznetsov/agent-plugins",
+      "license": "MIT",
+      "keywords": [
+        "agent-verify",
+        "claude-code",
+        "codex",
+        "antigravity",
+        "pi",
+        "openclaw",
+        "verification",
+        "runtime-proof",
+        "qa",
+        "pstack"
+      ],
+      "category": "workflow",
+      "tags": [
+        "verification",
+        "runtime-proof",
+        "qa",
+        "testing",
+        "pstack"
+      ]
     }
   ]
 }

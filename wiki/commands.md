@@ -7,6 +7,9 @@ Claude Code retains its established slash commands:
 - Agent SEO: `/seo:analyze-existing`, `/seo:data`, `/seo:fact-check`,
   `/seo:humanize`, `/seo:optimize`, `/seo:performance-review`, `/seo:research`,
   `/seo:rewrite`, `/seo:scrub`, and `/seo:write`.
+- Agent Verify: `agent-verify` (skill-first entrypoint with `init`, `verify`,
+  `audit`, and `doctor` modes across Claude Code, Codex, Antigravity, Pi,
+  OpenClaw, OpenCode, Hermes, and generic `SKILL.md` hosts).
 - Agent Writing: `/write:editor-ru`, `/write:editor`, `/write:full`,
   `/write:journalist`, `/write:writer-ivan`, `/write:writer-ru`, and
   `/write:writer`.
@@ -21,8 +24,8 @@ local files. It may add one image to a comment only when the image reply and
 exact file are explicitly requested or approved.
 
 Codex uses the installed plugin skill names. Pi and OpenClaw use
-`agent-reviewer`, `agent-seo`, `agent-writing`, `screenote`, `snapshot`, and
-`feedback`. LLM Wiki retains its collision-safe Pi names on both generated
+`agent-reviewer`, `agent-seo`, `agent-verify`, `agent-writing`, `screenote`,
+`snapshot`, and `feedback`. LLM Wiki retains its collision-safe Pi names on both generated
 hosts: `wiki-bootstrap`, `wiki-upgrade`, `wiki-research`, `wiki-plan`, and
 `wiki-status`.
 

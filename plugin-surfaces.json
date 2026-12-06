@@ -146,6 +146,40 @@
       }
     },
     {
+      "name": "agent-verify",
+      "path": "plugins/agent-verify",
+      "version": "0.1.0",
+      "stability": "stable",
+      "metadata": {
+        "display_name": "Agent Verify",
+        "description": "Bootstrap, run, and maintain project-owned live verification with read-back proof across any coding agent harness.",
+        "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+        "repository": "https://github.com/ivankuznetsov/agent-plugins",
+        "license": "MIT",
+        "category": "Coding",
+        "npm_keywords": ["agent-verify", "agent-skills", "verification", "qa", "runtime-proof"]
+      },
+      "canonical": {
+        "skill_roots": ["skills"],
+        "skills": [
+          {"name": "agent-verify", "path": "skills/agent-verify/SKILL.md"}
+        ]
+      },
+      "legacy_entrypoints": [],
+      "resources": [
+        "assets",
+        "NOTICE",
+        "skills/agent-verify/references",
+        {"path": "skills/agent-verify/scripts/verify-doctor.py", "required": true}
+      ],
+      "platforms": {
+        "claude": {"support": "supported", "state": "native", "tested_host_version": "2.1.179", "minimum_host_version": null, "minimum_evidence": "upstream_minimum_unspecified", "manifest": ".claude-plugin/plugin.json", "skill_roots": ["skills"], "metadata": {"invocation": "agent-verify"}},
+        "codex": {"support": "supported", "state": "native", "tested_host_version": "0.144.3", "minimum_host_version": null, "minimum_evidence": "upstream_minimum_unspecified", "manifest": ".codex-plugin/plugin.json", "skill_roots": ["skills"], "metadata": {"invocation": "$agent-verify:agent-verify"}},
+        "pi": {"support": "supported", "state": "generated", "tested_host_version": "0.80.10", "minimum_host_version": null, "minimum_evidence": "upstream_minimum_unspecified", "manifest": "package.json", "skill_roots": ["pi/skills"], "metadata": {"invocation": "agent-verify"}},
+        "openclaw": {"support": "supported", "state": "generated", "tested_host_version": "2026.7.1-beta.2", "minimum_host_version": null, "minimum_evidence": "upstream_minimum_unspecified", "manifest": "openclaw.plugin.json", "skill_roots": ["openclaw/skills"], "metadata": {"invocation": "agent-verify"}}
+      }
+    },
+    {
       "name": "agent-writing",
       "path": "plugins/agent-writing",
       "version": "0.5.2",

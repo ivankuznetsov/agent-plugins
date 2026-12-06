@@ -1,6 +1,6 @@
 # Releasing
 
-The five plugins are independently versioned. Each release gets one tag and
+The six plugins are independently versioned. Each release gets one tag and
 GitHub release named `<plugin>-vX.Y.Z`; never combine their release numbers.
 
 ## Version markers

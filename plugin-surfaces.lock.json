@@ -629,6 +629,85 @@
         }
       }
     },
+    "agent-verify": {
+      "version": "0.1.0",
+      "canonical": {
+        "skills/agent-verify/SKILL.md": {
+          "sha256": "984b8ee4b707002a5f53f480d9ef905a4de2d8530f715d1fdf2782e69deec35f",
+          "semantic_sha256": "c155ae525216cb57158827ba6868f8922dc2bb7372d7b2ae09db8e4f4dff0988",
+          "sections": {
+            "1:agent verify": "cc8a6147c8219c45955bfdbdb37b70f8ae6230e90c054df98afcf02d0b1c20fb",
+            "2:attribution": "67a4a12c051923f570ffadf11c9ed47af87e1fa1346ee7fba43e213f18273c29",
+            "2:bundled resources": "5f6b024a90e08d62f238ce9fde6c0ddfb7dc0008a9d49583552b089d31d0700b",
+            "2:choose the mode": "add7dea0b8a39aaa53fa948b027b72182e24c52ff4a9baed150e74f4f1fdf928",
+            "2:repository layout & hive interoperability": "c71342bc48960d0adc32ae964b28674f2365e1d430b072d8a43c413dde398a5e",
+            "2:non-negotiable rules (every mode)": "f45bcdfbfaab6d4150f4e810125c16de5667e35b2fa1f38875d77b401b7a1d49",
+            "2:mode 1: `doctor` — validate the verification contract": "8698b1baf82eb57ba1b3ea81bd55f3f0df7e19ff46d4de22a022b171a61e3d08",
+            "2:mode 2: `init` — bootstrap a project-owned verification harness": "a17f95f190dd7b5194c3c99636e60510c8a366e09c13125e59b585fbc55b7e39",
+            "2:mode 3: `verify` — prove a change, bug fix, or pr live": "09c03f724a5dd32168e8108a4a3fb72d806b7f4d31598690689fa4e80b9e05de",
+            "2:mode 4: `audit` — maintain verification docs & adapter against live app": "d630f95077ec56bb127681aa5cb901dcba20fa6c7047988720925069c6b7cd3e"
+          }
+        }
+      },
+      "resources": {
+        "assets": {
+          "exists": true,
+          "sha256": "084228d06283171f63b7e6670bb381b8d6a1dfc555f46e7f34a519a344fce8a5",
+          "files": [
+            "assets/logo.svg"
+          ]
+        },
+        "NOTICE": {
+          "exists": true,
+          "sha256": "c79a4450403941877daaa159b01b9068a3a982760a87951a4d1043c10be0363f"
+        },
+        "skills/agent-verify/references": {
+          "exists": true,
+          "sha256": "feaf19e5fbb293acb38030684e3f06064a65a0a510f8d2b3d96554acf64033cd",
+          "files": [
+            "skills/agent-verify/references/adapter-contract.md",
+            "skills/agent-verify/references/evidence-and-proof.md",
+            "skills/agent-verify/references/journey-authoring.md"
+          ]
+        },
+        "skills/agent-verify/scripts/verify-doctor.py": {
+          "exists": true,
+          "sha256": "0dc7ad6fea9f4b1435936a66251b2520766fae937ae9daf841431cfe896f3c86"
+        }
+      },
+      "adapters": {
+        "pi/skills/agent-verify/SKILL.md": {
+          "sha256": "45e232872ba5515b99ebe5528a57d9222de646845d01a3ce88112bcd8f6945c5",
+          "canonical": "skills/agent-verify/SKILL.md",
+          "canonical_semantic_sha256": "c155ae525216cb57158827ba6868f8922dc2bb7372d7b2ae09db8e4f4dff0988",
+          "overlays": [
+            "frontmatter",
+            "invocation",
+            "install-path"
+          ]
+        },
+        "openclaw/skills/agent-verify/SKILL.md": {
+          "sha256": "f259f6c80487d7e19cece17b7dc3d569944e223e7c0b3031afa1e55f7a9eeb94",
+          "canonical": "skills/agent-verify/SKILL.md",
+          "canonical_semantic_sha256": "c155ae525216cb57158827ba6868f8922dc2bb7372d7b2ae09db8e4f4dff0988",
+          "overlays": [
+            "frontmatter",
+            "invocation",
+            "install-path"
+          ]
+        }
+      },
+      "legacy_entrypoints": {},
+      "platform_files": {
+        "openclaw/index.js": {
+          "sha256": "b5fb939f6e454ace7372dffcb02a10aa893f92216000f6dbf257029a16191adb",
+          "overlays": [
+            "lifecycle",
+            "install-path"
+          ]
+        }
+      }
+    },
     "agent-writing": {
       "version": "0.5.2",
       "canonical": {

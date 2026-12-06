@@ -34,6 +34,7 @@ plugin directory so a copied package does not depend on the repository root.
 | --- | --- | --- | --- | --- |
 | Agent Reviewer | `0.3.1` | Stable | `skills/agent-reviewer/SKILL.md` | agents, references, scripts, eval harness |
 | Agent SEO | `2.1.0` | Stable | `skills/agent-seo/SKILL.md` | agents, context, data sources, hooks, scripts |
+| Agent Verify | `0.1.0` | Stable | `skills/agent-verify/SKILL.md` | assets, `NOTICE`, references, portable `verify-doctor.py` validator |
 | Agent Writing | `0.5.2` | Stable | `skills/writing/SKILL.md` | agents, voice/style context |
 | LLM Wiki | `0.3.5` | Stable | five files under `skills/` | assets, consent-gated maintenance templates |
 | Screenote | `3.2.1` | Stable | `skills/{screenote,snapshot,feedback}/SKILL.md` | CLI launcher, references, evals |
@@ -44,6 +45,7 @@ plugin directory so a copied package does not depend on the repository root.
 | --- | --- | --- | --- | --- |
 | Agent Reviewer | `/reviewer:extract`, `/reviewer:review`, `/reviewer:update` | `$agent-reviewer:agent-reviewer` | `agent-reviewer` | `agent-reviewer` |
 | Agent SEO | nineteen `/seo:*` commands | `$agent-seo:agent-seo` | `agent-seo` | `agent-seo` |
+| Agent Verify | `agent-verify` | `$agent-verify:agent-verify` | `agent-verify` | `agent-verify` |
 | Agent Writing | seven existing `/write:*` commands | `$agent-writing:agent-writing` | `agent-writing` | `agent-writing` |
 | LLM Wiki | `bootstrap`, `upgrade`, `research`, `wiki-plan`, `wiki-status` | `$llm-wiki:<skill>` | `wiki-bootstrap`, `wiki-upgrade`, `wiki-research`, `wiki-plan`, `wiki-status` | `wiki-bootstrap`, `wiki-upgrade`, `wiki-research`, `wiki-plan`, `wiki-status` |
 | Screenote | `/screenote`, `/snapshot`, `/feedback` | `$screenote:<skill>` | `screenote`, `snapshot`, `feedback` | `screenote`, `snapshot`, `feedback` |
@@ -56,9 +58,13 @@ plugin directory so a copied package does not depend on the repository root.
   `package.json#pi.skills`.
 - OpenClaw installs the same copied directory and reads `package.json#openclaw`,
   `openclaw.plugin.json`, and `openclaw/skills/`.
-- Antigravity loads `plugins/agent-seo` natively via `.antigravity-plugin/plugin.json`
-  and `skills/agent-seo/SKILL.md` (with `agents/*.md` naming frontmatter).
-- Hermes and other `SKILL.md`-compatible agents load `skills/agent-seo/SKILL.md`
+- Antigravity loads `plugins/agent-seo` and `plugins/agent-verify` natively via
+  `.antigravity-plugin/plugin.json` and their canonical `skills/<name>/SKILL.md`
+  (or via standalone skill-folder discovery in `.agents/skills/` /
+  `~/.gemini/config/skills/`).
+- OpenCode, Hermes, and other `SKILL.md`-compatible agents load
+  `skills/agent-seo/SKILL.md` or the self-contained `skills/agent-verify/`
+  directory (which bundles `references/` and `scripts/verify-doctor.py`)
   directly from the copied plugin or skill folder.
 
 No generated file uses a symlink or a path outside its plugin directory.

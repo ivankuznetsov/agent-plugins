@@ -1,0 +1,14 @@
+{
+  "id": "agent-verify",
+  "name": "Agent Verify",
+  "description": "Bootstrap, run, and maintain project-owned live verification with read-back proof across any coding agent harness.",
+  "version": "0.1.0",
+  "skills": [
+    "./openclaw/skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

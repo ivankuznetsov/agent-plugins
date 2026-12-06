@@ -1,0 +1,30 @@
+{
+  "name": "agent-verify",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bootstrap, run, and maintain project-owned live verification with read-back proof across any coding agent harness.",
+  "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+  "repository": "https://github.com/ivankuznetsov/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "agent-verify",
+    "agent-skills",
+    "verification",
+    "qa",
+    "runtime-proof"
+  ],
+  "pi": {
+    "skills": [
+      "./pi/skills"
+    ]
+  },
+  "openclaw": {
+    "extensions": [
+      "./openclaw/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.7.1-beta.2"
+    }
+  },
+  "x-agent-plugins-generated": "scripts/generate-agent-packages.py"
+}
