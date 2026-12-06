@@ -672,7 +672,7 @@
         },
         "skills/agent-verify/scripts/verify-doctor.py": {
           "exists": true,
-          "sha256": "0dc7ad6fea9f4b1435936a66251b2520766fae937ae9daf841431cfe896f3c86"
+          "sha256": "66b7b2dde9aeba339058c0ecc0e891945edb94a552d355d0d8d0b748faaca1ee"
         }
       },
       "adapters": {

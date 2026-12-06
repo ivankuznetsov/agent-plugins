@@ -16,7 +16,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import socket
 import stat
 import subprocess
@@ -93,6 +92,7 @@ def _git(repo: Path, *args: str, timeout: float = 10.0) -> subprocess.CompletedP
     try:
         return subprocess.run(
             ["git", "-C", str(repo), *args],
+            stdin=subprocess.DEVNULL,
             text=True,
             capture_output=True,
             timeout=timeout,
@@ -396,6 +396,7 @@ def validate_launch_payload(
     expected_sha: str | None,
     expected_port: int | None,
     data_dir: Path,
+    expected_surfaces: list[str] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     allowed_keys = {
@@ -426,6 +427,10 @@ def validate_launch_payload(
 
     surfaces, surface_errors = _validate_surfaces(payload.get("surfaces"), "launch.surfaces")
     errors.extend(surface_errors)
+    if expected_surfaces is not None and not surface_errors and sorted(surfaces) != sorted(expected_surfaces):
+        errors.append(
+            f"launch.surfaces: differs from info.surfaces (expected {sorted(expected_surfaces)}, got {sorted(surfaces)})"
+        )
 
     sha = payload.get("source_sha")
     if type(sha) is not str or not SHA_RE.fullmatch(sha):
@@ -480,11 +485,12 @@ def validate_launch_payload(
         if not isinstance(wpaths, list):
             errors.append("launch.writable_paths: must be an array")
         else:
+            raw_data = data_dir
             resolved_data = data_dir.resolve()
             control_dir = (resolved_data / "control").resolve()
             seen_wp: set[str] = set()
             for item in wpaths:
-                if type(item) is not str or not item or len(item) > 4096:
+                if type(item) is not str or not item or "\x00" in item or len(item) > 4096:
                     errors.append(f"launch.writable_paths: invalid path {item!r}")
                     continue
                 if item in seen_wp:
@@ -492,10 +498,33 @@ def validate_launch_payload(
                     continue
                 seen_wp.add(item)
                 candidate = Path(item)
-                resolved = candidate.resolve() if candidate.is_absolute() else (resolved_data / candidate).resolve()
+                if ".." in candidate.parts:
+                    errors.append(f"launch.writable_paths: parent traversal is forbidden: {item!r}")
+                    continue
+                if candidate.is_absolute():
+                    rel_inside: Path | None = None
+                    for base in (resolved_data, raw_data):
+                        try:
+                            rel_inside = candidate.relative_to(base)
+                            break
+                        except ValueError:
+                            continue
+                    if rel_inside is None:
+                        errors.append(f"launch.writable_paths: escapes --data-dir: {item!r}")
+                        continue
+                else:
+                    rel_inside = candidate
+                if _has_symlink_component(resolved_data, rel_inside):
+                    errors.append(f"launch.writable_paths: symlink component is forbidden: {item!r}")
+                    continue
+                resolved = (resolved_data / rel_inside).resolve()
                 if not _is_within(resolved, resolved_data):
                     errors.append(f"launch.writable_paths: escapes --data-dir: {item!r}")
-                elif resolved == control_dir or _is_within(resolved, control_dir):
+                elif (
+                    resolved == control_dir
+                    or _is_within(resolved, control_dir)
+                    or _is_within(control_dir, resolved)
+                ):
                     errors.append(f"launch.writable_paths: overlaps reserved control namespace: {item!r}")
 
     if "resources" in payload:
@@ -580,6 +609,10 @@ def validate_doctor_payload(
             errors.append(f"doctor.instance_id: invalid instance_id {iid!r}")
         elif expect_ok and expected_instance_id is not None and iid != expected_instance_id:
             errors.append(f"doctor.instance_id: expected {expected_instance_id!r}, got {iid!r}")
+    elif expect_ok and expected_instance_id is not None:
+        errors.append(
+            f"doctor.instance_id: required (expected {expected_instance_id!r}) because launch emitted instance_id"
+        )
 
     if "checks" in payload:
         checks = payload["checks"]
@@ -609,6 +642,14 @@ def _allocate_loopback_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def _tcp_port_open(port: int, timeout: float = 1.0) -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
 def _run_adapter(
     run_path: Path,
     args: list[str],
@@ -621,6 +662,7 @@ def _run_adapter(
             [str(run_path), *args],
             cwd=str(cwd),
             env=env,
+            stdin=subprocess.DEVNULL,
             text=True,
             capture_output=True,
             timeout=timeout,
@@ -682,6 +724,13 @@ def run_doctor(
         verify_dir = (repo / rel_verify).resolve()
         if not _is_within(verify_dir, repo):
             record("verify_dir_containment", False, f"Verification directory escapes repository root: {verify_dir_arg}")
+            return result
+        if verify_dir == repo:
+            record(
+                "verify_dir_containment",
+                False,
+                "--verify-dir must be a dedicated subdirectory beneath the repository root, not '.'",
+            )
             return result
         if not verify_dir.is_dir():
             record("verify_dir_discovery", False, f"Verification directory does not exist: {verify_dir_arg}")
@@ -746,6 +795,44 @@ def run_doctor(
         record("adapter_executable", False, f"Adapter {rel_run.as_posix()} is not executable (chmod +x)")
         return result
     record("adapter_executable", True, f"{rel_run.as_posix()} is a safe regular executable")
+
+    # 2b. Verify every entry inside verify_dir is a regular file or directory (no symlinks/FIFOs/devices)
+    tree_errors: list[str] = []
+    for root_str, dirnames, filenames in os.walk(verify_dir, followlinks=False):
+        root_p = Path(root_str)
+        kept_dirs: list[str] = []
+        for name in sorted(dirnames):
+            entry = root_p / name
+            try:
+                est = os.lstat(entry)
+            except OSError as exc:
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: cannot lstat ({exc})")
+                continue
+            if stat.S_ISLNK(est.st_mode):
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: symlink directory is not allowed")
+            elif not stat.S_ISDIR(est.st_mode):
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: non-directory entry is not allowed")
+            else:
+                kept_dirs.append(name)
+        dirnames[:] = kept_dirs
+        for name in sorted(filenames):
+            entry = root_p / name
+            try:
+                est = os.lstat(entry)
+            except OSError as exc:
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: cannot lstat ({exc})")
+                continue
+            if stat.S_ISLNK(est.st_mode):
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: symlink file is not allowed")
+            elif not stat.S_ISREG(est.st_mode):
+                tree_errors.append(f"{entry.relative_to(repo).as_posix()}: non-regular file is not allowed")
+    record(
+        "verify_dir_tree_hygiene",
+        not tree_errors,
+        f"All entries inside {result['verify_dir']} are regular files or directories"
+        if not tree_errors
+        else "; ".join(tree_errors),
+    )
 
     # 3. Validate cold-agent docs, journey files, internal links, and stub markers
     skill_path = verify_dir / "SKILL.md"
@@ -881,172 +968,206 @@ def run_doctor(
         if live and not info_errors and detected_family is not None:
             head_sha = _git_head_sha(repo)
             needs_port = bool(set(surfaces) & NETWORK_SURFACES)
-            port = requested_port if requested_port is not None else (_allocate_loopback_port() if needs_port else None)
-            port_args = ["--port", str(port)] if port is not None else []
-
-            empty_dir = temp_root / "empty-data"
-            empty_dir.mkdir(mode=0o700)
-            data_dir = temp_root / "live-data"
-            data_dir.mkdir(mode=0o700)
-            evidence_dir = temp_root / "evidence"
-            evidence_dir.mkdir(mode=0o700)
-            sentinel_path = evidence_dir / "proof-sentinel.txt"
-            sentinel_bytes = f"agent-verify-evidence-sentinel-{run_id}\n".encode("utf-8")
-            sentinel_path.write_bytes(sentinel_bytes)
-
-            before_live = _snapshot_checkout(repo, verify_dir)
-            launched = False
-
-            try:
-                # 5a. Negative empty-dir doctor probe (catches fake always-ok stubs)
-                neg_rc, neg_out, neg_err, neg_to = _run_adapter(
-                    run_path, ["doctor", "--data-dir", str(empty_dir), *port_args, "--json"], repo, env, timeout=30.0
+            if requested_port is not None and not needs_port:
+                record(
+                    "live_port_config",
+                    False,
+                    f"--port {requested_port} cannot be passed for non-network surfaces {surfaces} (launch forbids port)",
                 )
-                if neg_to:
-                    record("live_negative_doctor", False, "empty-dir doctor timed out after 30s")
-                else:
-                    neg_payload, neg_parse_err = _parse_single_json(neg_out)
-                    if neg_parse_err or neg_payload is None:
-                        record(
-                            "live_negative_doctor",
-                            False,
-                            f"empty-dir doctor did not emit valid JSON (exit {neg_rc}): {neg_parse_err}",
-                        )
-                    else:
-                        neg_errs = validate_doctor_payload(
-                            neg_payload, detected_family, expect_ok=False, returncode=neg_rc
-                        )
-                        record(
-                            "live_negative_doctor",
-                            not neg_errs,
-                            "Empty-dir doctor failed closed with ok=false as required"
-                            if not neg_errs
-                            else "; ".join(neg_errs),
-                        )
+            else:
+                port = requested_port if requested_port is not None else (_allocate_loopback_port() if needs_port else None)
+                port_args = ["--port", str(port)] if port is not None else []
 
-                # 5b. Launch
-                launch_rc, launch_out, launch_err, launch_to = _run_adapter(
-                    run_path, ["launch", "--data-dir", str(data_dir), *port_args], repo, env, timeout=launch_timeout
-                )
-                launched = True
+                empty_dir = temp_root / "empty-data"
+                empty_dir.mkdir(mode=0o700)
+                data_dir = temp_root / "live-data"
+                data_dir.mkdir(mode=0o700)
+                evidence_dir = temp_root / "evidence"
+                evidence_dir.mkdir(mode=0o700)
+                sentinel_path = evidence_dir / "proof-sentinel.txt"
+                sentinel_bytes = f"agent-verify-evidence-sentinel-{run_id}\n".encode("utf-8")
+                sentinel_path.write_bytes(sentinel_bytes)
+
+                before_live = _snapshot_checkout(repo, verify_dir)
+                launched = False
                 launch_payload: dict[str, Any] | None = None
-                if launch_to:
-                    record("live_launch", False, f"launch timed out after {launch_timeout:.0f}s")
-                elif launch_rc != 0:
-                    detail = launch_err.strip().splitlines()[-1] if launch_err.strip() else f"exit {launch_rc}"
-                    record("live_launch", False, f"launch exited {launch_rc}: {detail}")
-                else:
-                    launch_payload, l_parse_err = _parse_single_json(launch_out)
-                    if l_parse_err or launch_payload is None:
-                        record("live_launch", False, f"launch: {l_parse_err}")
-                    else:
-                        l_errs = validate_launch_payload(
-                            launch_payload, detected_family, head_sha, port, data_dir
-                        )
-                        record(
-                            "live_launch",
-                            not l_errs,
-                            f"Valid {launch_payload.get('schema')} v1 receipt (source_sha={launch_payload.get('source_sha')})"
-                            if not l_errs
-                            else "; ".join(l_errs),
-                        )
 
-                # 5c. Positive doctor against launched instance
-                if launch_payload is not None and checks[-1]["ok"]:
-                    pos_rc, pos_out, pos_err, pos_to = _run_adapter(
-                        run_path, ["doctor", "--data-dir", str(data_dir), *port_args, "--json"], repo, env, timeout=30.0
+                try:
+                    # 5a. Negative empty-dir doctor probe (catches fake always-ok stubs)
+                    neg_rc, neg_out, neg_err, neg_to = _run_adapter(
+                        run_path, ["doctor", "--data-dir", str(empty_dir), *port_args, "--json"], repo, env, timeout=30.0
                     )
-                    if pos_to:
-                        record("live_positive_doctor", False, "post-launch doctor timed out after 30s")
+                    if neg_to:
+                        record("live_negative_doctor", False, "empty-dir doctor timed out after 30s")
                     else:
-                        pos_payload, pos_parse_err = _parse_single_json(pos_out)
-                        if pos_parse_err or pos_payload is None:
+                        neg_payload, neg_parse_err = _parse_single_json(neg_out)
+                        if neg_parse_err or neg_payload is None:
                             record(
-                                "live_positive_doctor",
+                                "live_negative_doctor",
                                 False,
-                                f"post-launch doctor did not emit valid JSON (exit {pos_rc}): {pos_parse_err}",
+                                f"empty-dir doctor did not emit valid JSON (exit {neg_rc}): {neg_parse_err}",
                             )
                         else:
-                            pos_errs = validate_doctor_payload(
-                                pos_payload,
+                            neg_errs = validate_doctor_payload(
+                                neg_payload, detected_family, expect_ok=False, returncode=neg_rc
+                            )
+                            record(
+                                "live_negative_doctor",
+                                not neg_errs,
+                                "Empty-dir doctor failed closed with ok=false as required"
+                                if not neg_errs
+                                else "; ".join(neg_errs),
+                            )
+
+                    # 5b. Launch
+                    launch_rc, launch_out, launch_err, launch_to = _run_adapter(
+                        run_path, ["launch", "--data-dir", str(data_dir), *port_args], repo, env, timeout=launch_timeout
+                    )
+                    launched = True
+                    launch_ok = False
+                    if launch_to:
+                        record("live_launch", False, f"launch timed out after {launch_timeout:.0f}s")
+                    elif launch_rc != 0:
+                        detail = launch_err.strip().splitlines()[-1] if launch_err.strip() else f"exit {launch_rc}"
+                        record("live_launch", False, f"launch exited {launch_rc}: {detail}")
+                    else:
+                        launch_payload, l_parse_err = _parse_single_json(launch_out)
+                        if l_parse_err or launch_payload is None:
+                            record("live_launch", False, f"launch: {l_parse_err}")
+                        else:
+                            l_errs = validate_launch_payload(
+                                launch_payload,
                                 detected_family,
-                                expect_ok=True,
-                                returncode=pos_rc,
-                                expected_sha=head_sha or launch_payload.get("source_sha"),
-                                expected_port=launch_payload.get("port"),
-                                expected_instance_id=launch_payload.get("instance_id"),
+                                head_sha,
+                                port,
+                                data_dir,
+                                expected_surfaces=surfaces,
                             )
+                            launch_ok = not l_errs
                             record(
-                                "live_positive_doctor",
-                                not pos_errs,
-                                "Post-launch doctor reported ok=true with matching source_sha"
-                                if not pos_errs
-                                else "; ".join(pos_errs),
+                                "live_launch",
+                                launch_ok,
+                                f"Valid {launch_payload.get('schema')} v1 receipt (source_sha={launch_payload.get('source_sha')})"
+                                if launch_ok
+                                else "; ".join(l_errs),
                             )
-            finally:
-                if launched:
-                    c1_rc, _, c1_err, c1_to = _run_adapter(
-                        run_path, ["cleanup", "--data-dir", str(data_dir)], repo, env, timeout=30.0
-                    )
-                    c2_rc, _, c2_err, c2_to = _run_adapter(
-                        run_path, ["cleanup", "--data-dir", str(data_dir)], repo, env, timeout=30.0
-                    )
-                    cleanup_errs: list[str] = []
-                    if c1_to or c1_rc != 0:
-                        cleanup_errs.append(f"first cleanup failed (exit {c1_rc}): {c1_err.strip()}")
-                    if c2_to or c2_rc != 0:
-                        cleanup_errs.append(f"second (idempotency) cleanup failed (exit {c2_rc}): {c2_err.strip()}")
-                    record(
-                        "live_cleanup_idempotent",
-                        not cleanup_errs,
-                        "cleanup succeeded and proved idempotent across two runs"
-                        if not cleanup_errs
-                        else "; ".join(cleanup_errs),
-                    )
 
-                    survived = sentinel_path.is_file() and sentinel_path.read_bytes() == sentinel_bytes
-                    record(
-                        "live_evidence_survival",
-                        survived,
-                        "Sibling evidence outside --data-dir survived cleanup intact"
-                        if survived
-                        else "cleanup deleted or modified sibling evidence outside --data-dir",
-                    )
-
-                    # Confirm post-cleanup doctor fails closed
-                    post_rc, post_out, _, post_to = _run_adapter(
-                        run_path, ["doctor", "--data-dir", str(data_dir), *port_args, "--json"], repo, env, timeout=30.0
-                    )
-                    if post_to:
-                        record("live_post_cleanup_doctor", False, "post-cleanup doctor timed out after 30s")
-                    else:
-                        post_payload, post_parse_err = _parse_single_json(post_out)
-                        if post_parse_err or post_payload is None:
+                    # 5c. Loopback listener proof for network surfaces + positive doctor
+                    if launch_payload is not None and launch_ok:
+                        if needs_port and port is not None:
+                            listening = _tcp_port_open(port, timeout=1.0)
                             record(
-                                "live_post_cleanup_doctor",
-                                False,
-                                f"post-cleanup doctor did not emit valid JSON (exit {post_rc}): {post_parse_err}",
+                                "live_port_listening",
+                                listening,
+                                f"Verified loopback listener accepting connections on 127.0.0.1:{port}"
+                                if listening
+                                else f"No loopback listener accepting connections on 127.0.0.1:{port} after launch",
                             )
+
+                        pos_rc, pos_out, pos_err, pos_to = _run_adapter(
+                            run_path, ["doctor", "--data-dir", str(data_dir), *port_args, "--json"], repo, env, timeout=30.0
+                        )
+                        if pos_to:
+                            record("live_positive_doctor", False, "post-launch doctor timed out after 30s")
                         else:
-                            post_errs = validate_doctor_payload(
-                                post_payload, detected_family, expect_ok=False, returncode=post_rc
-                            )
+                            pos_payload, pos_parse_err = _parse_single_json(pos_out)
+                            if pos_parse_err or pos_payload is None:
+                                record(
+                                    "live_positive_doctor",
+                                    False,
+                                    f"post-launch doctor did not emit valid JSON (exit {pos_rc}): {pos_parse_err}",
+                                )
+                            else:
+                                pos_errs = validate_doctor_payload(
+                                    pos_payload,
+                                    detected_family,
+                                    expect_ok=True,
+                                    returncode=pos_rc,
+                                    expected_sha=head_sha or launch_payload.get("source_sha"),
+                                    expected_port=launch_payload.get("port"),
+                                    expected_instance_id=launch_payload.get("instance_id"),
+                                )
+                                record(
+                                    "live_positive_doctor",
+                                    not pos_errs,
+                                    "Post-launch doctor reported ok=true with matching source_sha"
+                                    if not pos_errs
+                                    else "; ".join(pos_errs),
+                                )
+                finally:
+                    if launched:
+                        c1_rc, _, c1_err, c1_to = _run_adapter(
+                            run_path, ["cleanup", "--data-dir", str(data_dir)], repo, env, timeout=30.0
+                        )
+                        c2_rc, _, c2_err, c2_to = _run_adapter(
+                            run_path, ["cleanup", "--data-dir", str(data_dir)], repo, env, timeout=30.0
+                        )
+                        cleanup_errs: list[str] = []
+                        if c1_to or c1_rc != 0:
+                            cleanup_errs.append(f"first cleanup failed (exit {c1_rc}): {c1_err.strip()}")
+                        if c2_to or c2_rc != 0:
+                            cleanup_errs.append(f"second (idempotency) cleanup failed (exit {c2_rc}): {c2_err.strip()}")
+                        record(
+                            "live_cleanup_idempotent",
+                            not cleanup_errs,
+                            "cleanup succeeded and proved idempotent across two runs"
+                            if not cleanup_errs
+                            else "; ".join(cleanup_errs),
+                        )
+
+                        if needs_port and port is not None:
+                            closed = not _tcp_port_open(port, timeout=0.5)
                             record(
-                                "live_post_cleanup_doctor",
-                                not post_errs,
-                                "Post-cleanup doctor reported ok=false confirming teardown"
-                                if not post_errs
-                                else "; ".join(post_errs),
+                                "live_port_closed",
+                                closed,
+                                f"Confirmed 127.0.0.1:{port} is closed after cleanup"
+                                if closed
+                                else f"Loopback listener on 127.0.0.1:{port} is still accepting connections after cleanup",
                             )
 
-            after_live = _snapshot_checkout(repo, verify_dir)
-            record(
-                "live_checkout_immutable",
-                before_live == after_live,
-                "Live lifecycle run left repository checkout untouched"
-                if before_live == after_live
-                else "Live lifecycle run mutated the repository checkout",
-            )
+                        survived = sentinel_path.is_file() and sentinel_path.read_bytes() == sentinel_bytes
+                        record(
+                            "live_evidence_survival",
+                            survived,
+                            "Sibling evidence outside --data-dir survived cleanup intact"
+                            if survived
+                            else "cleanup deleted or modified sibling evidence outside --data-dir",
+                        )
+
+                        # Confirm post-cleanup doctor fails closed
+                        post_rc, post_out, _, post_to = _run_adapter(
+                            run_path, ["doctor", "--data-dir", str(data_dir), *port_args, "--json"], repo, env, timeout=30.0
+                        )
+                        if post_to:
+                            record("live_post_cleanup_doctor", False, "post-cleanup doctor timed out after 30s")
+                        else:
+                            post_payload, post_parse_err = _parse_single_json(post_out)
+                            if post_parse_err or post_payload is None:
+                                record(
+                                    "live_post_cleanup_doctor",
+                                    False,
+                                    f"post-cleanup doctor did not emit valid JSON (exit {post_rc}): {post_parse_err}",
+                                )
+                            else:
+                                post_errs = validate_doctor_payload(
+                                    post_payload, detected_family, expect_ok=False, returncode=post_rc
+                                )
+                                record(
+                                    "live_post_cleanup_doctor",
+                                    not post_errs,
+                                    "Post-cleanup doctor reported ok=false confirming teardown"
+                                    if not post_errs
+                                    else "; ".join(post_errs),
+                                )
+
+                after_live = _snapshot_checkout(repo, verify_dir)
+                record(
+                    "live_checkout_immutable",
+                    before_live == after_live,
+                    "Live lifecycle run left repository checkout untouched"
+                    if before_live == after_live
+                    else "Live lifecycle run mutated the repository checkout",
+                )
 
     result["ok"] = all(check["ok"] for check in checks) and bool(checks)
     return result

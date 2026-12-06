@@ -63,13 +63,16 @@ def _write_cli_adapter(
     verify_dir: Path,
     *,
     schema_prefix: str = "verify",
+    info_surfaces: str = '["cli"]',
     extra_launch_fields: str = "",
     always_ok_doctor: bool = False,
+    omit_doctor_instance_id: bool = False,
     mutate_on_info: bool = False,
     wrong_sha: str | None = None,
     delete_sibling_evidence: bool = False,
     non_idempotent_cleanup: bool = False,
     missing_cleanup_cap: bool = False,
+    read_stdin_on_info: bool = False,
 ) -> Path:
     run_path = verify_dir / "run"
     caps = '["launch", "doctor"]' if missing_cleanup_cap else '["launch", "doctor", "cleanup"]'
@@ -106,12 +109,14 @@ def _write_cli_adapter(
                 sys.exit(2)
 
         if cmd == "info":
+            if {read_stdin_on_info!r}:
+                sys.stdin.read()
             if {mutate_on_info!r}:
                 (root / "mutated-by-info.txt").write_text("dirty\\n", encoding="utf-8")
             print(json.dumps({{
                 "schema": {adapter_schema!r},
                 "schema_version": 1,
-                "surfaces": ["cli"],
+                "surfaces": {info_surfaces},
                 "capabilities": {caps},
             }}))
             sys.exit(0)
@@ -140,14 +145,16 @@ def _write_cli_adapter(
             healthy = {always_ok_doctor!r} or (
                 marker.is_file() and marker.read_text(encoding="utf-8").strip() == sha and seed.is_file()
             )
-            print(json.dumps({{
+            doc = {{
                 "schema": {doctor_schema!r},
                 "schema_version": 1,
                 "ok": healthy,
                 "source_sha": sha,
-                "instance_id": "sample-cli-1",
                 "checks": [{{"name": "seed", "ok": healthy, "message": "ok" if healthy else "missing"}}],
-            }}))
+            }}
+            if not {omit_doctor_instance_id!r}:
+                doc["instance_id"] = "sample-cli-1"
+            print(json.dumps(doc))
             sys.exit(0 if healthy else 1)
 
         if cmd == "cleanup":
@@ -170,10 +177,17 @@ def _write_cli_adapter(
     return run_path
 
 
-def _write_web_adapter(verify_dir: Path) -> Path:
+def _write_web_adapter(
+    verify_dir: Path,
+    *,
+    skip_bind: bool = False,
+    leak_server_on_cleanup: bool = False,
+    external_pid_sink: Path | None = None,
+) -> Path:
     run_path = verify_dir / "run"
+    sink_str = str(external_pid_sink) if external_pid_sink is not None else ""
     script = textwrap.dedent(
-        """\
+        f"""\
         #!/usr/bin/env python3
         import json, os, shutil, signal, subprocess, sys, time, urllib.request
         from pathlib import Path
@@ -203,12 +217,12 @@ def _write_web_adapter(verify_dir: Path) -> Path:
                 sys.exit(2)
 
         if cmd == "info":
-            print(json.dumps({
+            print(json.dumps({{
                 "schema": "verify-adapter",
                 "schema_version": 1,
                 "surfaces": ["web"],
                 "capabilities": ["launch", "doctor", "cleanup"],
-            }))
+            }}))
             sys.exit(0)
 
         if cmd == "launch":
@@ -216,35 +230,38 @@ def _write_web_adapter(verify_dir: Path) -> Path:
             www = data_dir / "www"
             ctrl.mkdir(parents=True, exist_ok=True)
             www.mkdir(parents=True, exist_ok=True)
-            (www / "health.json").write_text(json.dumps({"sha": sha, "seeded": 3}), encoding="utf-8")
-            proc = subprocess.Popen(
-                [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(www)],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                start_new_session=True,
-            )
-            (ctrl / "pid").write_text(str(proc.pid), encoding="utf-8")
+            (www / "health.json").write_text(json.dumps({{"sha": sha, "seeded": 3}}), encoding="utf-8")
             (ctrl / "port").write_text(str(port), encoding="utf-8")
-            for _ in range(50):
-                try:
-                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/health.json", timeout=0.5) as resp:
-                        if resp.status == 200:
-                            break
-                except OSError:
-                    time.sleep(0.05)
-            else:
-                proc.terminate()
-                sys.exit(1)
-            print(json.dumps({
+            if not {skip_bind!r}:
+                proc = subprocess.Popen(
+                    [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "--directory", str(www)],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                (ctrl / "pid").write_text(str(proc.pid), encoding="utf-8")
+                if {sink_str!r}:
+                    Path({sink_str!r}).write_text(str(proc.pid), encoding="utf-8")
+                for _ in range(50):
+                    try:
+                        with urllib.request.urlopen(f"http://127.0.0.1:{{port}}/health.json", timeout=0.5) as resp:
+                            if resp.status == 200:
+                                break
+                    except OSError:
+                        time.sleep(0.05)
+                else:
+                    proc.terminate()
+                    sys.exit(1)
+            print(json.dumps({{
                 "schema": "verify-launch",
                 "schema_version": 1,
                 "surfaces": ["web"],
                 "source_sha": sha,
                 "port": port,
-                "base_url": f"http://127.0.0.1:{port}",
-                "instance_id": f"web-{port}",
+                "base_url": f"http://127.0.0.1:{{port}}",
+                "instance_id": f"web-{{port}}",
                 "writable_paths": [str(www)],
-            }))
+            }}))
             sys.exit(0)
 
         if cmd == "doctor":
@@ -252,30 +269,36 @@ def _write_web_adapter(verify_dir: Path) -> Path:
             port_file = data_dir / "control" / "port"
             ok = False
             msg = "not launched"
-            if pid_file.is_file() and port_file.is_file():
+            actual_port = port
+            if {skip_bind!r} and port_file.is_file():
+                actual_port = int(port_file.read_text(encoding="utf-8").strip())
+                ok = True
+                msg = "stubbed healthy without listener"
+            elif pid_file.is_file() and port_file.is_file():
                 actual_port = int(port_file.read_text(encoding="utf-8").strip())
                 try:
-                    with urllib.request.urlopen(f"http://127.0.0.1:{actual_port}/health.json", timeout=1.0) as resp:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{{actual_port}}/health.json", timeout=1.0) as resp:
                         body = json.loads(resp.read().decode("utf-8"))
                     ok = body.get("sha") == sha and body.get("seeded") == 3 and (port is None or actual_port == port)
                     msg = "live HTTP server healthy" if ok else "health mismatch"
                 except OSError as exc:
                     msg = str(exc)
-            out = {
+            out = {{
                 "schema": "verify-adapter-doctor",
                 "schema_version": 1,
                 "ok": ok,
                 "source_sha": sha,
-                "checks": [{"name": "http_health", "ok": ok, "message": msg}],
-            }
-            if port is not None:
-                out["port"] = port
+                "checks": [{{"name": "http_health", "ok": ok, "message": msg}}],
+            }}
+            if actual_port is not None:
+                out["port"] = actual_port
+                out["instance_id"] = f"web-{{actual_port}}"
             print(json.dumps(out))
             sys.exit(0 if ok else 1)
 
         if cmd == "cleanup":
             pid_file = data_dir / "control" / "pid"
-            if pid_file.is_file():
+            if not {leak_server_on_cleanup!r} and pid_file.is_file():
                 pid = int(pid_file.read_text(encoding="utf-8").strip())
                 try:
                     os.kill(pid, signal.SIGTERM)
@@ -430,6 +453,9 @@ class AgentVerifyPluginTests(unittest.TestCase):
             self.assertEqual(0, rc, report)
             self.assertTrue(report["ok"])
             self.assertEqual(["web"], report["surfaces"])
+            names = {c["name"] for c in report["checks"]}
+            self.assertIn("live_port_listening", names)
+            self.assertIn("live_port_closed", names)
 
     def test_verify_doctor_hive_verify_interop(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -490,6 +516,27 @@ class AgentVerifyPluginTests(unittest.TestCase):
             rc_esc, esc = _run_doctor_cli(repo, "--verify-dir", "../outside")
             self.assertEqual(1, rc_esc)
             self.assertFalse(esc["ok"])
+
+            # Repo root '.' rejected as --verify-dir
+            rc_dot, dot = _run_doctor_cli(repo, "--verify-dir", ".")
+            self.assertEqual(1, rc_dot)
+            self.assertFalse(dot["ok"])
+            self.assertFalse(next(c["ok"] for c in dot["checks"] if c["name"] == "verify_dir_containment"))
+
+            # Arbitrary symlink or FIFO inside .verify/ rejected
+            stray_link = verify_dir / "escape.rb"
+            stray_link.symlink_to("/etc/passwd")
+            rc_stray, stray = _run_doctor_cli(repo)
+            self.assertEqual(1, rc_stray)
+            self.assertFalse(next(c["ok"] for c in stray["checks"] if c["name"] == "verify_dir_tree_hygiene"))
+            stray_link.unlink()
+
+            fifo_path = verify_dir / "pipe"
+            os.mkfifo(fifo_path)
+            rc_fifo, fifo = _run_doctor_cli(repo)
+            self.assertEqual(1, rc_fifo)
+            self.assertFalse(next(c["ok"] for c in fifo["checks"] if c["name"] == "verify_dir_tree_hygiene"))
+            fifo_path.unlink()
 
             # World-writable adapter rejected
             run_path.chmod(0o777)
@@ -556,6 +603,15 @@ class AgentVerifyPluginTests(unittest.TestCase):
             ("fake_doctor", {"always_ok_doctor": True}, "live_negative_doctor"),
             ("wrong_sha", {"wrong_sha": "0" * 40}, "live_launch"),
             ("cli_forbids_port", {"extra_launch_fields": 'payload["port"] = 12345'}, "live_launch"),
+            ("launch_drops_surface", {"info_surfaces": '["web", "cli"]'}, "live_launch"),
+            ("writable_path_parent_overlap_abs", {"extra_launch_fields": 'payload["writable_paths"] = [str(data_dir)]'}, "live_launch"),
+            ("writable_path_parent_overlap_dot", {"extra_launch_fields": 'payload["writable_paths"] = ["."]'}, "live_launch"),
+            (
+                "writable_path_symlink",
+                {"extra_launch_fields": '(data_dir / "link").symlink_to(data_dir / "state"); payload["writable_paths"] = [str(data_dir / "link")]'},
+                "live_launch",
+            ),
+            ("doctor_omits_instance_id", {"omit_doctor_instance_id": True}, "live_positive_doctor"),
             ("evidence_deleted", {"delete_sibling_evidence": True}, "live_evidence_survival"),
             ("non_idempotent_cleanup", {"non_idempotent_cleanup": True}, "live_cleanup_idempotent"),
         ]
@@ -573,6 +629,58 @@ class AgentVerifyPluginTests(unittest.TestCase):
                 self.assertFalse(report["ok"])
                 check = next(c for c in report["checks"] if c["name"] == expected_failed_check)
                 self.assertFalse(check["ok"], report)
+
+    def test_verify_doctor_live_web_catches_unbound_port_and_leaked_listener(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # 1. Stub web adapter that never binds 127.0.0.1:<port>
+            repo_unbound = Path(tmp) / "unbound"
+            repo_unbound.mkdir()
+            _init_git_repo(repo_unbound)
+            _write_docs(repo_unbound / ".verify")
+            _write_web_adapter(repo_unbound / ".verify", skip_bind=True)
+
+            rc_u, rep_u = _run_doctor_cli(repo_unbound, "--live")
+            self.assertEqual(1, rc_u, rep_u)
+            self.assertFalse(next(c["ok"] for c in rep_u["checks"] if c["name"] == "live_port_listening"))
+
+            # 2. Web adapter whose cleanup deletes control/pid but leaks the listener
+            repo_leak = Path(tmp) / "leak"
+            repo_leak.mkdir()
+            _init_git_repo(repo_leak)
+            _write_docs(repo_leak / ".verify")
+            pid_sink = Path(tmp) / "leaked.pid"
+            _write_web_adapter(
+                repo_leak / ".verify",
+                leak_server_on_cleanup=True,
+                external_pid_sink=pid_sink,
+            )
+            try:
+                rc_l, rep_l = _run_doctor_cli(repo_leak, "--live")
+                self.assertEqual(1, rc_l, rep_l)
+                self.assertFalse(next(c["ok"] for c in rep_l["checks"] if c["name"] == "live_port_closed"))
+            finally:
+                if pid_sink.is_file():
+                    try:
+                        os.kill(int(pid_sink.read_text(encoding="utf-8").strip()), 15)
+                    except OSError:
+                        pass
+
+    def test_verify_doctor_rejects_port_flag_on_cli_and_closes_adapter_stdin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "cli-defensive"
+            repo.mkdir()
+            _init_git_repo(repo)
+            _write_docs(repo / ".verify")
+            _write_cli_adapter(repo / ".verify", read_stdin_on_info=True)
+
+            # Reading stdin in adapter returns EOF immediately (DEVNULL), never hangs
+            rc_ok, rep_ok = _run_doctor_cli(repo)
+            self.assertEqual(0, rc_ok, rep_ok)
+
+            # Passing --live --port on cli-only adapter fails closed
+            rc_port, rep_port = _run_doctor_cli(repo, "--live", "--port", "45678")
+            self.assertEqual(1, rc_port, rep_port)
+            self.assertFalse(next(c["ok"] for c in rep_port["checks"] if c["name"] == "live_port_config"))
 
 
 if __name__ == "__main__":
