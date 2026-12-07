@@ -1,0 +1,36 @@
+Attribution & Acknowledgements
+==============================
+
+Agent Verify is an independent, original, harness-universal verification skill
+package licensed under the MIT License (see LICENSE).
+
+Core Conceptual Attribution
+---------------------------
+
+The central verification methodology implemented in Agent Verify — specifically:
+
+- project-owned verification skills written for a cold agent,
+- user-point-of-view `features/` journey maps,
+- read-back state proof ("a toast, HTTP 200, or exit 0 is not persistence"),
+- baseline-vs-head reproduction for bug fixes,
+- verification maintenance audits that report real product regressions instead
+  of editing verification docs to hide failures, and
+- execution-proof and anti-gate-loosening discipline
+
+was inspired by Lauren Tan (`poteto`) and the Cursor-only `pstack` plugin:
+
+  https://github.com/cursor/plugins/tree/main/pstack
+
+Agent Verify does not copy or redistribute files or text from `pstack`. All
+instructions, schemas, reference guides, and validator scripts in this package
+were authored independently so the workflow can be installed and executed across
+Claude Code, Codex, Antigravity (`agy`), Pi, OpenClaw, OpenCode, Hermes, and
+other `SKILL.md`-compatible agents without requiring Cursor or Hive.
+
+Optional Fuzzing Reference
+--------------------------
+
+The optional `fuzz` adapter capability notes compatibility with autonomous
+property-based web/TUI fuzzers such as Antithesis Bombadil (MIT):
+
+  https://github.com/antithesishq/bombadil

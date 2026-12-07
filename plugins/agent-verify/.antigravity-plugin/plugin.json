@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-verify",
+  "displayName": "Agent Verify",
+  "version": "0.1.0",
+  "description": "Standalone, harness-universal runtime verification workflow: bootstrap a project-owned .verify/ (or .hive/verify/) harness, prove changes with read-back state checks and surviving evidence, and audit verification docs without hiding product regressions. Inspired by Lauren Tan (poteto) and cursor/plugins/pstack.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+  "repository": "https://github.com/ivankuznetsov/agent-plugins",
+  "suggestedPrompts": [
+    "Use Agent Verify to bootstrap a project-owned .verify/ verification harness for this repository.",
+    "Use Agent Verify to verify my current changes against the running app with read-back proof.",
+    "Use Agent Verify to audit our verification docs and adapter against live behavior."
+  ]
+}

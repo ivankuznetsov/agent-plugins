@@ -7,6 +7,7 @@ OpenClaw.
 | --- | --- | --- | --- |
 | `agent-reviewer` | `0.3.0` | `agent-reviewer` | agents, references, scripts, eval |
 | `agent-seo` | `2.0.0` | `seo` | agents, context, data sources, hooks, scripts |
+| `agent-verify` | `0.1.0` | `agent-verify` | assets, `NOTICE`, references, `verify-doctor.py` |
 | `agent-writing` | `0.5.1` | `writing` | agents, context |
 | `llm-wiki` | `0.3.5` | `bootstrap`, `upgrade`, `research`, `wiki-plan`, `wiki-status` | assets, consent-gated templates |
 | `screenote` | `3.2.1` | `screenote`, `snapshot`, `feedback` | CLI launcher, references, evals |
@@ -45,3 +46,9 @@ retain the scheduler marker after transient signal failure, and ignore commits
 that only rewrite compiled `wiki/log.md`. The worker accepts only its configured
 Codex, Claude Code, Pi, or validated OpenClaw owner; it no longer exposes an
 arbitrary refresh-command environment override.
+Agent Verify (`0.1.0`) packages a standalone, harness-universal runtime
+verification workflow inspired by Lauren Tan (`poteto`) and
+`cursor/plugins/pstack`. It defaults to `.verify/` in standalone repositories
+and transparently interoperates with Hive's `.hive/verify/` v1 adapter contract
+without depending on Hive, bundling a zero-dependency `verify-doctor.py`
+validator for static and `--live` lifecycle checks.
