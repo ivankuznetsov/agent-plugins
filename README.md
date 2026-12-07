@@ -71,13 +71,27 @@ openclaw plugins install /path/to/agent-plugins/plugins/agent-verify
 
 ### Antigravity (`agy`) & `SKILL.md` hosts
 
-Plugins with native `.antigravity-plugin/plugin.json` manifests (`agent-verify`
-and `agent-seo`) install directly in Antigravity:
+Antigravity installs plugins directly from GitHub URLs or local clones (no
+separate marketplace registration command needed). Point `agy plugin install`
+at the repository root to bulk-install all plugins under `plugins/`, or at a
+single plugin subfolder URL:
 
 ```bash
+# Bulk-install every plugin in this repository directly from GitHub
+agy plugin install https://github.com/ivankuznetsov/agent-plugins
+
+# Or install a single plugin directly from GitHub (no clone needed)
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-verify
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-seo
+
+# Or install from a local clone (repo root for bulk install, or one plugin directory)
 agy plugin install /path/to/agent-plugins/plugins/agent-verify
-agy plugin install /path/to/agent-plugins/plugins/agent-seo
 ```
+
+`agent-verify` and `agent-seo` ship native `.antigravity-plugin/plugin.json`
+manifests; `agy plugin install` also converts the remaining Claude-manifest
+plugins (`agent-reviewer`, `agent-writing`, `llm-wiki`, `screenote`)
+automatically during bulk or single-plugin installation.
 
 For OpenCode, Hermes, Antigravity skill-only installs, or any other
 `SKILL.md`-compatible agent, copy `plugins/agent-verify/skills/agent-verify`

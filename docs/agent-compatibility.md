@@ -58,10 +58,14 @@ plugin directory so a copied package does not depend on the repository root.
   `package.json#pi.skills`.
 - OpenClaw installs the same copied directory and reads `package.json#openclaw`,
   `openclaw.plugin.json`, and `openclaw/skills/`.
-- Antigravity loads `plugins/agent-seo` and `plugins/agent-verify` natively via
-  `.antigravity-plugin/plugin.json` and their canonical `skills/<name>/SKILL.md`
-  (or via standalone skill-folder discovery in `.agents/skills/` /
-  `~/.gemini/config/skills/`).
+- Antigravity installs the entire repository directly via
+  `agy plugin install https://github.com/ivankuznetsov/agent-plugins` (bulk
+  discovery of `plugins/`) or individual plugins via GitHub subfolder URLs
+  (`https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/<name>`)
+  or local paths. `plugins/agent-seo` and `plugins/agent-verify` load natively
+  via `.antigravity-plugin/plugin.json`; `agy plugin install` converts the
+  remaining Claude-manifest plugins automatically. Standalone skill-folder
+  discovery also works in `.agents/skills/` or `~/.gemini/config/skills/`.
 - OpenCode, Hermes, and other `SKILL.md`-compatible agents load
   `skills/agent-seo/SKILL.md` or the self-contained `skills/agent-verify/`
   directory (which bundles `references/` and `scripts/verify-doctor.py`)

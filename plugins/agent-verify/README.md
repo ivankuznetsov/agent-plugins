@@ -78,17 +78,19 @@ Invoke with `$agent-verify:agent-verify` or natural language.
 
 ### Antigravity (`agy`)
 
-Install as a native Antigravity plugin (loads `.antigravity-plugin/plugin.json`,
-`skills/agent-verify/SKILL.md`, bundled references, and `verify-doctor.py`):
+Install directly from GitHub (no clone or separate marketplace registration
+needed) — either `agent-verify` alone via its subfolder URL, or every plugin
+in `agent-plugins` at once via the repository URL:
 
 ```bash
-agy plugin install /path/to/agent-plugins/plugins/agent-verify
-```
-
-Or install directly from GitHub once published:
-
-```bash
+# Single plugin directly from GitHub
 agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-verify
+
+# Or bulk-install all plugins from ivankuznetsov/agent-plugins
+agy plugin install https://github.com/ivankuznetsov/agent-plugins
+
+# Or install from a local clone
+agy plugin install /path/to/agent-plugins/plugins/agent-verify
 ```
 
 For standalone skill-only discovery (no plugin manifest required), copy the
