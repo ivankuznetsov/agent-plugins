@@ -1,0 +1,104 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'agent_seo'
+require 'json'
+require 'optparse'
+
+options = {
+  max_rewrite_ratio: AgentSeo::HumanizeGuard::DEFAULT_MAX_REWRITE_RATIO,
+  strict: false,
+  json: false
+}
+
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: seo-humanize-guard --original FILE --final FILE [options]'
+  opts.separator ''
+  opts.separator 'Verify a finalized humanized file against original numbers/URLs/quotes'
+  opts.separator 'and raw StealthGPT output token overlap. Read-only.'
+  opts.separator ''
+  opts.separator 'Exit codes:'
+  opts.separator '  0  Clean report (or warnings reported without --strict)'
+  opts.separator '  1  Guard warnings reported with --strict, or file/encoding error'
+  opts.separator '  2  Invalid CLI arguments'
+  opts.separator ''
+  opts.separator 'Options:'
+
+  opts.on('--original FILE', 'Original pre-humanize Markdown or text file (required)') { |f| options[:original] = f }
+  opts.on('--final FILE', 'Final post-fact-check Markdown or text file (required)') { |f| options[:final] = f }
+  opts.on('--raw FILE', 'Raw StealthGPT output file to measure phrasing retention') { |f| options[:raw] = f }
+  opts.on('--max-rewrite-ratio FLOAT', Float, 'Warn if rewritten fraction exceeds this ratio (default: 0.20)') do |r|
+    unless r.finite? && r >= 0.0 && r <= 1.0
+      warn 'Error: --max-rewrite-ratio must be between 0.0 and 1.0'
+      exit 2
+    end
+    options[:max_rewrite_ratio] = r
+  end
+  opts.on('--strict', 'Exit with status 1 when any guard warning is reported') { options[:strict] = true }
+  opts.on('--json', 'Output as JSON') { options[:json] = true }
+  opts.on('-h', '--help', 'Show this help message') do
+    puts opts
+    exit
+  end
+end
+
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  warn "Error: #{e.message}"
+  exit 2
+end
+
+unless ARGV.empty?
+  warn "Error: unexpected positional arguments: #{ARGV.join(' ')}"
+  exit 2
+end
+
+unless options[:original] && options[:final]
+  warn 'Error: --original and --final are required.'
+  exit 2
+end
+
+def read_confined(path)
+  stat = File.lstat(path)
+  raise ArgumentError, 'refuses symlinks' if stat.symlink?
+  raise ArgumentError, 'requires a regular file' unless stat.file?
+
+  root = File.realpath(Dir.pwd)
+  real = File.realpath(path)
+  prefix = root.end_with?(File::SEPARATOR) ? root : root + File::SEPARATOR
+  unless real == root || real.start_with?(prefix)
+    raise ArgumentError, "path is outside the working directory: #{path}"
+  end
+
+  content = File.read(real, encoding: 'UTF-8')
+  raise Encoding::InvalidByteSequenceError, "invalid UTF-8 in #{path}" unless content.valid_encoding?
+
+  content
+end
+
+begin
+  original = read_confined(options[:original])
+  final = read_confined(options[:final])
+  raw = options[:raw] ? read_confined(options[:raw]) : nil
+rescue ArgumentError, SystemCallError, Encoding::InvalidByteSequenceError, Encoding::UndefinedConversionError => e
+  warn "Error: #{e.message}"
+  exit 1
+end
+
+guard = AgentSeo::HumanizeGuard.new
+result = guard.check(
+  original: original,
+  final: final,
+  raw: raw,
+  max_rewrite_ratio: options[:max_rewrite_ratio]
+)
+
+if options[:json]
+  puts JSON.pretty_generate(result)
+else
+  puts AgentSeo::HumanizeGuard.report_lines(result)
+end
+
+exit 1 if options[:strict] && result[:status] != 'ok'

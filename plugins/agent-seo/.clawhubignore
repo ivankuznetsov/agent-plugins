@@ -5,4 +5,5 @@ NEXT-STEPS.md
 output/
 reports/
 data_sources/ruby/.bundle/
+tmp/
 **/__pycache__/
