@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "llm-wiki",
+  "displayName": "LLM Wiki",
+  "version": "0.3.5",
+  "description": "Create and query project wikis with optional maintenance automation.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://github.com/ivankuznetsov/llm-wiki",
+  "repository": "https://github.com/ivankuznetsov/llm-wiki",
+  "suggestedPrompts": [
+    "Use llm-wiki bootstrap to create a grounded project wiki under wiki/.",
+    "Use llm-wiki research to search the project wiki before planning this feature.",
+    "Use llm-wiki wiki-status to check installed wiki version and queue health."
+  ]
+}

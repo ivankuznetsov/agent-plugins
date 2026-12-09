@@ -83,15 +83,18 @@ agy plugin install https://github.com/ivankuznetsov/agent-plugins
 # Or install a single plugin directly from GitHub (no clone needed)
 agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-verify
 agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-seo
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-writing
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-reviewer
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/llm-wiki
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/screenote
 
 # Or install from a local clone (repo root for bulk install, or one plugin directory)
 agy plugin install /path/to/agent-plugins/plugins/agent-verify
 ```
 
-`agent-verify` and `agent-seo` ship native `.antigravity-plugin/plugin.json`
-manifests; `agy plugin install` also converts the remaining Claude-manifest
-plugins (`agent-reviewer`, `agent-writing`, `llm-wiki`, `screenote`)
-automatically during bulk or single-plugin installation.
+All six plugins (`agent-verify`, `agent-seo`, `agent-writing`, `agent-reviewer`,
+`llm-wiki`, and `screenote`) ship native `.antigravity-plugin/plugin.json`
+manifests with bundled SVG logos.
 
 For OpenCode, Hermes, Antigravity skill-only installs, or any other
 `SKILL.md`-compatible agent, copy `plugins/agent-verify/skills/agent-verify`

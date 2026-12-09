@@ -1,4 +1,5 @@
 ---
+name: writer-ivan
 description: Personal identity layer for Ivan Kuznetsov's writing. Composes with writer.md (English) or writer-ru.md (Russian) — declares who is writing, not how. Use when drafting a piece that will publish under Ivan's name, with access to his portfolio and recurring themes. Also serves as a template — other contributors can fork to writer-<theirname>.md for their own personal layer.
 ---
 

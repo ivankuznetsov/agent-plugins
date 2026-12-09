@@ -32,7 +32,7 @@
     }
   },
   "agent-writing": {
-    "canonical": "skills/writing/SKILL.md",
+    "canonical": "skills/agent-writing/SKILL.md",
     "commands": {
       "write:editor-ru": ["/write:editor-ru <draft-path> [--suffix <suffix>]"],
       "write:editor": ["/write:editor <draft-path>"],

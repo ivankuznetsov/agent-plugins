@@ -1,4 +1,5 @@
 ---
+name: writer
 description: Draft story-first prose from a grounded brief and revise it against an adversarial editor review.
 ---
 

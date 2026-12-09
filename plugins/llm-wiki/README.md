@@ -2,7 +2,7 @@
 
 Bootstrap, upgrade, and query LLM-maintained project wikis before planning or implementation.
 
-**Supports Claude Code + Codex + Pi + OpenClaw.**
+**Supports Claude Code + Codex + Antigravity (`agy`) + Pi + OpenClaw + Hermes / `SKILL.md` hosts.**
 
 ![LLM Wiki in action](assets/wiki-in-action.svg)
 
@@ -63,6 +63,18 @@ $llm-wiki:wiki-status
 ```
 
 If Codex displays a fully qualified marketplace namespace, use that displayed name.
+
+## Install: Antigravity (`agy`) & `SKILL.md` hosts
+
+Install as a full native Antigravity plugin directly from GitHub or a local clone:
+
+```bash
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/llm-wiki
+# Or from a local clone:
+agy plugin install /path/to/agent-plugins/plugins/llm-wiki
+```
+
+For Hermes, OpenCode, or other `SKILL.md` hosts, copy the skills under `skills/` (or the plugin directory) into your host's skill root.
 
 ## Install: Pi
 

@@ -1,9 +1,10 @@
 # Agent Writing
 
-Agent Writing is a Claude Code, Codex, Pi, and OpenClaw plugin that ships three
-writing voices working as a **team of rivals**: a journalist who investigates
-and grounds, a writer who drafts, and an editor who cuts. The writer and editor
-run as a continuous cycle until the editor says the draft is ready.
+Agent Writing is a Claude Code, Codex, Antigravity (`agy`), Pi, OpenClaw,
+OpenCode, Hermes, and generic `SKILL.md` plugin that ships three writing voices
+working as a **team of rivals**: a journalist who investigates and grounds, a
+writer who drafts, and an editor who cuts. The writer and editor run as a
+continuous cycle until the editor says the draft is ready.
 
 The plugin lives alongside `agent-seo`, `llm-wiki`, and `screenote` in the shared `ivankuznetsov/agent-plugins` marketplace.
 
@@ -41,6 +42,34 @@ Use Agent Writing to investigate the screenote plugin's annotation flow.
 Use Agent Writing to draft a piece from ./writing/investigations/screenote-annotations-2026-05-26.md.
 Use Agent Writing to run the writer-editor cycle on ./writing/drafts/screenote-annotations-2026-05-26-v1.md.
 ```
+
+### Antigravity (`agy`)
+
+Install as a full native plugin (loads the `agent-writing` skill — invokable via
+`/agent-writing` or natural language — plus all six bundled writing/editing
+subagents and context templates):
+
+```bash
+# Directly from GitHub (no clone needed)
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-writing
+
+# Or from a local clone
+agy plugin install /path/to/agent-plugins/plugins/agent-writing
+```
+
+### Hermes, OpenCode, and other `SKILL.md` hosts
+
+Install via Hermes CLI or copy the skill folder into your host's skill root:
+
+```bash
+hermes skills install ivankuznetsov/agent-plugins/plugins/agent-writing/skills/agent-writing
+# Or copy the whole plugin directory into your skills root for bundled agents and context:
+cp -R /path/to/agent-plugins/plugins/agent-writing ~/.hermes/skills/agent-writing
+```
+
+For OpenCode or standalone skill-only discovery, copy `skills/agent-writing/` into
+`.opencode/skills/agent-writing`, `.agents/skills/agent-writing`, or
+`~/.gemini/config/skills/agent-writing`.
 
 ### Pi and OpenClaw
 

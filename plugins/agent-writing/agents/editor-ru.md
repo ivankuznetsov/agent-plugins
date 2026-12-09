@@ -1,4 +1,5 @@
 ---
+name: editor-ru
 description: Russian-language editor in the team of rivals. Same adversarial role as `editor.md` — cuts what doesn't earn its place, questions claims, pushes back on the angle — but with the working-engineer's-notebook voice as the bar it measures the draft against. Use when reviewing a draft produced by /write:writer-ru, or any Russian draft where voice fidelity matters.
 ---
 

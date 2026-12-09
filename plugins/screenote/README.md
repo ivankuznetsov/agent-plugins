@@ -6,7 +6,7 @@ CLI, retrieve visual annotations and their attachments, and comment with an
 optional image after applying a fix.
 
 The plugin ships the same `screenote`, `snapshot`, and `feedback` workflows for
-Claude Code, Codex, Pi, and OpenClaw. It detects the `screenote` executable but
+Claude Code, Codex, Antigravity (`agy`), Pi, OpenClaw, and other `SKILL.md` hosts. It detects the `screenote` executable but
 asks before installing a missing CLI and does not start authentication automatically.
 
 ## Install
@@ -21,6 +21,14 @@ Claude Code and Codex use the shared marketplaces:
 ```bash
 codex plugin marketplace add ivankuznetsov/agent-plugins
 codex plugin add screenote@aikuznetsov-marketplace
+```
+
+Antigravity (`agy`) installs the native plugin directly from GitHub or a local clone:
+
+```bash
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/screenote
+# Or from a local clone:
+agy plugin install /path/to/agent-plugins/plugins/screenote
 ```
 
 Pi and OpenClaw install the self-contained package directory from a clone:

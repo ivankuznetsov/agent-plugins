@@ -1,8 +1,8 @@
 ---
 name: agent-writing
-description: "A team of three writing voices working as rivals. Use when the user asks for Agent Writing, agent-writing, to investigate a topic across a project's data, to draft a story-first piece from a brief, to run a writer-editor cycle on a draft, or to run an end-to-end journalist → writer ↔ editor pipeline. The writer and editor are deliberately adversarial — cooperation creates sycophancy — and they run as a continuous cycle until the editor's verdict is `ready` or a configured maximum number of rounds is reached. Artifacts land in the user's project working directory under `./writing/`. In Codex, users invoke this skill by asking for Agent Writing; in Claude Code, the same workflows are also exposed as /write:* commands."
+description: "A team of three writing voices working as rivals for Claude Code, Codex, Antigravity, Pi, OpenClaw, OpenCode, Hermes, and other SKILL.md-compatible agents. Use when the user asks for Agent Writing, agent-writing, a /write:* command, to investigate a topic across a project's data, to draft a story-first piece from a brief, to run a writer-editor cycle on a draft, or to run an end-to-end journalist -> writer <-> editor pipeline. The writer and editor are deliberately adversarial — cooperation creates sycophancy — and they run as a continuous cycle until the editor's verdict is `ready` or a configured maximum number of rounds is reached. Artifacts land in the user's project working directory under `./writing/`. Every supported host can invoke Agent Writing by name; Claude Code also exposes /write:* commands."
 metadata:
-  generated-from: skills/writing/SKILL.md
+  generated-from: skills/agent-writing/SKILL.md
   generated-for: pi
 ---
 
@@ -10,7 +10,7 @@ metadata:
 
 # agent-writing
 
-Load and follow the canonical skill at [skills/writing/SKILL.md](../../../skills/writing/SKILL.md).
+Load and follow the canonical skill at [skills/agent-writing/SKILL.md](../../../skills/agent-writing/SKILL.md).
 That in-package file is the behavioral authority. Resolve its agents, scripts,
 references, context, and output paths relative to this plugin package or the
 invocation working directory exactly as the canonical skill specifies.

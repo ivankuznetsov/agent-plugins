@@ -1,7 +1,7 @@
 ---
 name: persona-reviewer
 description: Reviews a diff or PR as a specific extracted reviewer persona. Given a path to a persona file (personas/<login>.md) and something to review, it produces review comments in that reviewer's voice and priorities. Use one invocation per persona to run a review panel (the reviewer:review command / Agent Reviewer skill).
-tools: Read, Grep, Glob, Bash
+tools: [Read, Grep, Glob, Bash]
 ---
 
 # Persona Reviewer

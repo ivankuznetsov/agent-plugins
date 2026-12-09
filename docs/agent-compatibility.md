@@ -32,12 +32,12 @@ plugin directory so a copied package does not depend on the repository root.
 
 | Plugin | Version | Stability | Canonical skill source | Bundled resources |
 | --- | --- | --- | --- | --- |
-| Agent Reviewer | `0.3.1` | Stable | `skills/agent-reviewer/SKILL.md` | agents, references, scripts, eval harness |
-| Agent SEO | `2.1.0` | Stable | `skills/agent-seo/SKILL.md` | agents, context, data sources, hooks, scripts |
+| Agent Reviewer | `0.3.1` | Stable | `skills/agent-reviewer/SKILL.md` | agents, assets, references, scripts, eval harness |
+| Agent SEO | `2.1.0` | Stable | `skills/agent-seo/SKILL.md` | agents, assets, context, data sources, hooks, scripts |
 | Agent Verify | `0.1.0` | Stable | `skills/agent-verify/SKILL.md` | assets, `NOTICE`, references, portable `verify-doctor.py` validator |
-| Agent Writing | `0.5.2` | Stable | `skills/writing/SKILL.md` | agents, voice/style context |
+| Agent Writing | `0.5.2` | Stable | `skills/agent-writing/SKILL.md` | agents, assets, voice/style context |
 | LLM Wiki | `0.3.5` | Stable | five files under `skills/` | assets, consent-gated maintenance templates |
-| Screenote | `3.2.1` | Stable | `skills/{screenote,snapshot,feedback}/SKILL.md` | CLI launcher, references, evals |
+| Screenote | `3.2.1` | Stable | `skills/{screenote,snapshot,feedback}/SKILL.md` | assets, CLI launcher, references, evals |
 
 ## Plugin invocations
 
@@ -54,6 +54,8 @@ plugin directory so a copied package does not depend on the repository root.
 
 - Claude Code installs from `.claude-plugin/marketplace.json`.
 - Codex installs from `.agents/plugins/marketplace.json`.
+- Antigravity (`agy`) installs directly from `.antigravity-plugin/plugin.json` in
+  each `plugins/<name>` directory (single plugin or bulk from the repository root).
 - Pi installs a copied `plugins/<name>` directory and reads
   `package.json#pi.skills`.
 - OpenClaw installs the same copied directory and reads `package.json#openclaw`,
