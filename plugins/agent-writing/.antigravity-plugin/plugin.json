@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agent-writing",
+  "displayName": "Agent Writing",
+  "version": "0.5.2",
+  "description": "Investigate, draft, and edit with three writing voices working as a team of rivals (journalist, writer, adversarial editor).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://github.com/ivankuznetsov/agent-plugins",
+  "repository": "https://github.com/ivankuznetsov/agent-plugins",
+  "suggestedPrompts": [
+    "Use Agent Writing to investigate a topic in this repository and file a citation-verified brief.",
+    "Use Agent Writing to run the full journalist -> writer <-> editor cycle on a recent change.",
+    "Use Agent Writing to adversarially edit a draft in ./writing/drafts/."
+  ]
+}

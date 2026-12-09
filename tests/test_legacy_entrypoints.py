@@ -47,14 +47,14 @@ class LegacyEntrypointTests(unittest.TestCase):
             self.assertIn(phrase, body)
 
     def test_writing_canonical_skill_has_public_defaults(self):
-        body = (REPO_ROOT / "plugins/agent-writing/skills/writing/SKILL.md").read_text().lower()
+        body = (REPO_ROOT / "plugins/agent-writing/skills/agent-writing/SKILL.md").read_text().lower()
         for phrase in ("--scope", "repository root", "--style", "context/voice.md", "--lang", "defaults to `ru`", "--suffix", "`verification:`", "`partial`", "needs another pass", "read-only by default", "explicitly asks or opts in"):
             self.assertIn(phrase, body)
 
     def test_writing_editor_requires_consent_before_persisting_context(self):
         plugin_root = REPO_ROOT / "plugins/agent-writing"
         policy_paths = [
-            plugin_root / "skills/writing/SKILL.md",
+            plugin_root / "skills/agent-writing/SKILL.md",
             plugin_root / "agents/editor.md",
             plugin_root / "agents/editor-ru.md",
             plugin_root / "context/anti-examples.md",
@@ -78,6 +78,28 @@ class LegacyEntrypointTests(unittest.TestCase):
         self.assertIn("explicitly opts in", editor)
         self.assertIn("read-only by default", anti_examples)
         self.assertIn("explicitly opts in", anti_examples)
+
+    def test_writing_antigravity_and_hermes_package_contract(self):
+        plugin_root = REPO_ROOT / "plugins/agent-writing"
+        manifest = json.loads((plugin_root / ".antigravity-plugin/plugin.json").read_text())
+        self.assertEqual("agent-writing", manifest["name"])
+        self.assertEqual(self.plugins["agent-writing"]["version"], manifest["version"])
+        self.assertTrue((plugin_root / manifest["logo"]).is_file())
+        skill_text = (plugin_root / "skills/agent-writing/SKILL.md").read_text(encoding="utf-8")
+        parts = skill_text.split("---", 2)
+        self.assertEqual(3, len(parts))
+        self.assertLessEqual(len(parts[2].encode("utf-8")), 24000)
+        for relative in (
+            "skills/agent-writing/SKILL.md",
+            "pi/skills/agent-writing/SKILL.md",
+            "openclaw/skills/agent-writing/SKILL.md",
+        ):
+            body = (plugin_root / relative).read_text(encoding="utf-8").lower()
+            for host in ("claude code", "codex", "antigravity", "pi", "openclaw", "opencode", "hermes"):
+                self.assertIn(host, body, f"{relative} omits {host}")
+        for agent_path in sorted((plugin_root / "agents").glob("*.md")):
+            frontmatter = agent_path.read_text(encoding="utf-8").split("---", 2)[1]
+            self.assertIn(f"name: {agent_path.stem}", frontmatter, str(agent_path))
 
     def test_seo_canonical_skill_preserves_all_modes_and_orchestration(self):
         body = (REPO_ROOT / "plugins/agent-seo/skills/agent-seo/SKILL.md").read_text().lower()
@@ -205,6 +227,22 @@ class LegacyEntrypointTests(unittest.TestCase):
         for agent_path in sorted((plugin_root / "agents").glob("*.md")):
             frontmatter = agent_path.read_text(encoding="utf-8").split("---", 2)[1]
             self.assertIn(f"name: {agent_path.stem}", frontmatter, str(agent_path))
+
+    def test_every_plugin_has_valid_antigravity_manifest_and_logo(self):
+        for plugin in self.plugins.values():
+            plugin_root = REPO_ROOT / plugin["path"]
+            manifest_path = plugin_root / ".antigravity-plugin/plugin.json"
+            self.assertTrue(manifest_path.is_file(), f"missing {manifest_path}")
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(plugin["name"], manifest["name"])
+            self.assertEqual(plugin["version"], manifest["version"])
+            self.assertIn("logo", manifest, f"{plugin['name']} missing logo")
+            self.assertTrue((plugin_root / manifest["logo"]).is_file(), f"{plugin['name']} missing {manifest['logo']}")
+            agents_dir = plugin_root / "agents"
+            if agents_dir.is_dir():
+                for agent_path in sorted(agents_dir.glob("*.md")):
+                    frontmatter = agent_path.read_text(encoding="utf-8").split("---", 2)[1]
+                    self.assertIn(f"name: {agent_path.stem}", frontmatter, str(agent_path))
 
     def test_codex_roots_and_llm_wiki_pi_names_remain_stable(self):
         for plugin in self.plugins.values():

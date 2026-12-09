@@ -4,6 +4,7 @@
   "displayName": "Agent SEO",
   "version": "2.1.0",
   "description": "Research, write, fact-check, and optimize long-form SEO content; audit technical SEO, Search Console, AI visibility, and agent readiness.",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "Ivan Kuznetsov",
     "url": "https://github.com/ivankuznetsov"

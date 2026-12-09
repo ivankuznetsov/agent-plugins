@@ -1,7 +1,7 @@
 ---
 name: reviewer-profiler
 description: Reads one reviewer's PR comment history in the context of the codebase and writes a persona — what they care about, what they catch, what they let slide, and how they sound. Produces a persona file, not a rule list. Use during persona extraction (the reviewer:extract command / Agent Reviewer skill).
-tools: Read, Grep, Glob, Bash, Write
+tools: [Read, Grep, Glob, Bash, Write]
 ---
 
 # Reviewer Profiler

@@ -8,7 +8,7 @@ argument-hint: "<draft-path>"
 # /write:editor
 
 This legacy Claude Code command selects mode `editor` from the
-canonical [skills/writing/SKILL.md](../skills/writing/SKILL.md) workflow.
+canonical [skills/agent-writing/SKILL.md](../skills/agent-writing/SKILL.md) workflow.
 
 Pass `$ARGUMENTS` unchanged to that mode. The canonical skill owns validation,
 defaults, resources, safety rules, stop conditions, and artifact paths.

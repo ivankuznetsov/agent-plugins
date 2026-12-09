@@ -1,4 +1,5 @@
 ---
+name: journalist
 description: Investigate a topic across local and external evidence and produce a grounded, citation-verified brief.
 ---
 

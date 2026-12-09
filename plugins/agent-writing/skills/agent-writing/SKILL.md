@@ -1,11 +1,11 @@
 ---
 name: agent-writing
-description: A team of three writing voices working as rivals. Use when the user asks for Agent Writing, agent-writing, to investigate a topic across a project's data, to draft a story-first piece from a brief, to run a writer-editor cycle on a draft, or to run an end-to-end journalist → writer ↔ editor pipeline. The writer and editor are deliberately adversarial — cooperation creates sycophancy — and they run as a continuous cycle until the editor's verdict is `ready` or a configured maximum number of rounds is reached. Artifacts land in the user's project working directory under `./writing/`. In Codex, users invoke this skill by asking for Agent Writing; in Claude Code, the same workflows are also exposed as /write:* commands.
+description: "A team of three writing voices working as rivals for Claude Code, Codex, Antigravity, Pi, OpenClaw, OpenCode, Hermes, and other SKILL.md-compatible agents. Use when the user asks for Agent Writing, agent-writing, a /write:* command, to investigate a topic across a project's data, to draft a story-first piece from a brief, to run a writer-editor cycle on a draft, or to run an end-to-end journalist -> writer <-> editor pipeline. The writer and editor are deliberately adversarial — cooperation creates sycophancy — and they run as a continuous cycle until the editor's verdict is `ready` or a configured maximum number of rounds is reached. Artifacts land in the user's project working directory under `./writing/`. Every supported host can invoke Agent Writing by name; Claude Code also exposes /write:* commands."
 ---
 
 # Agent Writing
 
-Agent Writing ships three writing voices — a journalist, a writer, and an editor — that work together as a **team of rivals**. Codex uses this skill as the native entry point. Claude Code users can keep using the `/write:*` command files.
+Agent Writing ships three writing voices — a journalist, a writer, and an editor — that work together as a **team of rivals**. Claude Code, Codex, Antigravity (`agy`), Pi, OpenClaw, OpenCode, Hermes, and other `SKILL.md`-compatible agents all load this canonical skill. Claude Code users can also keep using the `/write:*` command files.
 
 The team-of-rivals shape is load-bearing. The writer is the Generator: wants to produce, will defend the draft, pushes toward output. The editor is the Adversary: wants the draft to be *true*, will cut, pulls toward quality. **Cooperation creates sycophancy** — a single agent that drafts and polishes its own work will not cut what doesn't earn its place. So the writer and editor are set up against each other on purpose, and they run as a continuous write-edit cycle, not a single polish pass.
 
@@ -13,7 +13,7 @@ The journalist sits outside the rivalry: they investigate the topic and file a g
 
 ## Invocation
 
-In Codex, respond to natural requests such as:
+In Codex, Antigravity (`agy`), Pi, OpenClaw, OpenCode, Hermes, or other `SKILL.md` hosts, respond to natural requests such as:
 
 ```text
 Use Agent Writing to investigate the screenote plugin's annotation flow.
@@ -21,11 +21,11 @@ Use Agent Writing to draft a piece from ./writing/investigations/screenote-annot
 Use Agent Writing to run the writer-editor cycle on the screenote piece until it's ready.
 ```
 
-Do not promise Codex-native `/write:*` slash commands. Those command names are the Claude Code interface. When a Codex user mentions `/write:journalist`, `/write:writer`, `/write:editor`, or `/write:full`, run the equivalent workflow from this skill.
+Do not promise host-native `/write:*` slash commands outside Claude Code. In Antigravity and Hermes, `/agent-writing` invokes this skill directly. When a user on any host mentions `/write:journalist`, `/write:writer`, `/write:writer-ru`, `/write:writer-ivan`, `/write:editor`, `/write:editor-ru`, or `/write:full`, run the equivalent workflow from this skill.
 
 ## Public Controls and Defaults
 
-Preserve these controls whether the workflow is selected by a Claude command or by a natural-language Codex request:
+Preserve these controls whether the workflow is selected by a Claude command or by a natural-language request on any host:
 
 | Workflow | Public controls and defaults |
 | --- | --- |

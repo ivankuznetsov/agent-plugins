@@ -42,12 +42,22 @@ codex plugin marketplace add ivankuznetsov/agent-plugins
 codex plugin add agent-reviewer@aikuznetsov-marketplace
 ```
 
+Antigravity (`agy`) installs the native plugin directly from GitHub or a local clone:
+
+```bash
+agy plugin install https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/agent-reviewer
+# Or from a local clone:
+agy plugin install /path/to/agent-plugins/plugins/agent-reviewer
+```
+
 Pi and OpenClaw install the self-contained package directory from a clone:
 
 ```bash
 pi install /path/to/agent-plugins/plugins/agent-reviewer
 openclaw plugins install /path/to/agent-plugins/plugins/agent-reviewer
 ```
+
+For Hermes, OpenCode, or standalone `SKILL.md` discovery, copy the plugin directory or `skills/agent-reviewer/` into your host's skill root (for example `~/.hermes/skills/agent-reviewer`, `.opencode/skills/agent-reviewer`, or `.agents/skills/agent-reviewer`).
 
 Requires `gh` (authenticated) and `jq`. The optional eval harness also requires
 `unshare` + `bwrap` for network and filesystem isolation, or an equivalent

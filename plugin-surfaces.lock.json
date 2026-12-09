@@ -49,7 +49,7 @@
       "version": "0.3.1",
       "canonical": {
         "skills/agent-reviewer/SKILL.md": {
-          "sha256": "79e4b8b7c75b1f4e695d64dae27906d610914a962f1050039b33cc47e555aa8d",
+          "sha256": "6bb003d421394203d1bdcb4a290a993c5c302be83abbee11635a16f746a3a6b9",
           "semantic_sha256": "464bb2825bfaf8d5b1972a64b46745bd9d897f5163467a63bc31b8919586996c",
           "sections": {
             "1:agent reviewer": "8bcf146a35269ce121bf6f892f8f0d0d29d902f1130e2d61efaf73a3df6644da",
@@ -81,10 +81,17 @@
       "resources": {
         "agents": {
           "exists": true,
-          "sha256": "790da8e3c5a620505699dac6bb39ff03fd85791a7d36820a88e633acbca7cdbf",
+          "sha256": "c048efdcafacb5d66c5a6489f89f3210591bb775d97f8f2071ba9bbbb4103d3e",
           "files": [
             "agents/persona-reviewer.md",
             "agents/reviewer-profiler.md"
+          ]
+        },
+        "assets": {
+          "exists": true,
+          "sha256": "5051e2f9da3a72225ad318fe097cc32e892ba14e75bb776cd1a492fdb05fef0a",
+          "files": [
+            "assets/logo.svg"
           ]
         },
         "references": {
@@ -174,7 +181,7 @@
       },
       "adapters": {
         "pi/skills/agent-reviewer/SKILL.md": {
-          "sha256": "b46d6fcc526ed4300c64ea7f4c686691f02fe2e623e61b321399409b8c5df932",
+          "sha256": "3db915ba17c05f8f1fb547296b3fd02f3a2fcece502787776bf2ab1d59c70bd1",
           "canonical": "skills/agent-reviewer/SKILL.md",
           "canonical_semantic_sha256": "464bb2825bfaf8d5b1972a64b46745bd9d897f5163467a63bc31b8919586996c",
           "overlays": [
@@ -184,7 +191,7 @@
           ]
         },
         "openclaw/skills/agent-reviewer/SKILL.md": {
-          "sha256": "70a8e114f321881b9b7cf1abf266d02b87270fb0d86a8500e89cbcfa05e0d5f2",
+          "sha256": "3fd808ac7d963b2bb845e9aa3d109a81ec486846d653d76d43b534fad1f678d3",
           "canonical": "skills/agent-reviewer/SKILL.md",
           "canonical_semantic_sha256": "464bb2825bfaf8d5b1972a64b46745bd9d897f5163467a63bc31b8919586996c",
           "overlays": [
@@ -294,6 +301,13 @@
             "agents/search-intent-analyzer.md",
             "agents/seo-optimizer.md",
             "agents/teach.md"
+          ]
+        },
+        "assets": {
+          "exists": true,
+          "sha256": "c35f4f567cc8fee599700ed3f2a02bcb9aefb25bba5f0a9c5d3af3ebaa16401f",
+          "files": [
+            "assets/logo.svg"
           ]
         },
         "context": {
@@ -711,13 +725,13 @@
     "agent-writing": {
       "version": "0.5.2",
       "canonical": {
-        "skills/writing/SKILL.md": {
-          "sha256": "33ec1dfc95c6e0e66668ce7cde04997b03bc29a1db3955bebe78ded0f03cc953",
-          "semantic_sha256": "d5a46f938977d2900dc25a161366ff530d78d0cc5e96f8ae7c94452a10adab77",
+        "skills/agent-writing/SKILL.md": {
+          "sha256": "20602a2ed5dad63a58b981334e2025e87fd1b7e9e3208058fa5cd0594edff718",
+          "semantic_sha256": "666b2db3ecca9593863ee291e9097613b66bb56a3ea05304a91ca3f3bc65116c",
           "sections": {
-            "1:agent writing": "8cadbd1a26b6b91e84c8d1904236d7c1fb76ff12cd77863d4c9451134d0ed254",
-            "2:invocation": "bf6121bede0e1c5cf40d08a39dd3e23c26a03e5227a5a1fddd83a260a1e4477f",
-            "2:public controls and defaults": "46d736d57c1ae447fa7fd6f85cfabf496bd8fab72c28bf224f64441a6dfc07aa",
+            "1:agent writing": "33e5aba4dc56d1edf4b96f7114dbf360736a6d04e241c4ed9ce074a06279bba6",
+            "2:invocation": "b30e1a54a5103b57a5568c342cd2c7210d46831fdf415d54fdb8cdfc03ddffbf",
+            "2:public controls and defaults": "a8917f56320f7a72ecc614f5718ec27e194d6b850f1c55ac0010eeb8101b06dc",
             "2:shared ground rules": "49eac870095abfa25ceb4223437e63c422bcebd6e2f401191316235dc60c65b7",
             "2:workflow map": "04e3f101222ce2e273f9456325faafab07ec72e31ab314dc23f39710634171ac",
             "2:role summaries": "3a0bc3482530cffcac760a9c57fef4c03daeaafe7c22e6b19247b4e5aa37d9f3",
@@ -732,7 +746,7 @@
       "resources": {
         "agents": {
           "exists": true,
-          "sha256": "16f67da6c5f9c60fa9857ea4aec52a8b7133819bf28dae7c4d83dda01c0acd1e",
+          "sha256": "0f4584474d642d198d2296b2c6a1f84946c303591a38d245ea6bc801167353bc",
           "files": [
             "agents/editor-ru.md",
             "agents/editor.md",
@@ -740,6 +754,13 @@
             "agents/writer-ivan.md",
             "agents/writer-ru.md",
             "agents/writer.md"
+          ]
+        },
+        "assets": {
+          "exists": true,
+          "sha256": "a1830459e078826e816a4947a19cc7d1975520dff405677ace4f2980c8cceebe",
+          "files": [
+            "assets/logo.svg"
           ]
         },
         "context": {
@@ -755,9 +776,9 @@
       },
       "adapters": {
         "pi/skills/agent-writing/SKILL.md": {
-          "sha256": "4d3feda071be005663114ff05852b73913e61dd018ed420279c30b939b7c1878",
-          "canonical": "skills/writing/SKILL.md",
-          "canonical_semantic_sha256": "d5a46f938977d2900dc25a161366ff530d78d0cc5e96f8ae7c94452a10adab77",
+          "sha256": "ac558919530ed6aa850685f92054f3d7cc84cc48db2bf0e121c7587fe9af3a74",
+          "canonical": "skills/agent-writing/SKILL.md",
+          "canonical_semantic_sha256": "666b2db3ecca9593863ee291e9097613b66bb56a3ea05304a91ca3f3bc65116c",
           "overlays": [
             "frontmatter",
             "invocation",
@@ -765,9 +786,9 @@
           ]
         },
         "openclaw/skills/agent-writing/SKILL.md": {
-          "sha256": "d7a5b9986bc022bc9a20fb376dbe52c7721091cfd7ae23ed0f21226a089feab9",
-          "canonical": "skills/writing/SKILL.md",
-          "canonical_semantic_sha256": "d5a46f938977d2900dc25a161366ff530d78d0cc5e96f8ae7c94452a10adab77",
+          "sha256": "2030ccab7edbec84f252d5c45e458eeea7a172d995798e6fd87940e24644555d",
+          "canonical": "skills/agent-writing/SKILL.md",
+          "canonical_semantic_sha256": "666b2db3ecca9593863ee291e9097613b66bb56a3ea05304a91ca3f3bc65116c",
           "overlays": [
             "frontmatter",
             "invocation",
@@ -777,8 +798,8 @@
       },
       "legacy_entrypoints": {
         "commands/write:editor-ru.md": {
-          "sha256": "ae2f2a74df0bb9fdc04e9102dd17640f6f72266f86c4446e870946b09fef2d9a",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "874ba3f7e9a65a85f09a18d94739e4411ccfc795b46b47bbb04bd3baa943b483",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "editor-ru",
           "arguments": "<draft-path> [--suffix <suffix>]",
           "overlays": [
@@ -787,8 +808,8 @@
           ]
         },
         "commands/write:editor.md": {
-          "sha256": "dcb918bf430ea49b06eeddc8984a85646173180ef73c80d5ff14779d0938a789",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "fb3989de3ce4510657cfbf8fc6a159f48dbc37c4df22dbe8ba169dc38ae5caf8",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "editor",
           "arguments": "<draft-path>",
           "overlays": [
@@ -797,8 +818,8 @@
           ]
         },
         "commands/write:full.md": {
-          "sha256": "4a31d86ec2095e1905437497e82127685f5a7537a2d63456ea6484f90ea63e7a",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "faaaa113b4d18116211481c227a65354cbf3f700ab126f96707c81ba2509ae90",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "full",
           "arguments": "<topic> [--scope <path>] [--max-rounds <N>]",
           "overlays": [
@@ -807,8 +828,8 @@
           ]
         },
         "commands/write:journalist.md": {
-          "sha256": "f466a92231975116aefe8eb8da999af26fa471a559fc20b3bbedb658ca294f74",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "bc6d1808c2544665853be92cedbfe01df5c448261b0793c5e6dc1e790500ff1e",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "journalist",
           "arguments": "<topic> [--scope <path>]",
           "overlays": [
@@ -817,8 +838,8 @@
           ]
         },
         "commands/write:writer-ivan.md": {
-          "sha256": "4a3133eef3fcbc704afc5a20b86a2832846dc567ae98d7c1f74394c3c145e852",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "c7b88d2fedbd777e18beaa9a205b9b33f3cea8e0d831355aca4665511c8e175b",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "writer-ivan",
           "arguments": "<brief-or-notes> [--lang ru|en] [--review <review-path>]",
           "overlays": [
@@ -827,8 +848,8 @@
           ]
         },
         "commands/write:writer-ru.md": {
-          "sha256": "a0a72e1fd98c99d928303804fc8d62fab0dc53ddfc277e24cec6427f7a465022",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "70f96d9609c51dd9cf569c4d3cad7c3c3d3a6cf880948fbae1d0333e5844115b",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "writer-ru",
           "arguments": "<brief-or-notes> [--review <review-path>]",
           "overlays": [
@@ -837,8 +858,8 @@
           ]
         },
         "commands/write:writer.md": {
-          "sha256": "cbb9cd5011140ac6e9d33bf131c987c405168edaf65c7b5a3299483116c8a6fd",
-          "canonical": "skills/writing/SKILL.md",
+          "sha256": "8e8683b249566d5c4a3a1b562b76f3111e363b4c2c6b2333b877c2b062f654fb",
+          "canonical": "skills/agent-writing/SKILL.md",
           "mode": "writer",
           "arguments": "<brief-or-notes> [--style <profile>] [--review <review-path>]",
           "overlays": [
@@ -937,8 +958,9 @@
       "resources": {
         "assets": {
           "exists": true,
-          "sha256": "ffd297be3e8c42ed71a93b69ed5cd803258601f9e5684928cb2cd93f990ca0f7",
+          "sha256": "0f00f16deb6deec6b9f141aa8c12bfce5454af3288ef4e6685167458ea9e663a",
           "files": [
+            "assets/logo.svg",
             "assets/wiki-in-action.svg"
           ]
         },
@@ -1105,6 +1127,13 @@
         }
       },
       "resources": {
+        "assets": {
+          "exists": true,
+          "sha256": "df2f6999480815f14aaa394baa01e647e717daa7b9dcc90ddde166686b22d872",
+          "files": [
+            "assets/logo.svg"
+          ]
+        },
         "references": {
           "exists": true,
           "sha256": "53686a90056f2eeea2b37d3f128e8e459fa8b9b32efed91800c214b9a1452b14",

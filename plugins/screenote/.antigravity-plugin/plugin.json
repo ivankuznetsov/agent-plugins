@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "screenote",
+  "displayName": "Screenote",
+  "version": "3.2.1",
+  "description": "Capture pages, publish screenshots, and retrieve visual feedback through the Screenote OAuth CLI.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ivan Kuznetsov",
+    "url": "https://github.com/ivankuznetsov"
+  },
+  "homepage": "https://screenote.ai",
+  "repository": "https://github.com/ivankuznetsov/agent-plugins/tree/main/plugins/screenote",
+  "suggestedPrompts": [
+    "Use Screenote to capture a page at desktop, tablet, and mobile viewports.",
+    "Use Screenote snapshot to capture and publish a multi-page app review.",
+    "Use Screenote feedback to retrieve annotations and attachments for the latest review."
+  ]
+}
